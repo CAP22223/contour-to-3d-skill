@@ -1,0 +1,26 @@
+name: Terrain checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install geometry and inference dependencies
+        run: python -m pip install -r skills/contour-to-3d/requirements.txt onnxruntime
+      - name: Run tests
+        run: python -m unittest discover -s skills/contour-to-3d/tests -p "test_*.py"
+      - name: Build the calibrated contour example
+        run: python skills/contour-to-3d/scripts/terrain.py build skills/contour-to-3d/examples/cone/raster.json -o output/cone
+      - name: Build and check the two water levels
+        run: |
+          python skills/contour-to-3d/scripts/terrain.py build skills/contour-to-3d/examples/water/project.json -o output/water
+          python tools/check_water.py output/water

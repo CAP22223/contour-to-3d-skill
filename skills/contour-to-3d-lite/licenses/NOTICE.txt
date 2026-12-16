@@ -1,0 +1,35 @@
+Contour to 3D Lite · Runtime and example attributions
+
+The native executable uses Windows Imaging Component and Windows system libraries.
+Only the runtime executable, the two quantized networks and the local viewer assets are needed for operation.
+No accelerator, Node, Python or Blender is loaded.
+
+Third-party components included in the native build
+• JSON for Modern C++ 3.12.0, copyright 2013–2025 Niels Lohmann, MIT
+  https://github.com/nlohmann/json/tree/v3.12.0
+• Zig 0.13.0, libc++, libc++abi, libunwind and the MinGW runtime
+  https://ziglang.org/
+  https://github.com/llvm/llvm-project
+  https://www.mingw-w64.org/
+See the accompanying license texts. The separately provided source requires these build tools and headers only when recompiling.
+
+Map example in examples/ice
+Map data © OpenStreetMap contributors, SRTM. Cartography © OpenTopoMap (CC BY-SA).
+The cropped, combined and draped map retains its applicable attribution and share-alike terms.
+https://opentopomap.org/about
+https://www.openstreetmap.org/copyright
+https://creativecommons.org/licenses/by-sa/3.0/
+Elevation grid from Mapzen Terrarium terrain tiles, cropped and decoded as metres.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+The actual input URLs are in examples/ice/project.json.
+
+The cone and dual-water examples are synthetic. They model no particular place.
+The sample output and inference masks are demonstrations, not survey, navigation or hazard products.
+
+The two local .c3d files are quantized derivatives of the project's context and map models.
+The independent evaluation described in the delivery report compares predicted masks against ESA WorldCover 2021 v200.
+Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.
+https://esa-worldcover.org/en/data-access
+https://doi.org/10.5281/zenodo.7254221
+No evaluation labels or auxiliary satellite observations are distributed as model inputs.

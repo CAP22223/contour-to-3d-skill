@@ -1,0 +1,348 @@
+{
+  "areas": [
+    {
+      "area": "aletsch",
+      "role": "train",
+      "xyz": {
+        "mpp": 26.320950194060735,
+        "lon": 8.06,
+        "lat": 46.473,
+        "z": 12,
+        "x0": 2138,
+        "y0": 1448,
+        "off": [
+          171,
+          98
+        ],
+        "point": [
+          265.45155555556994,
+          265.4168292946415
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/2138/1448.png",
+        "https://tile.opentopomap.org/12/2139/1448.png",
+        "https://tile.opentopomap.org/12/2140/1448.png",
+        "https://tile.opentopomap.org/12/2138/1449.png",
+        "https://tile.opentopomap.org/12/2139/1449.png",
+        "https://tile.opentopomap.org/12/2140/1449.png",
+        "https://tile.opentopomap.org/12/2138/1450.png",
+        "https://tile.opentopomap.org/12/2139/1450.png",
+        "https://tile.opentopomap.org/12/2140/1450.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2138/1448.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2139/1448.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2140/1448.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2138/1449.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2139/1449.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2140/1449.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2138/1450.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2139/1450.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2140/1450.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E006_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "996038d3954a643c0a281dc8338e5e550fab1e35a5447540dc97722b5f2e8b17",
+        "h.npy": "43999dea340dbeb75594c76afc79105033ae15e082def2e5d079ad53d483ac25",
+        "cover.png": "73fc306312ca7f1bd261a2f08e4592bab7c5ab5cbd58f828424ac7cca0e89512"
+      }
+    },
+    {
+      "area": "blanc",
+      "role": "train",
+      "xyz": {
+        "mpp": 26.62547956114328,
+        "lon": 6.868,
+        "lat": 45.84,
+        "z": 12,
+        "x0": 2125,
+        "y0": 1458,
+        "off": [
+          27,
+          200
+        ],
+        "point": [
+          265.499911111081,
+          265.1750745322788
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/2125/1458.png",
+        "https://tile.opentopomap.org/12/2126/1458.png",
+        "https://tile.opentopomap.org/12/2127/1458.png",
+        "https://tile.opentopomap.org/12/2125/1459.png",
+        "https://tile.opentopomap.org/12/2126/1459.png",
+        "https://tile.opentopomap.org/12/2127/1459.png",
+        "https://tile.opentopomap.org/12/2125/1460.png",
+        "https://tile.opentopomap.org/12/2126/1460.png",
+        "https://tile.opentopomap.org/12/2127/1460.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2125/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2126/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2125/1459.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2126/1459.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1459.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2125/1460.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2126/1460.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1460.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E006_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "20170f7edb9445ab7c8d12bcf763a0dda410b9a46a4d59d6e2eb5898e7091a80",
+        "h.npy": "e320772b49c9add0b844d95f1a09aabf37e1b26b5a4f000ed0f8d7de7969ff13",
+        "cover.png": "1282c41bf903fac8545bca3321b76470e02b3dbf3fc76760523ba595aa8b71ec"
+      }
+    },
+    {
+      "area": "bend",
+      "role": "train",
+      "xyz": {
+        "mpp": 30.571167953956937,
+        "lon": -111.51,
+        "lat": 36.879,
+        "z": 12,
+        "x0": 778,
+        "y0": 1595,
+        "off": [
+          59,
+          0
+        ],
+        "point": [
+          264.58399999997346,
+          258.25983241398353
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/778/1595.png",
+        "https://tile.opentopomap.org/12/779/1595.png",
+        "https://tile.opentopomap.org/12/780/1595.png",
+        "https://tile.opentopomap.org/12/778/1596.png",
+        "https://tile.opentopomap.org/12/779/1596.png",
+        "https://tile.opentopomap.org/12/780/1596.png",
+        "https://tile.opentopomap.org/12/778/1597.png",
+        "https://tile.opentopomap.org/12/779/1597.png",
+        "https://tile.opentopomap.org/12/780/1597.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/778/1595.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/779/1595.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/780/1595.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/778/1596.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/779/1596.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/780/1596.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/778/1597.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/779/1597.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/780/1597.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W114_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "ed8d3b065921b80b1d760bfe9a7fd7cf6772497e10bdab0125da884de72cb233",
+        "h.npy": "974707a7c849ec5e591553110ef35c5e27b7fed58c76a0157211518ef7e44851",
+        "cover.png": "ed95a69739bb95ae800284cb8467075b9b905f7622e292009b156044becfb62d"
+      }
+    },
+    {
+      "area": "west",
+      "role": "train",
+      "xyz": {
+        "mpp": 30.821114513734845,
+        "lon": -112.48,
+        "lat": 36.25,
+        "z": 12,
+        "x0": 767,
+        "y0": 1603,
+        "off": [
+          49,
+          226
+        ],
+        "point": [
+          265.2542222221964,
+          265.31668636761606
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/767/1603.png",
+        "https://tile.opentopomap.org/12/768/1603.png",
+        "https://tile.opentopomap.org/12/769/1603.png",
+        "https://tile.opentopomap.org/12/767/1604.png",
+        "https://tile.opentopomap.org/12/768/1604.png",
+        "https://tile.opentopomap.org/12/769/1604.png",
+        "https://tile.opentopomap.org/12/767/1605.png",
+        "https://tile.opentopomap.org/12/768/1605.png",
+        "https://tile.opentopomap.org/12/769/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/767/1603.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/768/1603.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/769/1603.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/767/1604.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/768/1604.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/769/1604.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/767/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/768/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/769/1605.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W114_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "83681fee755c2fde2f77ea12860b93765e1d9c16cb52aa68d5cef312f0393737",
+        "h.npy": "df41458ef70b9e537d3e94acad547bf248d0b0ea6878e523d942e8fcecc7cc38",
+        "cover.png": "8c5b9ce79f65d03a7b97dd4fdbc5143f8cd00ec4d7d807e91185dc3532468d79"
+      }
+    },
+    {
+      "area": "alps",
+      "role": "test",
+      "xyz": {
+        "mpp": 26.560132435648498,
+        "lon": 7.6585,
+        "lat": 45.9764,
+        "z": 12,
+        "x0": 2134,
+        "y0": 1456,
+        "off": [
+          26,
+          141
+        ],
+        "point": [
+          264.9980444444809,
+          265.19437340681907
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/2134/1456.png",
+        "https://tile.opentopomap.org/12/2135/1456.png",
+        "https://tile.opentopomap.org/12/2136/1456.png",
+        "https://tile.opentopomap.org/12/2134/1457.png",
+        "https://tile.opentopomap.org/12/2135/1457.png",
+        "https://tile.opentopomap.org/12/2136/1457.png",
+        "https://tile.opentopomap.org/12/2134/1458.png",
+        "https://tile.opentopomap.org/12/2135/1458.png",
+        "https://tile.opentopomap.org/12/2136/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2134/1456.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2135/1456.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2136/1456.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2134/1457.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2135/1457.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2136/1457.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2134/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2135/1458.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2136/1458.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E006_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "383a40d031e8faa80b0fe03e5c3f851997f9d4c309a8d2e5a845ef0373cd2841",
+        "h.npy": "fdcff779312593618ab11f13d30a60b93efbbd3aa5b0cbae8e079ab286116d89",
+        "cover.png": "fe442696e98023f5d6367b441027569f22b9700d0102ad1e2163c2d82a8c2713"
+      }
+    },
+    {
+      "area": "canyon",
+      "role": "test",
+      "xyz": {
+        "mpp": 30.877814534469273,
+        "lon": -112.123,
+        "lat": 36.106,
+        "z": 12,
+        "x0": 771,
+        "y0": 1605,
+        "off": [
+          65,
+          234
+        ],
+        "point": [
+          265.09208888886496,
+          264.936815805675
+        ]
+      },
+      "map_size": [
+        530,
+        530
+      ],
+      "sources": [
+        "https://tile.opentopomap.org/12/771/1605.png",
+        "https://tile.opentopomap.org/12/772/1605.png",
+        "https://tile.opentopomap.org/12/773/1605.png",
+        "https://tile.opentopomap.org/12/771/1606.png",
+        "https://tile.opentopomap.org/12/772/1606.png",
+        "https://tile.opentopomap.org/12/773/1606.png",
+        "https://tile.opentopomap.org/12/771/1607.png",
+        "https://tile.opentopomap.org/12/772/1607.png",
+        "https://tile.opentopomap.org/12/773/1607.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/771/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/772/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/773/1605.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/771/1606.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/772/1606.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/773/1606.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/771/1607.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/772/1607.png",
+        "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/773/1607.png",
+        "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36W114_Map.tif"
+      ],
+      "hashes": {
+        "base.png": "a942532dc828321f1a42a2e0b6e7aa43c1b6c16b4fa38d118e4d5e8601428e14",
+        "h.npy": "ada2bf1b71c364e54d0ea6ad7822ad7240ac8ded16f77e0d5a107cd1b16f24fd",
+        "cover.png": "764036bda4e455a6ac263b307edeb3f52c88638a5d1fe314030222c0ef83fa55"
+      }
+    }
+  ],
+  "results": {
+    "seed": 71,
+    "samples": [
+      136000,
+      42000,
+      8432
+    ],
+    "train": [
+      "aletsch",
+      "blanc",
+      "bend",
+      "west"
+    ],
+    "test": {
+      "alps": {
+        "raw": {
+          "tp": 107523,
+          "reference": 126934,
+          "prediction": 129758,
+          "iou": 0.7208,
+          "precision": 0.8286,
+          "recall": 0.8471
+        }
+      },
+      "canyon": {
+        "raw": {
+          "tp": 1786,
+          "reference": 1876,
+          "prediction": 3134,
+          "iou": 0.554,
+          "precision": 0.5699,
+          "recall": 0.952
+        },
+        "seeded": {
+          "tp": 1530,
+          "reference": 1876,
+          "prediction": 2671,
+          "iou": 0.5071,
+          "precision": 0.5728,
+          "recall": 0.8156
+        }
+      }
+    }
+  }
+}

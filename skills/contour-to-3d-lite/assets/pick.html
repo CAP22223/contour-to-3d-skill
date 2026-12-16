@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等高线与地名标定</title><style>
+*{box-sizing:border-box}body{background:#10212d;color:#dbe4e1;font:15px/1.6 "Microsoft YaHei",sans-serif;margin:0;display:grid;grid-template-columns:minmax(320px,1fr) 335px}main{padding:2vw;overflow:auto;max-height:100vh}aside{padding:22px;background:#172f3a;height:100vh;overflow:auto}h1{font:28px SimSun;margin:12px 0;color:#f8d79d}p{color:#b9c9cf;font-size:14px}
+#map{display:block;width:100%;cursor:crosshair}label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}input,button,select{color:inherit;background:#0f2531;border:1px solid #607d82;border-radius:4px;padding:7px;font:inherit}input,select{width:130px}input[type=color]{height:39px}button{cursor:pointer;margin:5px 3px 5px 0}button:hover{border-color:#ffc981}#save{background:#f4d8a5;color:#1c3643}small,output{color:#f4d8a5}output{display:block}li{font-size:13px}#warning{color:#ffd69b}@media(max-width:760px){body{display:block}main{height:47vh}aside{height:auto}}
+</style>
+<main><canvas id="map"></canvas></main>
+<aside><small>CONTOUR　/　CALIBRATION</small><h1>等高线与地名标定</h1>
+<p>右键单击原图吸取线色。填入该线高程，左键单击线条，青色高亮显示追踪范围。每条连续线只需标一次。峰顶或鞍部用「已知点」补充。</p>
+<label>工具<select id="tool"><option value="label">地名旁注</option><option value="line" selected>等高线</option><option value="point">已知点</option><option value="sample">吸取线色</option></select></label>
+<label>显示地名<input id="name" placeholder="如 费拉"></label>
+<label>原图拼写<input id="local" placeholder="如 Fira"></label>
+<p>选「地名旁注」，在地物或图标中心单击。输入原图拼写，可保留双语地名。</p>
+<label>线色<input id="ink" type="color" value="#885228"></label><label>容差<input id="tol" type="number" min="0" max="100" value="18"></label>
+<label>高程 / 米<input id="z" type="number" step="any" placeholder="必填"></label>
+<label>地图宽 / 米<input id="w" type="number" min="0" placeholder="东西跨度"></label>
+<label>地图高 / 米<input id="h" type="number" min="0" placeholder="南北跨度"></label>
+<label>显示缩放<input id="zoom" type="range" min="100" max="500" value="100"></label>
+<button id="back">撤销</button><button id="places">导出地名</button><button id="save">下载 project.json</button>
+<output id="warning"></output><ol id="list"></ol><p>把 JSON 和原图存在同一目录。若高亮串线，先清理底图，或用高程网格。地图上的蓝色不自动判定为海面，水域另配掩膜。</p></aside>
+<script>
+const I=__DATA__;
+const $=s=>document.getElementById(s),map=$('map'),ctx=map.getContext('2d',{willReadFrequently:true}),img=new Image,marks=[];
+let W,H,data;
+function render(){
+ const buf=new ImageData(new Uint8ClampedArray(data),W,H),a=buf.data,ink=$('ink').value.match(/[a-f0-9]{2}/ig).map(v=>parseInt(v,16)),tol=+$('tol').value;
+ const test=p=>Math.abs(data[4*p]-ink[0])<=tol&&Math.abs(data[4*p+1]-ink[1])<=tol&&Math.abs(data[4*p+2]-ink[2])<=tol;
+ let visited=new Uint8Array(W*H),err='',rows=[];
+ for(const [x,y,z,t] of marks){
+  if(t==="label"){rows.push("地名　"+z);continue}
+  if(t==='point'){rows.push('点　'+z+' m');continue}
+  let best=1000,start=-1;
+  for(let j=Math.max(0,y-5);j<=Math.min(y+5,H-1);j++)for(let i=Math.max(0,x-5);i<=Math.min(W-1,x+5);i++){
+   const r=(x-i)**2+(y-j)**2;if(r<best&&test(j*W+i)){best=r;start=j*W+i}
+  }
+  if(start<0||visited[start]){err=start<0?'未找到线，请调整取色或撤销。':'重复点选或串线，请撤销。';rows.push('需复核　'+z+' m');continue}
+  let stack=[start],n=0;visited[start]=1;
+  while(stack.length){
+   const p=stack.pop(),x0=p%W,y0=Math.floor(p/W);n++;
+   a.set([0,170,203],4*p);
+   for(let j=Math.max(0,y0-1);j<=Math.min(H-1,y0+1);j++)for(let i=Math.max(0,x0-1);i<=Math.min(W-1,x0+1);i++){
+    const q=j*W+i;if(!visited[q]&&test(q)){visited[q]=1;stack.push(q)}
+   }
+  }
+  if(n<3||n>=W*H*.22)err='色块过小或过大，请检查线色。';
+  rows.push('线　'+z+' m　·　'+n+' 像素')
+ }
+ ctx.putImageData(buf,0,0);$('list').replaceChildren();
+ marks.forEach(([x,y,z],i)=>{
+  ctx.fillStyle='#cf4524';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.font='bold 13px sans-serif';ctx.fillText(z,x+6,y-3);
+  let li=document.createElement('li');li.textContent=rows[i]+'　('+x+', '+y+')';$('list').appendChild(li)
+ });
+ $('warning').textContent=err;return !err
+}
+img.onload=()=>{W=map.width=img.width;H=map.height=img.height;ctx.drawImage(img,0,0);data=ctx.getImageData(0,0,W,H).data};
+img.src='data:image/png;base64,'+I.picture;
+map.oncontextmenu=e=>e.preventDefault();
+map.onpointerdown=e=>{
+ const r=map.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*W/r.width),y=Math.floor((e.clientY-r.top)*H/r.height);
+ if($('tool').value==='label'&&e.button!==2){
+  if(!$('name').value.trim()){$('warning').textContent='先输入地名。';return}
+  marks.push([x,y,$('name').value.trim(),'label',$('local').value.trim()]);
+ }else if(e.button===2||$('tool').value==='sample'){
+  $('ink').value='#'+Array.from(data.slice(4*(y*W+x),4*(y*W+x)+3),v=>v.toString(16).padStart(2,'0')).join('');$('tool').value='line';
+ }else{
+  if(!$('z').value){$('warning').textContent='请先输入已知高程。';return}
+  marks.push([x,y,+$('z').value,$('tool').value])
+ }
+ render()
+};
+$('zoom').oninput=()=>map.style.width=$('zoom').value+'%';
+$('ink').onchange=$('tol').onchange=render;
+$('back').onclick=()=>{marks.pop();render()};
+const labels=()=>marks.filter(a=>a[3]==='label').map(([x,y,name,t,local])=>({name,local,xy:[x,y]}));
+$('places').onclick=()=>{
+ if(!labels().length){$('warning').textContent='请先标注地名。';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({labels:labels()},null,2)],{type:'application/json'}));a.download='labels.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('save').onclick=()=>{
+ if(!render())return;
+ let seeds=marks.filter(a=>a[3]==='line').map(a=>a.slice(0,3)),points=marks.filter(a=>a[3]==='point').map(a=>a.slice(0,3));
+ if(!seeds.length||new Set(marks.filter(a=>a[3]!=="label").map(a=>a[2])).size<2||!(+$('w').value>0&&+$('h').value>0)){$('warning').textContent='请标定至少两种高度，并填写地图尺寸。';return}
+ const project={labels:labels(),title:I.file,texture:I.file,size_m:[+$('w').value,+$('h').value],style:0,raster:{color:$('ink').value,tolerance:+$('tol').value,seeds},points};
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}));a.download='project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+</script></html>

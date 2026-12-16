@@ -1,0 +1,15 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+skills/** -text
+docs/*.html -text
+*.webp binary
+*.jpg binary
+*.png binary
+*.ico binary
+*.exe binary
+*.c3d binary
+*.npy binary
+*.npz binary
+*.onnx binary

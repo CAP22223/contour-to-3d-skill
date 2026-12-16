@@ -1,0 +1,73 @@
+{
+  "title": "等高线标定样例",
+  "subtitle": "Synthetic cone  ·  30 m contours",
+  "texture": "map.png",
+  "size_m": [
+    4800,
+    4800
+  ],
+  "resolution": 161,
+  "points": [
+    [
+      240,
+      240,
+      240
+    ]
+  ],
+  "interval_m": 30,
+  "exaggeration": 5,
+  "style": 0,
+  "labels": [
+    {
+      "name": "峰顶 · 240 m",
+      "xy": [
+        240,
+        240
+      ]
+    }
+  ],
+  "sources": [
+    "Synthetic cone: elevation in metres = 240 − radius in pixels, inside radius 210. Entirely synthetic."
+  ],
+  "raster": {
+    "color": "#885228",
+    "tolerance": 12,
+    "seeds": [
+      [
+        450,
+        240,
+        30
+      ],
+      [
+        420,
+        240,
+        60
+      ],
+      [
+        390,
+        240,
+        90
+      ],
+      [
+        360,
+        240,
+        120
+      ],
+      [
+        330,
+        240,
+        150
+      ],
+      [
+        300,
+        240,
+        180
+      ],
+      [
+        270,
+        240,
+        210
+      ]
+    ]
+  }
+}

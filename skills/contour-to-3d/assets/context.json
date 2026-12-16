@@ -1,0 +1,81 @@
+{
+ "context": {
+  "thresholds": [
+   0.5,
+   0.4
+  ],
+  "file": "context.onnx"
+ },
+ "spectral": {
+  "thresholds": [
+   0.35,
+   0.35
+  ],
+  "file": "spectral.onnx"
+ },
+ "fusion": {
+  "thresholds": [
+   0.35,
+   0.75
+  ],
+  "file": "fusion.onnx"
+ },
+ "relief": {
+  "model": [
+   {
+    "map": 0.5,
+    "context": 0.5
+   },
+   {
+    "map": 0.5,
+    "context": 0.5
+   }
+  ],
+  "thresholds": [
+   0.5,
+   0.5
+  ],
+  "validation": [
+   0.7752,
+   0.70434
+  ]
+ },
+ "icefusion": {
+  "model": [
+   {
+    "wide": 0.25,
+    "local": 0.5,
+    "fusion": 0.25
+   },
+   {
+    "wide": 0.5,
+    "local": 0.25,
+    "fusion": 0.25
+   }
+  ],
+  "thresholds": [
+   0.35,
+   0.8
+  ],
+  "validation": [
+   0.8249,
+   0.90157
+  ]
+ },
+ "adaptive": {
+  "model": [
+   {
+    "wide": 0.25,
+    "local": 0.5,
+    "fusion": 0.25
+   },
+   {
+    "fusion": 1.0
+   }
+  ],
+  "thresholds": [
+   0.35,
+   0.75
+  ]
+ }
+}

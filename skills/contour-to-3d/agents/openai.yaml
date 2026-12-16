@@ -1,0 +1,4 @@
+interface:
+  display_name: "等高线三维地形"
+  short_description: "把等高线原图和高程数据转换为可离线旋转、标注和演示的三维地形"
+  default_prompt: "请用 $contour-to-3d 核对地形图高程，生成保留原图的离线三维模型。"

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>等高线与地名标定</title><style>
+*{box-sizing:border-box}body{background:#10212d;color:#dbe4e1;font:15px/1.6 "Microsoft YaHei",sans-serif;margin:0;display:grid;grid-template-columns:minmax(320px,1fr) 335px}main{padding:2vw;overflow:auto;max-height:100vh}aside{padding:22px;background:#172f3a;height:100vh;overflow:auto}h1{font:28px SimSun;margin:12px 0;color:#f8d79d}p{color:#b9c9cf;font-size:14px}
+#map{display:block;width:100%;cursor:crosshair}label{display:flex;align-items:center;justify-content:space-between;margin:8px 0}input,button,select{color:inherit;background:#0f2531;border:1px solid #607d82;border-radius:4px;padding:7px;font:inherit}input,select{width:130px}input[type=color]{height:39px}button{cursor:pointer;margin:5px 3px 5px 0}button:hover{border-color:#ffc981}#save{background:#f4d8a5;color:#1c3643}small,output{color:#f4d8a5}output{display:block}li{font-size:13px}#warning{color:#ffd69b}@media(max-width:760px){body{display:block}main{height:47vh}aside{height:auto}}
+</style>
+<main><canvas id="map"></canvas></main>
+<aside><small>CONTOUR　/　CALIBRATION</small><h1>等高线与地名标定</h1>
+<p>右键单击原图吸取线色。填入该线高程，左键单击线条，青色高亮显示追踪范围。每条连续线只需标一次。峰顶或鞍部用「已知点」补充。</p>
+<label>工具<select id="tool"><option value="label">地名旁注</option><option value="line" selected>等高线</option><option value="point">已知点</option><option value="sample">吸取线色</option></select></label>
+<label>显示地名<input id="name" placeholder="如 费拉"></label>
+<label>原图拼写<input id="local" placeholder="如 Fira"></label>
+<p>选「地名旁注」，在地物或图标中心单击。输入原图拼写，可保留双语地名。</p>
+<label>线色<input id="ink" type="color" value="#885228"></label><label>容差<input id="tol" type="number" min="0" max="100" value="18"></label>
+<label>高程 / 米<input id="z" type="number" step="any" placeholder="必填"></label>
+<label>地图宽 / 米<input id="w" type="number" min="0" placeholder="东西跨度"></label>
+<label>地图高 / 米<input id="h" type="number" min="0" placeholder="南北跨度"></label>
+<label>显示缩放<input id="zoom" type="range" min="100" max="500" value="100"></label>
+<button id="back">撤销</button><button id="places">导出地名</button><button id="save">下载 project.json</button>
+<output id="warning"></output><ol id="list"></ol><p>把 JSON 和原图存在同一目录。若高亮串线，先清理底图，或用高程网格。地图上的蓝色不自动判定为海面，水域另配掩膜。</p></aside>
+<script>
+const I={"file":"map.png","picture":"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"};
+const $=s=>document.getElementById(s),map=$('map'),ctx=map.getContext('2d',{willReadFrequently:true}),img=new Image,marks=[];
+let W,H,data;
+function render(){
+ const buf=new ImageData(new Uint8ClampedArray(data),W,H),a=buf.data,ink=$('ink').value.match(/[a-f0-9]{2}/ig).map(v=>parseInt(v,16)),tol=+$('tol').value;
+ const test=p=>Math.abs(data[4*p]-ink[0])<=tol&&Math.abs(data[4*p+1]-ink[1])<=tol&&Math.abs(data[4*p+2]-ink[2])<=tol;
+ let visited=new Uint8Array(W*H),err='',rows=[];
+ for(const [x,y,z,t] of marks){
+  if(t==="label"){rows.push("地名　"+z);continue}
+  if(t==='point'){rows.push('点　'+z+' m');continue}
+  let best=1000,start=-1;
+  for(let j=Math.max(0,y-5);j<=Math.min(y+5,H-1);j++)for(let i=Math.max(0,x-5);i<=Math.min(W-1,x+5);i++){
+   const r=(x-i)**2+(y-j)**2;if(r<best&&test(j*W+i)){best=r;start=j*W+i}
+  }
+  if(start<0||visited[start]){err=start<0?'未找到线，请调整取色或撤销。':'重复点选或串线，请撤销。';rows.push('需复核　'+z+' m');continue}
+  let stack=[start],n=0;visited[start]=1;
+  while(stack.length){
+   const p=stack.pop(),x0=p%W,y0=Math.floor(p/W);n++;
+   a.set([0,170,203],4*p);
+   for(let j=Math.max(0,y0-1);j<=Math.min(H-1,y0+1);j++)for(let i=Math.max(0,x0-1);i<=Math.min(W-1,x0+1);i++){
+    const q=j*W+i;if(!visited[q]&&test(q)){visited[q]=1;stack.push(q)}
+   }
+  }
+  if(n<3||n>=W*H*.22)err='色块过小或过大，请检查线色。';
+  rows.push('线　'+z+' m　·　'+n+' 像素')
+ }
+ ctx.putImageData(buf,0,0);$('list').replaceChildren();
+ marks.forEach(([x,y,z],i)=>{
+  ctx.fillStyle='#cf4524';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();ctx.font='bold 13px sans-serif';ctx.fillText(z,x+6,y-3);
+  let li=document.createElement('li');li.textContent=rows[i]+'　('+x+', '+y+')';$('list').appendChild(li)
+ });
+ $('warning').textContent=err;return !err
+}
+img.onload=()=>{W=map.width=img.width;H=map.height=img.height;ctx.drawImage(img,0,0);data=ctx.getImageData(0,0,W,H).data};
+img.src='data:image/png;base64,'+I.picture;
+map.oncontextmenu=e=>e.preventDefault();
+map.onpointerdown=e=>{
+ const r=map.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*W/r.width),y=Math.floor((e.clientY-r.top)*H/r.height);
+ if($('tool').value==='label'&&e.button!==2){
+  if(!$('name').value.trim()){$('warning').textContent='先输入地名。';return}
+  marks.push([x,y,$('name').value.trim(),'label',$('local').value.trim()]);
+ }else if(e.button===2||$('tool').value==='sample'){
+  $('ink').value='#'+Array.from(data.slice(4*(y*W+x),4*(y*W+x)+3),v=>v.toString(16).padStart(2,'0')).join('');$('tool').value='line';
+ }else{
+  if(!$('z').value){$('warning').textContent='请先输入已知高程。';return}
+  marks.push([x,y,+$('z').value,$('tool').value])
+ }
+ render()
+};
+$('zoom').oninput=()=>map.style.width=$('zoom').value+'%';
+$('ink').onchange=$('tol').onchange=render;
+$('back').onclick=()=>{marks.pop();render()};
+const labels=()=>marks.filter(a=>a[3]==='label').map(([x,y,name,t,local])=>({name,local,xy:[x,y]}));
+$('places').onclick=()=>{
+ if(!labels().length){$('warning').textContent='请先标注地名。';return}
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({labels:labels()},null,2)],{type:'application/json'}));a.download='labels.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('save').onclick=()=>{
+ if(!render())return;
+ let seeds=marks.filter(a=>a[3]==='line').map(a=>a.slice(0,3)),points=marks.filter(a=>a[3]==='point').map(a=>a.slice(0,3));
+ if(!seeds.length||new Set(marks.filter(a=>a[3]!=="label").map(a=>a[2])).size<2||!(+$('w').value>0&&+$('h').value>0)){$('warning').textContent='请标定至少两种高度，并填写地图尺寸。';return}
+ const project={labels:labels(),title:I.file,texture:I.file,size_m:[+$('w').value,+$('h').value],style:0,raster:{color:$('ink').value,tolerance:+$('tol').value,seeds},points};
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(project,null,2)],{type:'application/json'}));a.download='project.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+</script></html>

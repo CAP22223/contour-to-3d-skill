@@ -1,0 +1,83 @@
+{
+  "title": "门登霍尔冰川",
+  "subtitle": "Mendenhall Glacier  /  Alaska",
+  "dem": "h.npy",
+  "size_m": [
+    7016.727526262768,
+    7016.727526262768
+  ],
+  "texture": "base.png",
+  "sources": [
+    {
+      "label": "原图 © OpenTopoMap CC BY-SA",
+      "url": "https://opentopomap.org/about"
+    },
+    {
+      "label": "© OpenStreetMap contributors & SRTM",
+      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "label": "Mapzen 高程来源",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+    },
+    {
+      "label": "输入瓦片 1",
+      "url": "https://tile.opentopomap.org/12/516/1223.png"
+    },
+    {
+      "label": "输入瓦片 2",
+      "url": "https://tile.opentopomap.org/12/517/1223.png"
+    },
+    {
+      "label": "输入瓦片 3",
+      "url": "https://tile.opentopomap.org/12/516/1224.png"
+    },
+    {
+      "label": "输入瓦片 4",
+      "url": "https://tile.opentopomap.org/12/517/1224.png"
+    },
+    {
+      "label": "输入瓦片 5",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/516/1223.png"
+    },
+    {
+      "label": "输入瓦片 6",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/517/1223.png"
+    },
+    {
+      "label": "输入瓦片 7",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/516/1224.png"
+    },
+    {
+      "label": "输入瓦片 8",
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/517/1224.png"
+    }
+  ],
+  "native_grid": true,
+  "tilt": 44,
+  "azimuth": -12,
+  "interval_m": 100,
+  "exaggeration": 1.28,
+  "labels": [
+    {
+      "name": "门登霍尔冰川",
+      "local": "Mendenhall Glacier",
+      "xy": [
+        213,
+        185
+      ]
+    },
+    {
+      "name": "斯特罗勒怀特山",
+      "local": "Stroller White Mountain",
+      "xy": [
+        73,
+        112
+      ]
+    }
+  ],
+  "surface": {
+    "engine": "lite",
+    "show": true
+  }
+}

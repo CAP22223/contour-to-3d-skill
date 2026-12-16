@@ -1,0 +1,2751 @@
+{
+ "title": "冰雪范围与水面复验 · 等权逐图 IoU 百分比",
+ "methods": [
+  "第五轮自动",
+  "高精度网格",
+  "多期观测",
+  "跨区模型",
+  "历史标注版"
+ ],
+ "means": {
+  "None": {
+   "第五轮自动": 90.5936,
+   "高精度网格": 91.3991,
+   "多期观测": 91.6268,
+   "跨区模型": 91.6802,
+   "历史标注版": 92.126
+  },
+  "1": {
+   "第五轮自动": 86.4804,
+   "高精度网格": 88.3597,
+   "多期观测": 88.8912,
+   "跨区模型": 89.0156,
+   "历史标注版": 90.0559
+  },
+  "2": {
+   "第五轮自动": 91.0827,
+   "高精度网格": 91.0827,
+   "多期观测": 91.0827,
+   "跨区模型": 91.0827,
+   "历史标注版": 91.0827
+  },
+  "3": {
+   "第五轮自动": 97.0162,
+   "高精度网格": 97.0162,
+   "多期观测": 97.0162,
+   "跨区模型": 97.0162,
+   "历史标注版": 97.0162
+  }
+ },
+ "models": {
+  "seasonal": {
+   "base": 0.0,
+   "threshold": 0.4,
+   "models": {
+    "ice-geo-a": 0.5,
+    "ice-geo-b": 0.5
+   }
+  },
+  "regional": {
+   "base": 0.0,
+   "threshold": 0.35,
+   "models": {
+    "ice-reg-a": 0.5,
+    "ice-reg-b": 0.5
+   }
+  }
+ },
+ "regions": [
+  {
+   "key": "baker",
+   "title": "贝克火山",
+   "target": 1,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 75047,
+     "ref": 78722,
+     "pred": 85516,
+     "iou": 0.841419,
+     "false_pixels": 10469,
+     "missed": 3675,
+     "fraction": 0.3262177
+    },
+    "高精度网格": {
+     "tp": 72989,
+     "ref": 78722,
+     "pred": 79574,
+     "iou": 0.855604,
+     "false_pixels": 6585,
+     "missed": 5733,
+     "fraction": 0.3035507
+    },
+    "多期观测": {
+     "tp": 72780,
+     "ref": 78722,
+     "pred": 79124,
+     "iou": 0.855571,
+     "false_pixels": 6344,
+     "missed": 5942,
+     "fraction": 0.3018341
+    },
+    "跨区模型": {
+     "tp": 72317,
+     "ref": 78722,
+     "pred": 78315,
+     "iou": 0.8536,
+     "false_pixels": 5998,
+     "missed": 6405,
+     "fraction": 0.298748
+    },
+    "历史标注版": {
+     "tp": 72239,
+     "ref": 78722,
+     "pred": 76760,
+     "iou": 0.867809,
+     "false_pixels": 4521,
+     "missed": 6483,
+     "fraction": 0.2928162
+    }
+   }
+  },
+  {
+   "key": "matanuska",
+   "title": "马塔努斯卡冰川",
+   "target": 1,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 36474,
+     "ref": 46366,
+     "pred": 54418,
+     "iou": 0.567159,
+     "false_pixels": 17944,
+     "missed": 9892,
+     "fraction": 0.2075882
+    },
+    "高精度网格": {
+     "tp": 36611,
+     "ref": 46366,
+     "pred": 50713,
+     "iou": 0.605461,
+     "false_pixels": 14102,
+     "missed": 9755,
+     "fraction": 0.1934547
+    },
+    "多期观测": {
+     "tp": 32586,
+     "ref": 46366,
+     "pred": 38694,
+     "iou": 0.620993,
+     "false_pixels": 6108,
+     "missed": 13780,
+     "fraction": 0.1476059
+    },
+    "跨区模型": {
+     "tp": 32373,
+     "ref": 46366,
+     "pred": 37798,
+     "iou": 0.62507,
+     "false_pixels": 5425,
+     "missed": 13993,
+     "fraction": 0.1441879
+    },
+    "历史标注版": {
+     "tp": 33636,
+     "ref": 46366,
+     "pred": 38959,
+     "iou": 0.650738,
+     "false_pixels": 5323,
+     "missed": 12730,
+     "fraction": 0.1486168
+    }
+   }
+  },
+  {
+   "key": "grey",
+   "title": "格雷冰川",
+   "target": 1,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 134338,
+     "ref": 143511,
+     "pred": 152121,
+     "iou": 0.832877,
+     "false_pixels": 17783,
+     "missed": 9173,
+     "fraction": 0.5802956
+    },
+    "高精度网格": {
+     "tp": 133583,
+     "ref": 143511,
+     "pred": 148642,
+     "iou": 0.842423,
+     "false_pixels": 15059,
+     "missed": 9928,
+     "fraction": 0.5670242
+    },
+    "多期观测": {
+     "tp": 134939,
+     "ref": 143511,
+     "pred": 147838,
+     "iou": 0.862726,
+     "false_pixels": 12899,
+     "missed": 8572,
+     "fraction": 0.5639572
+    },
+    "跨区模型": {
+     "tp": 134897,
+     "ref": 143511,
+     "pred": 147953,
+     "iou": 0.861593,
+     "false_pixels": 13056,
+     "missed": 8614,
+     "fraction": 0.5643959
+    },
+    "历史标注版": {
+     "tp": 130277,
+     "ref": 143511,
+     "pred": 136588,
+     "iou": 0.869545,
+     "false_pixels": 6311,
+     "missed": 13234,
+     "fraction": 0.5210419
+    }
+   }
+  },
+  {
+   "key": "mississippi",
+   "title": "密西西比河",
+   "target": 2,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 28639,
+     "ref": 29023,
+     "pred": 30430,
+     "iou": 0.929415,
+     "false_pixels": 1791,
+     "missed": 384,
+     "fraction": 0.1160812
+    },
+    "高精度网格": {
+     "tp": 28639,
+     "ref": 29023,
+     "pred": 30430,
+     "iou": 0.929415,
+     "false_pixels": 1791,
+     "missed": 384,
+     "fraction": 0.1160812
+    },
+    "多期观测": {
+     "tp": 28639,
+     "ref": 29023,
+     "pred": 30430,
+     "iou": 0.929415,
+     "false_pixels": 1791,
+     "missed": 384,
+     "fraction": 0.1160812
+    },
+    "跨区模型": {
+     "tp": 28639,
+     "ref": 29023,
+     "pred": 30430,
+     "iou": 0.929415,
+     "false_pixels": 1791,
+     "missed": 384,
+     "fraction": 0.1160812
+    },
+    "历史标注版": {
+     "tp": 28639,
+     "ref": 29023,
+     "pred": 30430,
+     "iou": 0.929415,
+     "false_pixels": 1791,
+     "missed": 384,
+     "fraction": 0.1160812
+    }
+   }
+  },
+  {
+   "key": "jamuna",
+   "title": "贾木纳河",
+   "target": 2,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 71967,
+     "ref": 73190,
+     "pred": 80387,
+     "iou": 0.88184,
+     "false_pixels": 8420,
+     "missed": 1223,
+     "fraction": 0.3066521
+    },
+    "高精度网格": {
+     "tp": 71967,
+     "ref": 73190,
+     "pred": 80387,
+     "iou": 0.88184,
+     "false_pixels": 8420,
+     "missed": 1223,
+     "fraction": 0.3066521
+    },
+    "多期观测": {
+     "tp": 71967,
+     "ref": 73190,
+     "pred": 80387,
+     "iou": 0.88184,
+     "false_pixels": 8420,
+     "missed": 1223,
+     "fraction": 0.3066521
+    },
+    "跨区模型": {
+     "tp": 71967,
+     "ref": 73190,
+     "pred": 80387,
+     "iou": 0.88184,
+     "false_pixels": 8420,
+     "missed": 1223,
+     "fraction": 0.3066521
+    },
+    "历史标注版": {
+     "tp": 71967,
+     "ref": 73190,
+     "pred": 80387,
+     "iou": 0.88184,
+     "false_pixels": 8420,
+     "missed": 1223,
+     "fraction": 0.3066521
+    }
+   }
+  },
+  {
+   "key": "columbia",
+   "title": "胡德河谷北缘",
+   "target": 2,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 2256,
+     "ref": 2298,
+     "pred": 2282,
+     "iou": 0.97074,
+     "false_pixels": 26,
+     "missed": 42,
+     "fraction": 0.0087051
+    },
+    "高精度网格": {
+     "tp": 2256,
+     "ref": 2298,
+     "pred": 2282,
+     "iou": 0.97074,
+     "false_pixels": 26,
+     "missed": 42,
+     "fraction": 0.0087051
+    },
+    "多期观测": {
+     "tp": 2256,
+     "ref": 2298,
+     "pred": 2282,
+     "iou": 0.97074,
+     "false_pixels": 26,
+     "missed": 42,
+     "fraction": 0.0087051
+    },
+    "跨区模型": {
+     "tp": 2256,
+     "ref": 2298,
+     "pred": 2282,
+     "iou": 0.97074,
+     "false_pixels": 26,
+     "missed": 42,
+     "fraction": 0.0087051
+    },
+    "历史标注版": {
+     "tp": 2256,
+     "ref": 2298,
+     "pred": 2282,
+     "iou": 0.97074,
+     "false_pixels": 26,
+     "missed": 42,
+     "fraction": 0.0087051
+    }
+   }
+  },
+  {
+   "key": "moselle",
+   "title": "摩泽尔河",
+   "target": 2,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 5011,
+     "ref": 5661,
+     "pred": 5050,
+     "iou": 0.879123,
+     "false_pixels": 39,
+     "missed": 650,
+     "fraction": 0.0192642
+    },
+    "高精度网格": {
+     "tp": 5011,
+     "ref": 5661,
+     "pred": 5050,
+     "iou": 0.879123,
+     "false_pixels": 39,
+     "missed": 650,
+     "fraction": 0.0192642
+    },
+    "多期观测": {
+     "tp": 5011,
+     "ref": 5661,
+     "pred": 5050,
+     "iou": 0.879123,
+     "false_pixels": 39,
+     "missed": 650,
+     "fraction": 0.0192642
+    },
+    "跨区模型": {
+     "tp": 5011,
+     "ref": 5661,
+     "pred": 5050,
+     "iou": 0.879123,
+     "false_pixels": 39,
+     "missed": 650,
+     "fraction": 0.0192642
+    },
+    "历史标注版": {
+     "tp": 5011,
+     "ref": 5661,
+     "pred": 5050,
+     "iou": 0.879123,
+     "false_pixels": 39,
+     "missed": 650,
+     "fraction": 0.0192642
+    }
+   }
+  },
+  {
+   "key": "craterlake",
+   "title": "火山口湖",
+   "target": 3,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 67381,
+     "ref": 68277,
+     "pred": 67413,
+     "iou": 0.986415,
+     "false_pixels": 32,
+     "missed": 896,
+     "fraction": 0.2571602
+    },
+    "高精度网格": {
+     "tp": 67381,
+     "ref": 68277,
+     "pred": 67413,
+     "iou": 0.986415,
+     "false_pixels": 32,
+     "missed": 896,
+     "fraction": 0.2571602
+    },
+    "多期观测": {
+     "tp": 67381,
+     "ref": 68277,
+     "pred": 67413,
+     "iou": 0.986415,
+     "false_pixels": 32,
+     "missed": 896,
+     "fraction": 0.2571602
+    },
+    "跨区模型": {
+     "tp": 67381,
+     "ref": 68277,
+     "pred": 67413,
+     "iou": 0.986415,
+     "false_pixels": 32,
+     "missed": 896,
+     "fraction": 0.2571602
+    },
+    "历史标注版": {
+     "tp": 67381,
+     "ref": 68277,
+     "pred": 67413,
+     "iou": 0.986415,
+     "false_pixels": 32,
+     "missed": 896,
+     "fraction": 0.2571602
+    }
+   }
+  },
+  {
+   "key": "santorini",
+   "title": "圣托里尼",
+   "target": 3,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 179520,
+     "ref": 179926,
+     "pred": 179889,
+     "iou": 0.995701,
+     "false_pixels": 369,
+     "missed": 406,
+     "fraction": 0.6862221
+    },
+    "高精度网格": {
+     "tp": 179520,
+     "ref": 179926,
+     "pred": 179889,
+     "iou": 0.995701,
+     "false_pixels": 369,
+     "missed": 406,
+     "fraction": 0.6862221
+    },
+    "多期观测": {
+     "tp": 179520,
+     "ref": 179926,
+     "pred": 179889,
+     "iou": 0.995701,
+     "false_pixels": 369,
+     "missed": 406,
+     "fraction": 0.6862221
+    },
+    "跨区模型": {
+     "tp": 179520,
+     "ref": 179926,
+     "pred": 179889,
+     "iou": 0.995701,
+     "false_pixels": 369,
+     "missed": 406,
+     "fraction": 0.6862221
+    },
+    "历史标注版": {
+     "tp": 179520,
+     "ref": 179926,
+     "pred": 179889,
+     "iou": 0.995701,
+     "false_pixels": 369,
+     "missed": 406,
+     "fraction": 0.6862221
+    }
+   }
+  },
+  {
+   "key": "geiranger",
+   "title": "盖朗厄尔峡湾",
+   "target": 3,
+   "stage": "previous",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 33494,
+     "ref": 35304,
+     "pred": 34017,
+     "iou": 0.934882,
+     "false_pixels": 523,
+     "missed": 1810,
+     "fraction": 0.1297646
+    },
+    "高精度网格": {
+     "tp": 33494,
+     "ref": 35304,
+     "pred": 34017,
+     "iou": 0.934882,
+     "false_pixels": 523,
+     "missed": 1810,
+     "fraction": 0.1297646
+    },
+    "多期观测": {
+     "tp": 33494,
+     "ref": 35304,
+     "pred": 34017,
+     "iou": 0.934882,
+     "false_pixels": 523,
+     "missed": 1810,
+     "fraction": 0.1297646
+    },
+    "跨区模型": {
+     "tp": 33494,
+     "ref": 35304,
+     "pred": 34017,
+     "iou": 0.934882,
+     "false_pixels": 523,
+     "missed": 1810,
+     "fraction": 0.1297646
+    },
+    "历史标注版": {
+     "tp": 33494,
+     "ref": 35304,
+     "pred": 34017,
+     "iou": 0.934882,
+     "false_pixels": 523,
+     "missed": 1810,
+     "fraction": 0.1297646
+    }
+   }
+  },
+  {
+   "key": "sonora",
+   "title": "索诺拉沙漠",
+   "target": 0,
+   "stage": "previous-control",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    }
+   }
+  },
+  {
+   "key": "atacama",
+   "title": "阿塔卡马盐滩",
+   "target": 0,
+   "stage": "previous-control",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 91445,
+     "iou": null,
+     "false_pixels": 91445,
+     "missed": 0,
+     "fraction": 0.348835
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 91445,
+     "iou": null,
+     "false_pixels": 91445,
+     "missed": 0,
+     "fraction": 0.348835
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 91445,
+     "iou": null,
+     "false_pixels": 91445,
+     "missed": 0,
+     "fraction": 0.348835
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 91445,
+     "iou": null,
+     "false_pixels": 91445,
+     "missed": 0,
+     "fraction": 0.348835
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 91445,
+     "iou": null,
+     "false_pixels": 91445,
+     "missed": 0,
+     "fraction": 0.348835
+    }
+   }
+  },
+  {
+   "key": "uyuni",
+   "title": "乌尤尼盐沼",
+   "target": 0,
+   "stage": "previous-control",
+   "total": 262144,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    }
+   }
+  },
+  {
+   "key": "mendenhall",
+   "title": "门登霍尔冰川",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 53648,
+     "ref": 61750,
+     "pred": 58734,
+     "iou": 0.802681,
+     "false_pixels": 5086,
+     "missed": 8102,
+     "fraction": 0.4740283
+    },
+    "高精度网格": {
+     "tp": 55921,
+     "ref": 61750,
+     "pred": 62193,
+     "iou": 0.822102,
+     "false_pixels": 6272,
+     "missed": 5829,
+     "fraction": 0.5019451
+    },
+    "多期观测": {
+     "tp": 55900,
+     "ref": 61750,
+     "pred": 61419,
+     "iou": 0.830992,
+     "false_pixels": 5519,
+     "missed": 5850,
+     "fraction": 0.4956983
+    },
+    "跨区模型": {
+     "tp": 56125,
+     "ref": 61750,
+     "pred": 61571,
+     "iou": 0.835243,
+     "false_pixels": 5446,
+     "missed": 5625,
+     "fraction": 0.496925
+    },
+    "历史标注版": {
+     "tp": 57258,
+     "ref": 61750,
+     "pred": 62665,
+     "iou": 0.852599,
+     "false_pixels": 5407,
+     "missed": 4492,
+     "fraction": 0.5057545
+    }
+   }
+  },
+  {
+   "key": "breida",
+   "title": "布雷扎梅库尔冰川",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 118552,
+     "ref": 118763,
+     "pred": 121820,
+     "iou": 0.971491,
+     "false_pixels": 3268,
+     "missed": 211,
+     "fraction": 0.9831805
+    },
+    "高精度网格": {
+     "tp": 117079,
+     "ref": 118763,
+     "pred": 118158,
+     "iou": 0.976945,
+     "false_pixels": 1079,
+     "missed": 1684,
+     "fraction": 0.9536254
+    },
+    "多期观测": {
+     "tp": 117773,
+     "ref": 118763,
+     "pred": 119341,
+     "iou": 0.978742,
+     "false_pixels": 1568,
+     "missed": 990,
+     "fraction": 0.9631731
+    },
+    "跨区模型": {
+     "tp": 117526,
+     "ref": 118763,
+     "pred": 119001,
+     "iou": 0.977445,
+     "false_pixels": 1475,
+     "missed": 1237,
+     "fraction": 0.960429
+    },
+    "历史标注版": {
+     "tp": 117492,
+     "ref": 118763,
+     "pred": 118717,
+     "iou": 0.979198,
+     "false_pixels": 1225,
+     "missed": 1271,
+     "fraction": 0.9581369
+    }
+   }
+  },
+  {
+   "key": "gangapurna",
+   "title": "甘加普尔纳山",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 93408,
+     "ref": 95967,
+     "pred": 99411,
+     "iou": 0.916034,
+     "false_pixels": 6003,
+     "missed": 2559,
+     "fraction": 0.8023228
+    },
+    "高精度网格": {
+     "tp": 93280,
+     "ref": 95967,
+     "pred": 98201,
+     "iou": 0.92459,
+     "false_pixels": 4921,
+     "missed": 2687,
+     "fraction": 0.7925571
+    },
+    "多期观测": {
+     "tp": 92989,
+     "ref": 95967,
+     "pred": 97361,
+     "iou": 0.926748,
+     "false_pixels": 4372,
+     "missed": 2978,
+     "fraction": 0.7857777
+    },
+    "跨区模型": {
+     "tp": 92795,
+     "ref": 95967,
+     "pred": 96945,
+     "iou": 0.926866,
+     "false_pixels": 4150,
+     "missed": 3172,
+     "fraction": 0.7824203
+    },
+    "历史标注版": {
+     "tp": 91348,
+     "ref": 95967,
+     "pred": 94305,
+     "iou": 0.923416,
+     "false_pixels": 2957,
+     "missed": 4619,
+     "fraction": 0.7611134
+    }
+   }
+  },
+  {
+   "key": "fedchenko",
+   "title": "费德琴科冰川",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 102089,
+     "ref": 106535,
+     "pred": 106438,
+     "iou": 0.920683,
+     "false_pixels": 4349,
+     "missed": 4446,
+     "fraction": 0.859036
+    },
+    "高精度网格": {
+     "tp": 103237,
+     "ref": 106535,
+     "pred": 107546,
+     "iou": 0.931372,
+     "false_pixels": 4309,
+     "missed": 3298,
+     "fraction": 0.8679784
+    },
+    "多期观测": {
+     "tp": 103665,
+     "ref": 106535,
+     "pred": 108141,
+     "iou": 0.933826,
+     "false_pixels": 4476,
+     "missed": 2870,
+     "fraction": 0.8727805
+    },
+    "跨区模型": {
+     "tp": 104346,
+     "ref": 106535,
+     "pred": 109036,
+     "iou": 0.938152,
+     "false_pixels": 4690,
+     "missed": 2189,
+     "fraction": 0.8800039
+    },
+    "历史标注版": {
+     "tp": 103989,
+     "ref": 106535,
+     "pred": 107969,
+     "iou": 0.940949,
+     "false_pixels": 3980,
+     "missed": 2546,
+     "fraction": 0.8713924
+    }
+   }
+  },
+  {
+   "key": "sanrafael",
+   "title": "圣拉斐尔冰川",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 45585,
+     "ref": 48033,
+     "pred": 48464,
+     "iou": 0.895368,
+     "false_pixels": 2879,
+     "missed": 2448,
+     "fraction": 0.3911415
+    },
+    "高精度网格": {
+     "tp": 45450,
+     "ref": 48033,
+     "pred": 48802,
+     "iou": 0.884499,
+     "false_pixels": 3352,
+     "missed": 2583,
+     "fraction": 0.3938694
+    },
+    "多期观测": {
+     "tp": 45261,
+     "ref": 48033,
+     "pred": 47935,
+     "iou": 0.892599,
+     "false_pixels": 2674,
+     "missed": 2772,
+     "fraction": 0.3868721
+    },
+    "跨区模型": {
+     "tp": 45113,
+     "ref": 48033,
+     "pred": 47514,
+     "iou": 0.894496,
+     "false_pixels": 2401,
+     "missed": 2920,
+     "fraction": 0.3834743
+    },
+    "历史标注版": {
+     "tp": 46120,
+     "ref": 48033,
+     "pred": 48356,
+     "iou": 0.917464,
+     "false_pixels": 2236,
+     "missed": 1913,
+     "fraction": 0.3902699
+    }
+   }
+  },
+  {
+   "key": "jostedal",
+   "title": "约斯特谷冰原",
+   "target": 1,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 123900,
+     "ref": 123900,
+     "pred": 123904,
+     "iou": 0.999968,
+     "false_pixels": 4,
+     "missed": 0,
+     "fraction": 1.0
+    },
+    "高精度网格": {
+     "tp": 123900,
+     "ref": 123900,
+     "pred": 123904,
+     "iou": 0.999968,
+     "false_pixels": 4,
+     "missed": 0,
+     "fraction": 1.0
+    },
+    "多期观测": {
+     "tp": 123900,
+     "ref": 123900,
+     "pred": 123904,
+     "iou": 0.999968,
+     "false_pixels": 4,
+     "missed": 0,
+     "fraction": 1.0
+    },
+    "跨区模型": {
+     "tp": 123900,
+     "ref": 123900,
+     "pred": 123904,
+     "iou": 0.999968,
+     "false_pixels": 4,
+     "missed": 0,
+     "fraction": 1.0
+    },
+    "历史标注版": {
+     "tp": 123900,
+     "ref": 123900,
+     "pred": 123904,
+     "iou": 0.999968,
+     "false_pixels": 4,
+     "missed": 0,
+     "fraction": 1.0
+    }
+   }
+  },
+  {
+   "key": "danube",
+   "title": "多瑙河湾",
+   "target": 2,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 15152,
+     "ref": 15431,
+     "pred": 15211,
+     "iou": 0.978179,
+     "false_pixels": 59,
+     "missed": 279,
+     "fraction": 0.1227644
+    },
+    "高精度网格": {
+     "tp": 15152,
+     "ref": 15431,
+     "pred": 15211,
+     "iou": 0.978179,
+     "false_pixels": 59,
+     "missed": 279,
+     "fraction": 0.1227644
+    },
+    "多期观测": {
+     "tp": 15152,
+     "ref": 15431,
+     "pred": 15211,
+     "iou": 0.978179,
+     "false_pixels": 59,
+     "missed": 279,
+     "fraction": 0.1227644
+    },
+    "跨区模型": {
+     "tp": 15152,
+     "ref": 15431,
+     "pred": 15211,
+     "iou": 0.978179,
+     "false_pixels": 59,
+     "missed": 279,
+     "fraction": 0.1227644
+    },
+    "历史标注版": {
+     "tp": 15152,
+     "ref": 15431,
+     "pred": 15211,
+     "iou": 0.978179,
+     "false_pixels": 59,
+     "missed": 279,
+     "fraction": 0.1227644
+    }
+   }
+  },
+  {
+   "key": "parana",
+   "title": "巴拉那河",
+   "target": 2,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 20535,
+     "ref": 22945,
+     "pred": 21297,
+     "iou": 0.8662,
+     "false_pixels": 762,
+     "missed": 2410,
+     "fraction": 0.1718831
+    },
+    "高精度网格": {
+     "tp": 20535,
+     "ref": 22945,
+     "pred": 21297,
+     "iou": 0.8662,
+     "false_pixels": 762,
+     "missed": 2410,
+     "fraction": 0.1718831
+    },
+    "多期观测": {
+     "tp": 20535,
+     "ref": 22945,
+     "pred": 21297,
+     "iou": 0.8662,
+     "false_pixels": 762,
+     "missed": 2410,
+     "fraction": 0.1718831
+    },
+    "跨区模型": {
+     "tp": 20535,
+     "ref": 22945,
+     "pred": 21297,
+     "iou": 0.8662,
+     "false_pixels": 762,
+     "missed": 2410,
+     "fraction": 0.1718831
+    },
+    "历史标注版": {
+     "tp": 20535,
+     "ref": 22945,
+     "pred": 21297,
+     "iou": 0.8662,
+     "false_pixels": 762,
+     "missed": 2410,
+     "fraction": 0.1718831
+    }
+   }
+  },
+  {
+   "key": "rhoneriver",
+   "title": "罗讷河下游",
+   "target": 2,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 5466,
+     "ref": 5993,
+     "pred": 5834,
+     "iou": 0.859299,
+     "false_pixels": 368,
+     "missed": 527,
+     "fraction": 0.0470848
+    },
+    "高精度网格": {
+     "tp": 5466,
+     "ref": 5993,
+     "pred": 5834,
+     "iou": 0.859299,
+     "false_pixels": 368,
+     "missed": 527,
+     "fraction": 0.0470848
+    },
+    "多期观测": {
+     "tp": 5466,
+     "ref": 5993,
+     "pred": 5834,
+     "iou": 0.859299,
+     "false_pixels": 368,
+     "missed": 527,
+     "fraction": 0.0470848
+    },
+    "跨区模型": {
+     "tp": 5466,
+     "ref": 5993,
+     "pred": 5834,
+     "iou": 0.859299,
+     "false_pixels": 368,
+     "missed": 527,
+     "fraction": 0.0470848
+    },
+    "历史标注版": {
+     "tp": 5466,
+     "ref": 5993,
+     "pred": 5834,
+     "iou": 0.859299,
+     "false_pixels": 368,
+     "missed": 527,
+     "fraction": 0.0470848
+    }
+   }
+  },
+  {
+   "key": "como",
+   "title": "科莫湖",
+   "target": 3,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 47556,
+     "ref": 48031,
+     "pred": 47556,
+     "iou": 0.990111,
+     "false_pixels": 0,
+     "missed": 475,
+     "fraction": 0.3838133
+    },
+    "高精度网格": {
+     "tp": 47556,
+     "ref": 48031,
+     "pred": 47556,
+     "iou": 0.990111,
+     "false_pixels": 0,
+     "missed": 475,
+     "fraction": 0.3838133
+    },
+    "多期观测": {
+     "tp": 47556,
+     "ref": 48031,
+     "pred": 47556,
+     "iou": 0.990111,
+     "false_pixels": 0,
+     "missed": 475,
+     "fraction": 0.3838133
+    },
+    "跨区模型": {
+     "tp": 47556,
+     "ref": 48031,
+     "pred": 47556,
+     "iou": 0.990111,
+     "false_pixels": 0,
+     "missed": 475,
+     "fraction": 0.3838133
+    },
+    "历史标注版": {
+     "tp": 47556,
+     "ref": 48031,
+     "pred": 47556,
+     "iou": 0.990111,
+     "false_pixels": 0,
+     "missed": 475,
+     "fraction": 0.3838133
+    }
+   }
+  },
+  {
+   "key": "lofoten",
+   "title": "罗弗敦群岛",
+   "target": 3,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 41729,
+     "ref": 44183,
+     "pred": 41745,
+     "iou": 0.944116,
+     "false_pixels": 16,
+     "missed": 2454,
+     "fraction": 0.3369141
+    },
+    "高精度网格": {
+     "tp": 41729,
+     "ref": 44183,
+     "pred": 41745,
+     "iou": 0.944116,
+     "false_pixels": 16,
+     "missed": 2454,
+     "fraction": 0.3369141
+    },
+    "多期观测": {
+     "tp": 41729,
+     "ref": 44183,
+     "pred": 41745,
+     "iou": 0.944116,
+     "false_pixels": 16,
+     "missed": 2454,
+     "fraction": 0.3369141
+    },
+    "跨区模型": {
+     "tp": 41729,
+     "ref": 44183,
+     "pred": 41745,
+     "iou": 0.944116,
+     "false_pixels": 16,
+     "missed": 2454,
+     "fraction": 0.3369141
+    },
+    "历史标注版": {
+     "tp": 41729,
+     "ref": 44183,
+     "pred": 41745,
+     "iou": 0.944116,
+     "false_pixels": 16,
+     "missed": 2454,
+     "fraction": 0.3369141
+    }
+   }
+  },
+  {
+   "key": "milford",
+   "title": "米尔福德峡湾",
+   "target": 3,
+   "stage": "hold",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 16716,
+     "ref": 17243,
+     "pred": 16746,
+     "iou": 0.967753,
+     "false_pixels": 30,
+     "missed": 527,
+     "fraction": 0.135153
+    },
+    "高精度网格": {
+     "tp": 16716,
+     "ref": 17243,
+     "pred": 16746,
+     "iou": 0.967753,
+     "false_pixels": 30,
+     "missed": 527,
+     "fraction": 0.135153
+    },
+    "多期观测": {
+     "tp": 16716,
+     "ref": 17243,
+     "pred": 16746,
+     "iou": 0.967753,
+     "false_pixels": 30,
+     "missed": 527,
+     "fraction": 0.135153
+    },
+    "跨区模型": {
+     "tp": 16716,
+     "ref": 17243,
+     "pred": 16746,
+     "iou": 0.967753,
+     "false_pixels": 30,
+     "missed": 527,
+     "fraction": 0.135153
+    },
+    "历史标注版": {
+     "tp": 16716,
+     "ref": 17243,
+     "pred": 16746,
+     "iou": 0.967753,
+     "false_pixels": 30,
+     "missed": 527,
+     "fraction": 0.135153
+    }
+   }
+  },
+  {
+   "key": "salinas",
+   "title": "大盐沼",
+   "target": 0,
+   "stage": "control",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    }
+   }
+  },
+  {
+   "key": "sossus",
+   "title": "苏丝斯黎",
+   "target": 0,
+   "stage": "control",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 0,
+     "iou": null,
+     "false_pixels": 0,
+     "missed": 0,
+     "fraction": 0.0
+    }
+   }
+  },
+  {
+   "key": "altiplano",
+   "title": "安第斯高原",
+   "target": 0,
+   "stage": "control",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 576,
+     "iou": null,
+     "false_pixels": 576,
+     "missed": 0,
+     "fraction": 0.0046488
+    },
+    "高精度网格": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 576,
+     "iou": null,
+     "false_pixels": 576,
+     "missed": 0,
+     "fraction": 0.0046488
+    },
+    "多期观测": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 576,
+     "iou": null,
+     "false_pixels": 576,
+     "missed": 0,
+     "fraction": 0.0046488
+    },
+    "跨区模型": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 576,
+     "iou": null,
+     "false_pixels": 576,
+     "missed": 0,
+     "fraction": 0.0046488
+    },
+    "历史标注版": {
+     "tp": 0,
+     "ref": 0,
+     "pred": 576,
+     "iou": null,
+     "false_pixels": 576,
+     "missed": 0,
+     "fraction": 0.0046488
+    }
+   }
+  },
+  {
+   "key": "athabasca",
+   "title": "阿萨巴斯卡冰川",
+   "target": 1,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 82284,
+     "ref": 83355,
+     "pred": 101296,
+     "iou": 0.803814,
+     "false_pixels": 19012,
+     "missed": 1071,
+     "fraction": 0.8175362
+    },
+    "高精度网格": {
+     "tp": 79175,
+     "ref": 83355,
+     "pred": 84194,
+     "iou": 0.895908,
+     "false_pixels": 5019,
+     "missed": 4180,
+     "fraction": 0.6795099
+    },
+    "多期观测": {
+     "tp": 80104,
+     "ref": 83355,
+     "pred": 86133,
+     "iou": 0.896178,
+     "false_pixels": 6029,
+     "missed": 3251,
+     "fraction": 0.6951592
+    },
+    "跨区模型": {
+     "tp": 79911,
+     "ref": 83355,
+     "pred": 85503,
+     "iou": 0.898411,
+     "false_pixels": 5592,
+     "missed": 3444,
+     "fraction": 0.6900746
+    },
+    "历史标注版": {
+     "tp": 79817,
+     "ref": 83355,
+     "pred": 84408,
+     "iou": 0.907568,
+     "false_pixels": 4591,
+     "missed": 3538,
+     "fraction": 0.6812371
+    }
+   }
+  },
+  {
+   "key": "kangchen",
+   "title": "干城章嘉峰",
+   "target": 1,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 120570,
+     "ref": 121429,
+     "pred": 121996,
+     "iou": 0.981401,
+     "false_pixels": 1426,
+     "missed": 859,
+     "fraction": 0.984601
+    },
+    "高精度网格": {
+     "tp": 121143,
+     "ref": 121429,
+     "pred": 122788,
+     "iou": 0.98431,
+     "false_pixels": 1645,
+     "missed": 286,
+     "fraction": 0.990993
+    },
+    "多期观测": {
+     "tp": 121243,
+     "ref": 121429,
+     "pred": 122994,
+     "iou": 0.984275,
+     "false_pixels": 1751,
+     "missed": 186,
+     "fraction": 0.9926556
+    },
+    "跨区模型": {
+     "tp": 121281,
+     "ref": 121429,
+     "pred": 123064,
+     "iou": 0.984328,
+     "false_pixels": 1783,
+     "missed": 148,
+     "fraction": 0.9932206
+    },
+    "历史标注版": {
+     "tp": 121208,
+     "ref": 121429,
+     "pred": 122868,
+     "iou": 0.984718,
+     "false_pixels": 1660,
+     "missed": 221,
+     "fraction": 0.9916387
+    }
+   }
+  },
+  {
+   "key": "russell",
+   "title": "罗素冰川",
+   "target": 1,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 12618,
+     "ref": 13178,
+     "pred": 14377,
+     "iou": 0.844748,
+     "false_pixels": 1759,
+     "missed": 560,
+     "fraction": 0.1160334
+    },
+    "高精度网格": {
+     "tp": 12751,
+     "ref": 13178,
+     "pred": 14063,
+     "iou": 0.879986,
+     "false_pixels": 1312,
+     "missed": 427,
+     "fraction": 0.1134992
+    },
+    "多期观测": {
+     "tp": 12690,
+     "ref": 13178,
+     "pred": 13862,
+     "iou": 0.884321,
+     "false_pixels": 1172,
+     "missed": 488,
+     "fraction": 0.1118769
+    },
+    "跨区模型": {
+     "tp": 12679,
+     "ref": 13178,
+     "pred": 13800,
+     "iou": 0.886705,
+     "false_pixels": 1121,
+     "missed": 499,
+     "fraction": 0.1113765
+    },
+    "历史标注版": {
+     "tp": 12530,
+     "ref": 13178,
+     "pred": 13080,
+     "iou": 0.912733,
+     "false_pixels": 550,
+     "missed": 648,
+     "fraction": 0.1055656
+    }
+   }
+  },
+  {
+   "key": "luxor",
+   "title": "卢克索",
+   "target": 2,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 5844,
+     "ref": 6437,
+     "pred": 5888,
+     "iou": 0.901713,
+     "false_pixels": 44,
+     "missed": 593,
+     "fraction": 0.0475207
+    },
+    "高精度网格": {
+     "tp": 5844,
+     "ref": 6437,
+     "pred": 5888,
+     "iou": 0.901713,
+     "false_pixels": 44,
+     "missed": 593,
+     "fraction": 0.0475207
+    },
+    "多期观测": {
+     "tp": 5844,
+     "ref": 6437,
+     "pred": 5888,
+     "iou": 0.901713,
+     "false_pixels": 44,
+     "missed": 593,
+     "fraction": 0.0475207
+    },
+    "跨区模型": {
+     "tp": 5844,
+     "ref": 6437,
+     "pred": 5888,
+     "iou": 0.901713,
+     "false_pixels": 44,
+     "missed": 593,
+     "fraction": 0.0475207
+    },
+    "历史标注版": {
+     "tp": 5844,
+     "ref": 6437,
+     "pred": 5888,
+     "iou": 0.901713,
+     "false_pixels": 44,
+     "missed": 593,
+     "fraction": 0.0475207
+    }
+   }
+  },
+  {
+   "key": "obidos",
+   "title": "奥比杜斯",
+   "target": 2,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 34100,
+     "ref": 34155,
+     "pred": 36575,
+     "iou": 0.930931,
+     "false_pixels": 2475,
+     "missed": 55,
+     "fraction": 0.2951882
+    },
+    "高精度网格": {
+     "tp": 34100,
+     "ref": 34155,
+     "pred": 36575,
+     "iou": 0.930931,
+     "false_pixels": 2475,
+     "missed": 55,
+     "fraction": 0.2951882
+    },
+    "多期观测": {
+     "tp": 34100,
+     "ref": 34155,
+     "pred": 36575,
+     "iou": 0.930931,
+     "false_pixels": 2475,
+     "missed": 55,
+     "fraction": 0.2951882
+    },
+    "跨区模型": {
+     "tp": 34100,
+     "ref": 34155,
+     "pred": 36575,
+     "iou": 0.930931,
+     "false_pixels": 2475,
+     "missed": 55,
+     "fraction": 0.2951882
+    },
+    "历史标注版": {
+     "tp": 34100,
+     "ref": 34155,
+     "pred": 36575,
+     "iou": 0.930931,
+     "false_pixels": 2475,
+     "missed": 55,
+     "fraction": 0.2951882
+    }
+   }
+  },
+  {
+   "key": "sakura",
+   "title": "樱岛",
+   "target": 3,
+   "stage": "blind",
+   "total": 123904,
+   "models": {
+    "第五轮自动": {
+     "tp": 47274,
+     "ref": 48053,
+     "pred": 47849,
+     "iou": 0.972156,
+     "false_pixels": 575,
+     "missed": 779,
+     "fraction": 0.386178
+    },
+    "高精度网格": {
+     "tp": 47274,
+     "ref": 48053,
+     "pred": 47849,
+     "iou": 0.972156,
+     "false_pixels": 575,
+     "missed": 779,
+     "fraction": 0.386178
+    },
+    "多期观测": {
+     "tp": 47274,
+     "ref": 48053,
+     "pred": 47849,
+     "iou": 0.972156,
+     "false_pixels": 575,
+     "missed": 779,
+     "fraction": 0.386178
+    },
+    "跨区模型": {
+     "tp": 47274,
+     "ref": 48053,
+     "pred": 47849,
+     "iou": 0.972156,
+     "false_pixels": 575,
+     "missed": 779,
+     "fraction": 0.386178
+    },
+    "历史标注版": {
+     "tp": 47274,
+     "ref": 48053,
+     "pred": 47849,
+     "iou": 0.972156,
+     "false_pixels": 575,
+     "missed": 779,
+     "fraction": 0.386178
+    }
+   }
+  }
+ ],
+ "note": "前一年同地区标注只用于历史标注版训练。分类图不作为推理输入。跨区版仅使用原图幅以外的 2021 标签，留出至少 1.2 公里缓冲。6 个无雪对照不计入 28 幅均值。16 幅水体与6幅无雪对照没有新增配准包，沿用原自动分支。均为旧图复验。",
+ "links": [
+  {
+   "key": "baker",
+   "title": "贝克火山",
+   "urls": [
+    "https://tile.opentopomap.org/12/661/1409.png",
+    "https://tile.opentopomap.org/12/662/1409.png",
+    "https://tile.opentopomap.org/12/661/1410.png",
+    "https://tile.opentopomap.org/12/662/1410.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/661/1409.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1409.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/661/1410.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/662/1410.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48W123_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N48/ESA_WorldCover_10m_2021_v200_N48W122_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N48/ESA_WorldCover_10m_2021_v200_N48W122_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N48/ESA_WorldCover_10m_2021_v200_N48W122_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N48/ESA_WorldCover_10m_2021_v200_N48W122_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/10N/xm81m1fxm2syg927x-0000000000-0000000000.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/10N/xm81m1fxm2syg927x-0000000000-0000008192.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/10N/xq4clqziehytym49f-0000008192-0000000000.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/10N/xq4clqziehytym49f-0000008192-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/8/S2A_10UEV_20210803_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/8/S2A_10UEV_20210803_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/9/S2A_10UEV_20210902_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/9/S2A_10UEV_20210902_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/7/S2B_10UEV_20210729_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/7/S2B_10UEV_20210729_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/8/S2B_10UEV_20210815_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/10/U/EV/2021/8/S2B_10UEV_20210815_1_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N48/ESA_WorldCover_10m_2020_v100_N48W122_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N48/ESA_WorldCover_10m_2020_v100_N48W122_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N48/ESA_WorldCover_10m_2020_v100_N48W122_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N48/ESA_WorldCover_10m_2020_v100_N48W122_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N48W123_Map.tif"
+   ]
+  },
+  {
+   "key": "matanuska",
+   "title": "马塔努斯卡冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/366/1148.png",
+    "https://tile.opentopomap.org/12/367/1148.png",
+    "https://tile.opentopomap.org/12/366/1149.png",
+    "https://tile.opentopomap.org/12/367/1149.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/366/1148.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/367/1148.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/366/1149.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/367/1149.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60W150_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N61/ESA_WorldCover_10m_2021_v200_N61W148_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N61/ESA_WorldCover_10m_2021_v200_N61W148_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N61/ESA_WorldCover_10m_2021_v200_N61W148_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N61/ESA_WorldCover_10m_2021_v200_N61W148_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/6N/xkw939c54in1lmjoo-0000008192-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210829_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210829_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/9/S2A_6VVP_20210911_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/9/S2A_6VVP_20210911_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210802_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210802_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210819_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/6/V/VP/2021/8/S2A_6VVP_20210819_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N61/ESA_WorldCover_10m_2020_v100_N61W148_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N61/ESA_WorldCover_10m_2020_v100_N61W148_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N61/ESA_WorldCover_10m_2020_v100_N61W148_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N61/ESA_WorldCover_10m_2020_v100_N61W148_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N60W150_Map.tif"
+   ]
+  },
+  {
+   "key": "grey",
+   "title": "格雷冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/1214/2722.png",
+    "https://tile.opentopomap.org/12/1215/2722.png",
+    "https://tile.opentopomap.org/12/1214/2723.png",
+    "https://tile.opentopomap.org/12/1215/2723.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1214/2722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1215/2722.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1214/2723.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1215/2723.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S51W075_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S51/ESA_WorldCover_10m_2021_v200_S51W074_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S51/ESA_WorldCover_10m_2021_v200_S51W074_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S51/ESA_WorldCover_10m_2021_v200_S51W074_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S51/ESA_WorldCover_10m_2021_v200_S51W074_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/18S/xlvfiwjny340xsd2f-0000008192-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/2/S2B_18FXJ_20210226_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/2/S2B_18FXJ_20210226_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/3/S2A_18FXJ_20210303_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/3/S2A_18FXJ_20210303_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/3/S2A_18FXJ_20210313_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/3/S2A_18FXJ_20210313_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/2/S2B_18FXJ_20210206_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/F/XJ/2021/2/S2B_18FXJ_20210206_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/S51/ESA_WorldCover_10m_2020_v100_S51W074_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/S51/ESA_WorldCover_10m_2020_v100_S51W074_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/S51/ESA_WorldCover_10m_2020_v100_S51W074_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/S51/ESA_WorldCover_10m_2020_v100_S51W074_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_S51W075_Map.tif"
+   ]
+  },
+  {
+   "key": "mississippi",
+   "title": "密西西比河",
+   "urls": [
+    "https://tile.opentopomap.org/12/1016/1629.png",
+    "https://tile.opentopomap.org/12/1017/1629.png",
+    "https://tile.opentopomap.org/12/1016/1630.png",
+    "https://tile.opentopomap.org/12/1017/1630.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1016/1629.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1017/1629.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1016/1630.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1017/1630.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W093_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N34/ESA_WorldCover_10m_2021_v200_N34W091_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N34/ESA_WorldCover_10m_2021_v200_N34W091_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N34/ESA_WorldCover_10m_2021_v200_N34W091_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N34/ESA_WorldCover_10m_2021_v200_N34W091_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "jamuna",
+   "title": "贾木纳河",
+   "urls": [
+    "https://tile.opentopomap.org/12/3068/1761.png",
+    "https://tile.opentopomap.org/12/3069/1761.png",
+    "https://tile.opentopomap.org/12/3068/1762.png",
+    "https://tile.opentopomap.org/12/3069/1762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3068/1761.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3069/1761.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3068/1762.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3069/1762.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E087_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N24/ESA_WorldCover_10m_2021_v200_N24E089_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N24/ESA_WorldCover_10m_2021_v200_N24E089_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N24/ESA_WorldCover_10m_2021_v200_N24E089_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N24/ESA_WorldCover_10m_2021_v200_N24E089_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "columbia",
+   "title": "胡德河谷北缘",
+   "urls": [
+    "https://tile.opentopomap.org/12/664/1462.png",
+    "https://tile.opentopomap.org/12/665/1462.png",
+    "https://tile.opentopomap.org/12/664/1463.png",
+    "https://tile.opentopomap.org/12/665/1463.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/664/1462.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/665/1462.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/664/1463.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/665/1463.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45W123_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N45/ESA_WorldCover_10m_2021_v200_N45W122_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N45/ESA_WorldCover_10m_2021_v200_N45W122_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N45/ESA_WorldCover_10m_2021_v200_N45W122_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N45/ESA_WorldCover_10m_2021_v200_N45W122_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "moselle",
+   "title": "摩泽尔河",
+   "urls": [
+    "https://tile.opentopomap.org/12/2128/1386.png",
+    "https://tile.opentopomap.org/12/2129/1386.png",
+    "https://tile.opentopomap.org/12/2128/1387.png",
+    "https://tile.opentopomap.org/12/2129/1387.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1386.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1386.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1387.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1387.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N48E006_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N50/ESA_WorldCover_10m_2021_v200_N50E007_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N50/ESA_WorldCover_10m_2021_v200_N50E007_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N50/ESA_WorldCover_10m_2021_v200_N50E007_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N50/ESA_WorldCover_10m_2021_v200_N50E007_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "craterlake",
+   "title": "火山口湖",
+   "urls": [
+    "https://tile.opentopomap.org/12/658/1505.png",
+    "https://tile.opentopomap.org/12/659/1505.png",
+    "https://tile.opentopomap.org/12/658/1506.png",
+    "https://tile.opentopomap.org/12/659/1506.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/658/1505.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/659/1505.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/658/1506.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/659/1506.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42W123_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N42/ESA_WorldCover_10m_2021_v200_N42W123_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N42/ESA_WorldCover_10m_2021_v200_N42W123_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N43/ESA_WorldCover_10m_2021_v200_N43W123_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N43/ESA_WorldCover_10m_2021_v200_N43W123_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N42/ESA_WorldCover_10m_2021_v200_N42W122_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N42/ESA_WorldCover_10m_2021_v200_N42W122_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N43/ESA_WorldCover_10m_2021_v200_N43W122_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N43/ESA_WorldCover_10m_2021_v200_N43W122_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N42/ESA_WorldCover_10m_2021_v200_N42W123_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N42/ESA_WorldCover_10m_2021_v200_N42W123_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N43/ESA_WorldCover_10m_2021_v200_N43W123_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N43/ESA_WorldCover_10m_2021_v200_N43W123_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N42/ESA_WorldCover_10m_2021_v200_N42W122_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N42/ESA_WorldCover_10m_2021_v200_N42W122_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N43/ESA_WorldCover_10m_2021_v200_N43W122_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N43/ESA_WorldCover_10m_2021_v200_N43W122_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "santorini",
+   "title": "圣托里尼",
+   "urls": [
+    "https://tile.opentopomap.org/12/2336/1602.png",
+    "https://tile.opentopomap.org/12/2337/1602.png",
+    "https://tile.opentopomap.org/12/2336/1603.png",
+    "https://tile.opentopomap.org/12/2337/1603.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2336/1602.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2337/1602.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2336/1603.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2337/1603.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E024_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N36/ESA_WorldCover_10m_2021_v200_N36E025_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N36/ESA_WorldCover_10m_2021_v200_N36E025_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N36/ESA_WorldCover_10m_2021_v200_N36E025_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N36/ESA_WorldCover_10m_2021_v200_N36E025_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "geiranger",
+   "title": "盖朗厄尔峡湾",
+   "urls": [
+    "https://tile.opentopomap.org/12/2128/1139.png",
+    "https://tile.opentopomap.org/12/2129/1139.png",
+    "https://tile.opentopomap.org/12/2128/1140.png",
+    "https://tile.opentopomap.org/12/2129/1140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1139.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1140.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2129/1140.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E006_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N62/ESA_WorldCover_10m_2021_v200_N62E007_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N62/ESA_WorldCover_10m_2021_v200_N62E007_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N62/ESA_WorldCover_10m_2021_v200_N62E007_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N62/ESA_WorldCover_10m_2021_v200_N62E007_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "sonora",
+   "title": "索诺拉沙漠",
+   "urls": [
+    "https://tile.opentopomap.org/12/782/1660.png",
+    "https://tile.opentopomap.org/12/783/1660.png",
+    "https://tile.opentopomap.org/12/782/1661.png",
+    "https://tile.opentopomap.org/12/783/1661.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/782/1660.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/783/1660.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/782/1661.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/783/1661.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W114_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N32/ESA_WorldCover_10m_2021_v200_N32W112_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N32/ESA_WorldCover_10m_2021_v200_N32W112_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N32/ESA_WorldCover_10m_2021_v200_N32W112_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N32/ESA_WorldCover_10m_2021_v200_N32W112_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "atacama",
+   "title": "阿塔卡马盐滩",
+   "urls": [
+    "https://tile.opentopomap.org/12/1271/2319.png",
+    "https://tile.opentopomap.org/12/1272/2319.png",
+    "https://tile.opentopomap.org/12/1271/2320.png",
+    "https://tile.opentopomap.org/12/1272/2320.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1271/2319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1272/2319.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1271/2320.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1272/2320.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24W069_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S24/ESA_WorldCover_10m_2021_v200_S24W069_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S24/ESA_WorldCover_10m_2021_v200_S24W069_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S24/ESA_WorldCover_10m_2021_v200_S24W069_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S24/ESA_WorldCover_10m_2021_v200_S24W069_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "uyuni",
+   "title": "乌尤尼盐沼",
+   "urls": [
+    "https://tile.opentopomap.org/12/1278/2283.png",
+    "https://tile.opentopomap.org/12/1279/2283.png",
+    "https://tile.opentopomap.org/12/1278/2284.png",
+    "https://tile.opentopomap.org/12/1279/2284.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1278/2283.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1279/2283.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1278/2284.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1279/2284.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21W069_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S21/ESA_WorldCover_10m_2021_v200_S21W068_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S21/ESA_WorldCover_10m_2021_v200_S21W068_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S21/ESA_WorldCover_10m_2021_v200_S21W068_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S21/ESA_WorldCover_10m_2021_v200_S21W068_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "mendenhall",
+   "title": "门登霍尔冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/516/1223.png",
+    "https://tile.opentopomap.org/12/517/1223.png",
+    "https://tile.opentopomap.org/12/516/1224.png",
+    "https://tile.opentopomap.org/12/517/1224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/516/1223.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/517/1223.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/516/1224.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/517/1224.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N57W135_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N58/ESA_WorldCover_10m_2021_v200_N58W135_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N58/ESA_WorldCover_10m_2021_v200_N58W135_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N58/ESA_WorldCover_10m_2021_v200_N58W135_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N58/ESA_WorldCover_10m_2021_v200_N58W135_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/8N/x0o396qatko9y3l52-0000008192-0000000000.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210831_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210831_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210801_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210801_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/7/S2B_8VNK_20210730_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/7/S2B_8VNK_20210730_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210824_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/8/V/NK/2021/8/S2A_8VNK_20210824_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N58/ESA_WorldCover_10m_2020_v100_N58W135_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N58/ESA_WorldCover_10m_2020_v100_N58W135_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N58/ESA_WorldCover_10m_2020_v100_N58W135_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N58/ESA_WorldCover_10m_2020_v100_N58W135_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N57W135_Map.tif"
+   ]
+  },
+  {
+   "key": "breida",
+   "title": "布雷扎梅库尔冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/1861/1088.png",
+    "https://tile.opentopomap.org/12/1862/1088.png",
+    "https://tile.opentopomap.org/12/1861/1089.png",
+    "https://tile.opentopomap.org/12/1862/1089.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1861/1088.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1862/1088.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1861/1089.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1862/1089.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N63W018_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N64/ESA_WorldCover_10m_2021_v200_N64W017_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N64/ESA_WorldCover_10m_2021_v200_N64W017_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N64/ESA_WorldCover_10m_2021_v200_N64W017_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N64/ESA_WorldCover_10m_2021_v200_N64W017_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/28N/x5lcn14tza9mhap0h-0000000000-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2B_28WDS_20210831_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2B_28WDS_20210831_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/7/S2A_28WDS_20210730_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/7/S2A_28WDS_20210730_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2A_28WDS_20210816_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2A_28WDS_20210816_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2A_28WDS_20210809_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/28/W/DS/2021/8/S2A_28WDS_20210809_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N64/ESA_WorldCover_10m_2020_v100_N64W017_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N64/ESA_WorldCover_10m_2020_v100_N64W017_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N64/ESA_WorldCover_10m_2020_v100_N64W017_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N64/ESA_WorldCover_10m_2020_v100_N64W017_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N63W018_Map.tif"
+   ]
+  },
+  {
+   "key": "gangapurna",
+   "title": "甘加普尔纳山",
+   "urls": [
+    "https://tile.opentopomap.org/12/3002/1707.png",
+    "https://tile.opentopomap.org/12/3003/1707.png",
+    "https://tile.opentopomap.org/12/3002/1708.png",
+    "https://tile.opentopomap.org/12/3003/1708.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3002/1707.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3003/1707.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3002/1708.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3003/1708.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E081_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N28/ESA_WorldCover_10m_2021_v200_N28E083_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N28/ESA_WorldCover_10m_2021_v200_N28E083_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N28/ESA_WorldCover_10m_2021_v200_N28E083_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N28/ESA_WorldCover_10m_2021_v200_N28E083_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/44N/xx6rov74rw96mex6z-0000000000-0000008192.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/45N/x892mwykh2ocm9wew-0000000000-0000000000.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/10/S2B_44RQS_20211012_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/10/S2B_44RQS_20211012_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2B_44RQS_20211111_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2B_44RQS_20211111_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2A_44RQS_20211116_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2A_44RQS_20211116_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2A_44RQS_20211106_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/44/R/QS/2021/11/S2A_44RQS_20211106_1_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N28/ESA_WorldCover_10m_2021_v200_N28E084_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N28/ESA_WorldCover_10m_2021_v200_N28E084_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N28/ESA_WorldCover_10m_2021_v200_N28E084_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N28/ESA_WorldCover_10m_2021_v200_N28E084_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N28/ESA_WorldCover_10m_2020_v100_N28E083_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N28/ESA_WorldCover_10m_2020_v100_N28E084_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N28/ESA_WorldCover_10m_2020_v100_N28E083_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N28/ESA_WorldCover_10m_2020_v100_N28E084_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N28/ESA_WorldCover_10m_2020_v100_N28E083_NDVI.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N28/ESA_WorldCover_10m_2020_v100_N28E084_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N28/ESA_WorldCover_10m_2020_v100_N28E083_S1VVVHratio.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N28/ESA_WorldCover_10m_2020_v100_N28E084_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N27E081_Map.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N27E084_Map.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E084_Map.tif"
+   ]
+  },
+  {
+   "key": "fedchenko",
+   "title": "费德琴科冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/2869/1568.png",
+    "https://tile.opentopomap.org/12/2870/1568.png",
+    "https://tile.opentopomap.org/12/2869/1569.png",
+    "https://tile.opentopomap.org/12/2870/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2869/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2870/1568.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2869/1569.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2870/1569.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N36E072_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N38/ESA_WorldCover_10m_2021_v200_N38E072_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N38/ESA_WorldCover_10m_2021_v200_N38E072_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N38/ESA_WorldCover_10m_2021_v200_N38E072_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N38/ESA_WorldCover_10m_2021_v200_N38E072_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/43N/x46ibqperh0ilw6xu-0000000000-0000000000.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/43N/x46ibqperh0ilw6xu-0000000000-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/9/S2A_42SYJ_20210905_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/9/S2A_42SYJ_20210905_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/9/S2A_42SYJ_20210915_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/9/S2A_42SYJ_20210915_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/8/S2A_42SYJ_20210826_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/8/S2A_42SYJ_20210826_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/8/S2B_42SYJ_20210811_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/42/S/YJ/2021/8/S2B_42SYJ_20210811_1_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N38/ESA_WorldCover_10m_2020_v100_N38E072_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N38/ESA_WorldCover_10m_2020_v100_N38E072_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N38/ESA_WorldCover_10m_2020_v100_N38E072_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N38/ESA_WorldCover_10m_2020_v100_N38E072_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N36E072_Map.tif"
+   ]
+  },
+  {
+   "key": "sanrafael",
+   "title": "圣拉斐尔冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/1207/2649.png",
+    "https://tile.opentopomap.org/12/1208/2649.png",
+    "https://tile.opentopomap.org/12/1207/2650.png",
+    "https://tile.opentopomap.org/12/1208/2650.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1207/2649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1208/2649.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1207/2650.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1208/2650.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S48W075_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S47/ESA_WorldCover_10m_2021_v200_S47W074_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S47/ESA_WorldCover_10m_2021_v200_S47W074_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S47/ESA_WorldCover_10m_2021_v200_S47W074_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S47/ESA_WorldCover_10m_2021_v200_S47W074_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/18S/xqktmwetj91cg0cby-0000000000-0000008192.tiff",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/18S/xqktmwetj91cg0cby-0000008192-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/2/S2A_18GWP_20210207_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/2/S2A_18GWP_20210207_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/1/S2B_18GWP_20210130_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/1/S2B_18GWP_20210130_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/3/S2A_18GWP_20210316_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/3/S2A_18GWP_20210316_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/2/S2B_18GWP_20210209_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/18/G/WP/2021/2/S2B_18GWP_20210209_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/S47/ESA_WorldCover_10m_2020_v100_S47W074_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/S47/ESA_WorldCover_10m_2020_v100_S47W074_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/S47/ESA_WorldCover_10m_2020_v100_S47W074_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/S47/ESA_WorldCover_10m_2020_v100_S47W074_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_S48W075_Map.tif"
+   ]
+  },
+  {
+   "key": "jostedal",
+   "title": "约斯特谷冰原",
+   "urls": [
+    "https://tile.opentopomap.org/12/2127/1149.png",
+    "https://tile.opentopomap.org/12/2128/1149.png",
+    "https://tile.opentopomap.org/12/2127/1150.png",
+    "https://tile.opentopomap.org/12/2128/1150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1149.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1149.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2127/1150.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2128/1150.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N60E006_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N61/ESA_WorldCover_10m_2021_v200_N61E006_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N61/ESA_WorldCover_10m_2021_v200_N61E006_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N61/ESA_WorldCover_10m_2021_v200_N61E007_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N61/ESA_WorldCover_10m_2021_v200_N61E007_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N61/ESA_WorldCover_10m_2021_v200_N61E006_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N61/ESA_WorldCover_10m_2021_v200_N61E006_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N61/ESA_WorldCover_10m_2021_v200_N61E007_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N61/ESA_WorldCover_10m_2021_v200_N61E007_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/32N/xnw8fh0axaq9nctev-0000008192-0000000000.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/8/S2A_32VLP_20210826_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/8/S2A_32VLP_20210826_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/7/S2B_32VLP_20210725_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/7/S2B_32VLP_20210725_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/7/S2A_32VLP_20210730_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/7/S2A_32VLP_20210730_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/8/S2A_32VLP_20210829_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/V/LP/2021/8/S2A_32VLP_20210829_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N61/ESA_WorldCover_10m_2020_v100_N61E006_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N61/ESA_WorldCover_10m_2020_v100_N61E007_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N61/ESA_WorldCover_10m_2020_v100_N61E006_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N61/ESA_WorldCover_10m_2020_v100_N61E007_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N61/ESA_WorldCover_10m_2020_v100_N61E006_NDVI.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N61/ESA_WorldCover_10m_2020_v100_N61E007_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N61/ESA_WorldCover_10m_2020_v100_N61E006_S1VVVHratio.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N61/ESA_WorldCover_10m_2020_v100_N61E007_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N60E006_Map.tif"
+   ]
+  },
+  {
+   "key": "danube",
+   "title": "多瑙河湾",
+   "urls": [
+    "https://tile.opentopomap.org/12/2262/1426.png",
+    "https://tile.opentopomap.org/12/2263/1426.png",
+    "https://tile.opentopomap.org/12/2262/1427.png",
+    "https://tile.opentopomap.org/12/2263/1427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2262/1426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2263/1426.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2262/1427.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2263/1427.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E018_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N47/ESA_WorldCover_10m_2021_v200_N47E018_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N47/ESA_WorldCover_10m_2021_v200_N47E018_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N47/ESA_WorldCover_10m_2021_v200_N47E018_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N47/ESA_WorldCover_10m_2021_v200_N47E018_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "parana",
+   "title": "巴拉那河",
+   "urls": [
+    "https://tile.opentopomap.org/12/1357/2428.png",
+    "https://tile.opentopomap.org/12/1358/2428.png",
+    "https://tile.opentopomap.org/12/1357/2429.png",
+    "https://tile.opentopomap.org/12/1358/2429.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1357/2428.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1358/2428.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1357/2429.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1358/2429.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S33W063_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S32/ESA_WorldCover_10m_2021_v200_S32W061_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S32/ESA_WorldCover_10m_2021_v200_S32W061_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S32/ESA_WorldCover_10m_2021_v200_S32W061_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S32/ESA_WorldCover_10m_2021_v200_S32W061_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "rhoneriver",
+   "title": "罗讷河下游",
+   "urls": [
+    "https://tile.opentopomap.org/12/2100/1493.png",
+    "https://tile.opentopomap.org/12/2101/1493.png",
+    "https://tile.opentopomap.org/12/2100/1494.png",
+    "https://tile.opentopomap.org/12/2101/1494.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2100/1493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2101/1493.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2100/1494.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2101/1494.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E003_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N43/ESA_WorldCover_10m_2021_v200_N43E004_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N43/ESA_WorldCover_10m_2021_v200_N43E004_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N43/ESA_WorldCover_10m_2021_v200_N43E004_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N43/ESA_WorldCover_10m_2021_v200_N43E004_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "como",
+   "title": "科莫湖",
+   "urls": [
+    "https://tile.opentopomap.org/12/2153/1456.png",
+    "https://tile.opentopomap.org/12/2154/1456.png",
+    "https://tile.opentopomap.org/12/2153/1457.png",
+    "https://tile.opentopomap.org/12/2154/1457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2153/1456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2154/1456.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2153/1457.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2154/1457.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N45E009_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N45/ESA_WorldCover_10m_2021_v200_N45E009_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N45/ESA_WorldCover_10m_2021_v200_N45E009_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N46/ESA_WorldCover_10m_2021_v200_N46E009_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N46/ESA_WorldCover_10m_2021_v200_N46E009_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N45/ESA_WorldCover_10m_2021_v200_N45E009_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N45/ESA_WorldCover_10m_2021_v200_N45E009_S1VVVHratio.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N46/ESA_WorldCover_10m_2021_v200_N46E009_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N46/ESA_WorldCover_10m_2021_v200_N46E009_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "lofoten",
+   "title": "罗弗敦群岛",
+   "urls": [
+    "https://tile.opentopomap.org/12/2196/980.png",
+    "https://tile.opentopomap.org/12/2197/980.png",
+    "https://tile.opentopomap.org/12/2196/981.png",
+    "https://tile.opentopomap.org/12/2197/981.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2196/980.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2197/980.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2196/981.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2197/981.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66E012_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N67/ESA_WorldCover_10m_2021_v200_N67E013_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N67/ESA_WorldCover_10m_2021_v200_N67E013_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N67/ESA_WorldCover_10m_2021_v200_N67E013_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N67/ESA_WorldCover_10m_2021_v200_N67E013_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "milford",
+   "title": "米尔福德峡湾",
+   "urls": [
+    "https://tile.opentopomap.org/12/3957/2615.png",
+    "https://tile.opentopomap.org/12/3958/2615.png",
+    "https://tile.opentopomap.org/12/3957/2616.png",
+    "https://tile.opentopomap.org/12/3958/2616.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3957/2615.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3958/2615.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3957/2616.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3958/2616.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S45E165_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S45/ESA_WorldCover_10m_2021_v200_S45E167_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S45/ESA_WorldCover_10m_2021_v200_S45E167_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S45/ESA_WorldCover_10m_2021_v200_S45E167_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S45/ESA_WorldCover_10m_2021_v200_S45E167_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "salinas",
+   "title": "大盐沼",
+   "urls": [
+    "https://tile.opentopomap.org/12/1297/2323.png",
+    "https://tile.opentopomap.org/12/1298/2323.png",
+    "https://tile.opentopomap.org/12/1297/2324.png",
+    "https://tile.opentopomap.org/12/1298/2324.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1297/2323.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1298/2323.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1297/2324.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1298/2324.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24W066_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S24/ESA_WorldCover_10m_2021_v200_S24W066_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S24/ESA_WorldCover_10m_2021_v200_S24W066_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S24/ESA_WorldCover_10m_2021_v200_S24W066_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S24/ESA_WorldCover_10m_2021_v200_S24W066_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "sossus",
+   "title": "苏丝斯黎",
+   "urls": [
+    "https://tile.opentopomap.org/12/2221/2338.png",
+    "https://tile.opentopomap.org/12/2222/2338.png",
+    "https://tile.opentopomap.org/12/2221/2339.png",
+    "https://tile.opentopomap.org/12/2222/2339.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2221/2338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2222/2338.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2221/2339.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2222/2339.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S27E015_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S25/ESA_WorldCover_10m_2021_v200_S25E015_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S25/ESA_WorldCover_10m_2021_v200_S25E015_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S25/ESA_WorldCover_10m_2021_v200_S25E015_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S25/ESA_WorldCover_10m_2021_v200_S25E015_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "altiplano",
+   "title": "安第斯高原",
+   "urls": [
+    "https://tile.opentopomap.org/12/1260/2258.png",
+    "https://tile.opentopomap.org/12/1261/2258.png",
+    "https://tile.opentopomap.org/12/1260/2259.png",
+    "https://tile.opentopomap.org/12/1261/2259.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1260/2258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1261/2258.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1260/2259.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1261/2259.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S21W072_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S19/ESA_WorldCover_10m_2021_v200_S19W070_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S19/ESA_WorldCover_10m_2021_v200_S19W070_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S19/ESA_WorldCover_10m_2021_v200_S19W070_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S19/ESA_WorldCover_10m_2021_v200_S19W070_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "athabasca",
+   "title": "阿萨巴斯卡冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/713/1349.png",
+    "https://tile.opentopomap.org/12/714/1349.png",
+    "https://tile.opentopomap.org/12/713/1350.png",
+    "https://tile.opentopomap.org/12/714/1350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/713/1349.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/714/1349.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/713/1350.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/714/1350.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51W120_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N52/ESA_WorldCover_10m_2021_v200_N52W118_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N52/ESA_WorldCover_10m_2021_v200_N52W118_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N52/ESA_WorldCover_10m_2021_v200_N52W118_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N52/ESA_WorldCover_10m_2021_v200_N52W118_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/11N/x0mrtos59cap2ialp-0000000000-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/8/S2B_11UMT_20210812_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/8/S2B_11UMT_20210812_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/7/S2A_11UMT_20210731_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/7/S2A_11UMT_20210731_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/8/S2B_11UMT_20210805_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/8/S2B_11UMT_20210805_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/7/S2A_11UMT_20210728_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/11/U/MT/2021/7/S2A_11UMT_20210728_1_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N52/ESA_WorldCover_10m_2020_v100_N52W118_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N52/ESA_WorldCover_10m_2020_v100_N52W118_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N52/ESA_WorldCover_10m_2020_v100_N52W118_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N52/ESA_WorldCover_10m_2020_v100_N52W118_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N51W120_Map.tif"
+   ]
+  },
+  {
+   "key": "kangchen",
+   "title": "干城章嘉峰",
+   "urls": [
+    "https://tile.opentopomap.org/12/3050/1719.png",
+    "https://tile.opentopomap.org/12/3051/1719.png",
+    "https://tile.opentopomap.org/12/3050/1720.png",
+    "https://tile.opentopomap.org/12/3051/1720.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3050/1719.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3051/1719.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3050/1720.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3051/1720.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E087_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N27/ESA_WorldCover_10m_2021_v200_N27E088_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N27/ESA_WorldCover_10m_2021_v200_N27E088_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N27/ESA_WorldCover_10m_2021_v200_N27E088_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N27/ESA_WorldCover_10m_2021_v200_N27E088_S1VVVHratio.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/45N/xm2dwofnarmnmjivt-0000008192-0000008192.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211108_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211108_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211118_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211118_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2A_45RXL_20211110_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2A_45RXL_20211110_1_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211115_1_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/45/R/XL/2021/11/S2B_45RXL_20211115_1_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N27/ESA_WorldCover_10m_2020_v100_N27E088_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N27/ESA_WorldCover_10m_2020_v100_N27E088_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N27/ESA_WorldCover_10m_2020_v100_N27E088_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2020/N27/ESA_WorldCover_10m_2020_v100_N27E088_S1VVVHratio.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N27E087_Map.tif"
+   ]
+  },
+  {
+   "key": "russell",
+   "title": "罗素冰川",
+   "urls": [
+    "https://tile.opentopomap.org/12/1475/1006.png",
+    "https://tile.opentopomap.org/12/1476/1006.png",
+    "https://tile.opentopomap.org/12/1475/1007.png",
+    "https://tile.opentopomap.org/12/1476/1007.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1475/1006.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1476/1006.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1475/1007.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1476/1007.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N66W051_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N67/ESA_WorldCover_10m_2021_v200_N67W051_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N67/ESA_WorldCover_10m_2021_v200_N67W051_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N67/ESA_WorldCover_10m_2021_v200_N67W051_NDVI.tif",
+    "https://data.source.coop/tge-labs/aef/v1/annual/2021/22N/xclqk4iufd3hpm688-0000000000-0000000000.tiff",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/8/S2B_22WEV_20210823_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/8/S2B_22WEV_20210823_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/9/S2A_22WEV_20210903_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/9/S2A_22WEV_20210903_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/9/S2A_22WEV_20210917_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/9/S2A_22WEV_20210917_0_L2A/B11.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/8/S2A_22WEV_20210801_0_L2A/B03.tif",
+    "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/22/W/EV/2021/8/S2A_22WEV_20210801_0_L2A/B11.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2020/N67/ESA_WorldCover_10m_2020_v100_N67W051_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2020/N67/ESA_WorldCover_10m_2020_v100_N67W051_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2020/N67/ESA_WorldCover_10m_2020_v100_N67W051_NDVI.tif",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v100/2020/map/ESA_WorldCover_10m_2020_v100_N66W051_Map.tif"
+   ]
+  },
+  {
+   "key": "luxor",
+   "title": "卢克索",
+   "urls": [
+    "https://tile.opentopomap.org/12/2418/1744.png",
+    "https://tile.opentopomap.org/12/2419/1744.png",
+    "https://tile.opentopomap.org/12/2418/1745.png",
+    "https://tile.opentopomap.org/12/2419/1745.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2418/1744.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2419/1744.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2418/1745.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/2419/1745.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E030_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N25/ESA_WorldCover_10m_2021_v200_N25E032_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N25/ESA_WorldCover_10m_2021_v200_N25E032_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N25/ESA_WorldCover_10m_2021_v200_N25E032_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N25/ESA_WorldCover_10m_2021_v200_N25E032_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "obidos",
+   "title": "奥比杜斯",
+   "urls": [
+    "https://tile.opentopomap.org/12/1415/2069.png",
+    "https://tile.opentopomap.org/12/1416/2069.png",
+    "https://tile.opentopomap.org/12/1415/2070.png",
+    "https://tile.opentopomap.org/12/1416/2070.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1415/2069.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1416/2069.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1415/2070.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/1416/2070.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S03W057_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/S02/ESA_WorldCover_10m_2021_v200_S02W056_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/S02/ESA_WorldCover_10m_2021_v200_S02W056_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/S02/ESA_WorldCover_10m_2021_v200_S02W056_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/S02/ESA_WorldCover_10m_2021_v200_S02W056_S1VVVHratio.tif"
+   ]
+  },
+  {
+   "key": "sakura",
+   "title": "樱岛",
+   "urls": [
+    "https://tile.opentopomap.org/12/3534/1668.png",
+    "https://tile.opentopomap.org/12/3535/1668.png",
+    "https://tile.opentopomap.org/12/3534/1669.png",
+    "https://tile.opentopomap.org/12/3535/1669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3534/1668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3535/1668.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3534/1669.png",
+    "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3535/1669.png",
+    "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E129_Map.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/swir/2021/N31/ESA_WorldCover_10m_2021_v200_N31E130_SWIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/rgbnir/2021/N31/ESA_WorldCover_10m_2021_v200_N31E130_S2RGBNIR.tif",
+    "https://esa-worldcover-s2.s3.eu-central-1.amazonaws.com/ndvi/2021/N31/ESA_WorldCover_10m_2021_v200_N31E130_NDVI.tif",
+    "https://esa-worldcover-s1.s3.eu-central-1.amazonaws.com/vvvhratio/2021/N31/ESA_WorldCover_10m_2021_v200_N31E130_S1VVVHratio.tif"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "groups": {
+    "1": [
+      {
+        "area": "aletsch",
+        "fold": 0,
+        "peak": 0.4
+      },
+      {
+        "area": "manaslu",
+        "fold": 0,
+        "peak": 0.32
+      },
+      {
+        "area": "blanc",
+        "fold": 1,
+        "peak": 0.42
+      },
+      {
+        "area": "nyen",
+        "fold": 1,
+        "peak": 0.6
+      },
+      {
+        "area": "alps",
+        "fold": 2,
+        "peak": 0.32
+      },
+      {
+        "area": "makalu",
+        "fold": 2,
+        "peak": 0.16
+      }
+    ],
+    "2": [
+      {
+        "area": "bend",
+        "fold": 0,
+        "peak": 0.32
+      },
+      {
+        "area": "shigatse",
+        "fold": 0,
+        "peak": 0.12
+      },
+      {
+        "area": "west",
+        "fold": 1,
+        "peak": 0.76
+      },
+      {
+        "area": "jinsha",
+        "fold": 1,
+        "peak": 0.2
+      },
+      {
+        "area": "canyon",
+        "fold": 2,
+        "peak": 0.8
+      },
+      {
+        "area": "wuxia",
+        "fold": 2,
+        "peak": 0.46
+      }
+    ]
+  },
+  "selection": "Fold thresholds were refined using seven prior development areas before scoring new cases.",
+  "fold_thresholds": [
+    0.36,
+    0.22
+  ],
+  "thresholds": [
+    0.26,
+    0.64
+  ]
+}

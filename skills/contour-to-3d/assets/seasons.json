@@ -1,0 +1,18 @@
+{
+ "seasonal": {
+  "base": 0.0,
+  "threshold": 0.4,
+  "models": {
+   "ice-geo-a": 0.5,
+   "ice-geo-b": 0.5
+  }
+ },
+ "regional": {
+  "base": 0.0,
+  "threshold": 0.35,
+  "models": {
+   "ice-reg-a": 0.5,
+   "ice-reg-b": 0.5
+  }
+ }
+}

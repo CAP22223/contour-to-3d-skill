@@ -1,0 +1,34 @@
+{
+  "title": "等高线标定样例",
+  "subtitle": "Synthetic cone  ·  30 m contours",
+  "texture": "map.png",
+  "size_m": [
+    4800,
+    4800
+  ],
+  "resolution": 161,
+  "points": [
+    [
+      240,
+      240,
+      240
+    ]
+  ],
+  "interval_m": 30,
+  "exaggeration": 5,
+  "style": 0,
+  "labels": [
+    {
+      "name": "峰顶 · 240 m",
+      "xy": [
+        240,
+        240
+      ]
+    }
+  ],
+  "sources": [
+    "Synthetic cone: elevation in metres = 240 − radius in pixels, inside radius 210. Entirely synthetic."
+  ],
+  "lines": "lines.geojson",
+  "space": "pixels"
+}

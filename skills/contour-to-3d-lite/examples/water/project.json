@@ -1,0 +1,27 @@
+{
+  "title": "双水面验证",
+  "subtitle": "Synthetic island  ·  two water levels",
+  "size_m": [
+    7000,
+    6000
+  ],
+  "exaggeration": 2.8,
+  "resolution": 211,
+  "dem": "height.npy",
+  "water": [
+    {
+      "kind": "sea",
+      "mask": "sea.png",
+      "level_m": 0
+    },
+    {
+      "kind": "lake",
+      "mask": "lake.png",
+      "level_m": 160
+    }
+  ],
+  "labels": "labels.json",
+  "sources": [
+    "Synthetic test only. No real place or elevation."
+  ]
+}
