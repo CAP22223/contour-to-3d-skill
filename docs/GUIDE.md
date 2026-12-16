@@ -2,6 +2,8 @@
 
 [返回首页](../README.md)
 
+使用 DSH 时，先看[项目级安装与验证](../INSTALL.md)。默认下载已打包的 Win64 两版。
+
 ## 先试一下
 
 [在线旋转圣托里尼地形](https://cap22223.github.io/contour-to-3d-skill/)，拖动旋转，滚轮缩放。需要离线展示时，下载[圣托里尼网页](https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html)，双击即可打开。

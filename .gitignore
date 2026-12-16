@@ -26,3 +26,6 @@ output/
 dist/
 build/
 verify-*/
+.dsh/skills/contour-to-3d/
+.dsh/skills/contour-to-3d-lite/
+.dsh/c3d-*/
