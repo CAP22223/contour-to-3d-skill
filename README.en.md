@@ -30,10 +30,14 @@ From the extracted Windows skill directory you can also run
 
 ## Controls
 
-Drag horizontally to orbit through 360°. The near edge follows your hand. Drag down for a more overhead view or up for a lower view, from 7° to 90°. Shift-drag or right-drag to pan. Scroll up to zoom in and down to zoom out. Select a label to focus and select it again to return. **M** switches flat and 3D views. **R** resets the view.
+Drag horizontally to orbit through 360°. The near edge follows your hand. Drag down for a more overhead view or up for a lower view, from 7° to 90°. Shift-drag or right-drag to pan. Scroll up to zoom in and down to zoom out. Orbit, tilt and automatic rotation preserve the current zoom. Select a label to centre it without zooming, then select it again to return. **M** switches flat and 3D views. **R** resets the view.
 
 ## Data requirements
 
 Use a DEM aligned to the image, or supply contours with verified elevations, units and map extent. Anchor labels on features. Unlabelled terrain, hidden peaks and unsigned water levels require independent evidence. Project reports describe interpolation and other limitations. The GLB does not include the HTML overlays.
 
 See the [project format](skills/contour-to-3d/references/format.md), [test notes](docs/TESTS.md), [evaluation scope](skills/contour-to-3d/references/season.md) and [credits](docs/SOURCES.md). Intended for presentation and preliminary modelling.
+
+## License and branding
+
+Original code and skill instructions are licensed under [Apache 2.0](LICENSE). See [RIGHTS.md](RIGHTS.md) for separate terms covering branding, weights, imagery and data. Retain the [NOTICE](NOTICE) and applicable third-party credits when redistributing.
