@@ -4,7 +4,7 @@
 
 这是两个 Agent 技能。默认把 **Win64 完整版和轻量版** 都装到用户当前项目的 `.dsh/skills/`，仅在用户指定时单装一版。下载仓库只是取得安装器。`skills/` 里的 Python 源码用于开发，Windows 安装请用 Releases 的两个独立包。
 
-1. 记住收到请求时的项目根目录。仅在用户请求安装、允许本机运行命令时，检查并运行仓库根目录的 [install.ps1](install.ps1)。保持当前目录为用户项目，传入项目根目录。把下面的仓库目录替换成实际下载位置。
+1. 记住收到请求时的项目根目录。仅在用户请求安装、允许本机运行命令时，检查并运行仓库根目录的 [install.ps1](install.ps1)。保持当前目录为用户项目，传入项目根目录。在 DSH 的 PowerShell 工具中直接调用，不给原生程序加输出管道或重定向。把下面的仓库目录替换成实际下载位置。
    ```powershell
    $project = (Get-Location).Path
    & .\contour-to-3d-skill\install.ps1 -ProjectRoot $project

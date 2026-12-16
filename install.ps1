@@ -83,7 +83,8 @@ function Test-ContourBundle([string]$Path, $Package) {
 function Test-ContourBuild([string]$Path, [string]$Out) {
     $bin = Join-Path $Path 'terrain.exe'
     $source = Join-Path $Path 'examples/water/project.json'
-    & $bin build $source -o $Out | Out-Null
+    # Inherit stdout directly. Some DSH workspaces prohibit OS pipes to native programs.
+    & $bin build $source -o $Out
     if ($LASTEXITCODE -ne 0) { throw "Example failed: $bin" }
     foreach ($name in 'index.html','terrain.glb','report.json') {
         if ((Get-Item -LiteralPath (Join-Path $Out $name)).Length -le 0) { throw "Empty output: $name" }
