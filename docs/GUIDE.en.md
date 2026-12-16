@@ -4,7 +4,7 @@
 
 ## Try a real scene
 
-Download [docs/index.html](index.html) and open it in a recent browser. If GitHub displays the HTML source, select **Download raw file**. The demo works offline. The default white viewer keeps place names in side callouts. Select a place name, orbit the caldera, then press **R** to reset. A [small synthetic island](water.html) tests two independent water levels.
+[Explore Santorini in 3D](https://cap22223.github.io/contour-to-3d-skill/). Drag to rotate and scroll to zoom. For offline use, [download the HTML](https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html) and open it in your browser. The default white viewer keeps place names in side callouts. Select a place name, orbit the caldera, then press **R** to reset. A [small synthetic island](water.html) tests two independent water levels.
 
 ## Pick an edition
 

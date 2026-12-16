@@ -4,7 +4,7 @@
 
 ## 先试一下
 
-下载仓库后，双击 [docs/index.html](index.html)，用浏览器离线打开。GitHub 文件页显示 HTML 源码，可点下载按钮保存后再打开。
+[在线旋转圣托里尼地形](https://cap22223.github.io/contour-to-3d-skill/)，拖动旋转，滚轮缩放。需要离线展示时，下载[圣托里尼网页](https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html)，双击即可打开。
 
 先点「伊亚」，再按 **R** 返回圣托里尼全景。网页默认使用白色界面和蓝色控件，地名显示在两侧。按住鼠标左键拖动，观察锡拉岛、锡拉夏岛与新卡梅尼岛的位置。滚轮调好大小后，转动、俯仰和自动环绕都保留当前缩放。按 **M** 看俯视图。
 

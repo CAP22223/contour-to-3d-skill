@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/media/icon.png" alt="Contour to 3D" width="76"></p>
 <h1 align="center">Contour to 3D</h1>
 <p align="center">用 AI 把等高线图转成带地名、能旋转的离线 3D 地形。</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">下载圣托里尼示例</a> · <a href="docs/GUIDE.md">使用指南</a></p>
+<p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/"><strong>在线体验圣托里尼</strong></a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">下载离线示例</a> · <a href="docs/GUIDE.md">使用指南</a> · <a href="README.en.md">English</a></p>
 
 | Windows x64 下载 | 适合用途 | 大小 |
 | --- | --- | ---: |
@@ -12,7 +12,7 @@
 
 > 用这个 Skill 把随包的双水面示例做成带地名的 3D 网页。
 
-![圣托里尼地形旋转演示，五处地名跟随地形移动](docs/media/showcase.webp)
+[![圣托里尼地形旋转演示，五处地名跟随地形移动](docs/media/showcase.webp)](https://cap22223.github.io/contour-to-3d-skill/)
 
 自带地图需提供标定等高线或高程数据。生成的 HTML 可离线打开，GLB 可继续编辑。
 

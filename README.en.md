@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/media/icon.png" alt="Contour to 3D" width="76"></p>
 <h1 align="center">Contour to 3D</h1>
 <p align="center">An AI agent skill that turns contour maps into interactive, offline 3D terrain with place labels.</p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">Download the Santorini demo</a> · <a href="docs/GUIDE.en.md">User guide</a></p>
+<p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/"><strong>Try Santorini in 3D</strong></a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">Download offline demo</a> · <a href="docs/GUIDE.en.md">User guide</a> · <a href="README.md">中文</a></p>
 
 | Windows x64 download | Best for | Size |
 | --- | --- | ---: |
@@ -12,7 +12,7 @@ Unzip either edition and ask an agent with local command access to read `SKILL.m
 
 > Use this skill to turn the bundled two-water-level example into a 3D web page with place labels.
 
-![Santorini terrain rotating with five anchored place names](docs/media/showcase.webp)
+[![Santorini terrain rotating with five anchored place names](docs/media/showcase.webp)](https://cap22223.github.io/contour-to-3d-skill/)
 
 For your own map, provide calibrated contours or an elevation grid. Open the HTML offline or edit the GLB in a 3D tool.
 
