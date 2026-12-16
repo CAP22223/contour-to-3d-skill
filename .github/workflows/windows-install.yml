@@ -1,0 +1,44 @@
+name: Windows DSH install
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - install.ps1
+      - tools/test_install.ps1
+      - tools/test_dsh_discovery.mjs
+      - .github/workflows/windows-install.yml
+
+permissions:
+  contents: read
+
+jobs:
+  shared-skills:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Get the DSH discovery provider for tests only
+        shell: pwsh
+        run: |
+          $deps = Join-Path $env:RUNNER_TEMP 'dsh-provider'
+          New-Item -ItemType Directory -Path $deps | Out-Null
+          npm install --prefix "$deps" --ignore-scripts --no-audit --no-fund --no-save --package-lock=false '@deepseek-ai/dsh-skill-filesystem@0.2.0-rc.2'
+      - name: Download both public Win64 releases
+        shell: pwsh
+        run: |
+          $packages = Join-Path $env:RUNNER_TEMP 'release-zips'
+          New-Item -ItemType Directory -Path $packages | Out-Null
+          foreach ($name in 'contour-to-3d-lite-Win64.zip','contour-to-3d-Win64.zip') {
+            Invoke-WebRequest -Uri "https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/$name" -OutFile (Join-Path $packages $name) -MaximumRetryCount 2
+          }
+      - name: Install once, check DSH discovery and build in a different project
+        shell: pwsh
+        run: |
+          & .\tools\test_install.ps1 -PackageDirectory "$env:RUNNER_TEMP\release-zips" -DshPackageRoot "$env:RUNNER_TEMP\dsh-provider"

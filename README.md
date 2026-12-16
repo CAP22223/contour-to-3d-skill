@@ -3,7 +3,12 @@
 <p align="center">用 AI 把等高线图转成带地名、能旋转的离线 3D 地形。</p>
 <p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/"><strong>在线体验圣托里尼</strong></a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">下载离线示例</a> · <a href="docs/GUIDE.md">使用指南</a> · <a href="README.en.md">English</a></p>
 
-**DSH 安装**　发送「帮我安装」和本仓库链接。Agent 运行 [install.ps1](install.ps1)，将两个 Win64 免依赖版注册到当前项目的 [.dsh/skills/](INSTALL.md)。
+**DSH 安装**　把下面两行发给 DSH。[安装脚本](install.ps1) 默认给当前用户安装两个 Win64 免依赖版，换项目也能用。[安装选项](INSTALL.md)
+
+```text
+帮我安装
+https://github.com/CAP22223/contour-to-3d-skill
+```
 
 | Windows x64 下载 | 适合用途 | 大小 |
 | --- | --- | ---: |

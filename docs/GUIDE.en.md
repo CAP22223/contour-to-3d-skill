@@ -2,7 +2,7 @@
 
 [Back to the overview](../README.en.md)
 
-Using DSH on Windows? See [project installation and verification](../INSTALL.md) for both portable editions.
+Using DSH on Windows? [Install both editions for your DSH user](../INSTALL.md) to use them across projects, or choose one workspace.
 
 ## Try a real scene
 

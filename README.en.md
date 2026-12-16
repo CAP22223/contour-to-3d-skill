@@ -3,7 +3,12 @@
 <p align="center">An AI agent skill that turns contour maps into interactive, offline 3D terrain with place labels.</p>
 <p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/"><strong>Try Santorini in 3D</strong></a> · <a href="https://github.com/CAP22223/contour-to-3d-skill/releases/latest/download/santorini.html">Download offline demo</a> · <a href="docs/GUIDE.en.md">User guide</a> · <a href="README.md">中文</a></p>
 
-**Install in DSH**　Send “Install this” with the repository URL. Run [install.ps1](install.ps1) from the user’s project to register both portable Win64 editions in [.dsh/skills/](INSTALL.md).
+**Install in DSH**　Send the two lines below. The [installer](install.ps1) makes both portable Win64 editions available across projects for the current DSH user. [Install options](INSTALL.md)
+
+```text
+Install this
+https://github.com/CAP22223/contour-to-3d-skill
+```
 
 | Windows x64 download | Best for | Size |
 | --- | --- | ---: |

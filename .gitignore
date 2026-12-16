@@ -29,3 +29,4 @@ verify-*/
 .dsh/skills/contour-to-3d/
 .dsh/skills/contour-to-3d-lite/
 .dsh/c3d-*/
+.dsh/skills/.c3d-*/

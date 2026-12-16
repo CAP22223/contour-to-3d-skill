@@ -1,10 +1,11 @@
 #Requires -Version 5.1
-# Contour to 3D for DeepSeek Harness. Run from the user's project directory.
+# Contour to 3D for DeepSeek Harness. Default: current DSH user, all projects.
 [CmdletBinding()]
 param(
     [string]$ProjectRoot = (Get-Location).Path,
     [ValidateSet('Both','Full','Lite')][string]$Edition = 'Both',
-    [string]$PackageDirectory
+    [string]$PackageDirectory,
+    [ValidateSet('User','Project')][string]$Scope = 'User'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -29,6 +30,22 @@ function Get-ContourDirectory([string]$Path) {
         throw "Expected a regular directory: $Path"
     }
     return $item.FullName
+}
+function Get-ContourDshHome {
+    # Match DSH's default user skill root. Never resolve a relative DSH_HOME
+    # against an arbitrary clone or workspace when installing across projects.
+    $dir = $env:DSH_HOME
+    if ([string]::IsNullOrWhiteSpace($dir)) { $dir = '~\.dsh' }
+    if ($dir -eq '~') { $dir = $HOME }
+    elseif ($dir -match '^~[\\/]') { $dir = Join-Path $HOME $dir.Substring(2) }
+    if ($dir -notmatch '^([a-zA-Z]:[\\/]|[\\/]{2}[^\\/]+[\\/][^\\/]+)') {
+        throw 'DSH_HOME must be absolute or start with ~/ for a user install. Check the DSH user skill location.'
+    }
+    $absolute = [IO.Path]::GetFullPath($dir)
+    if ($absolute.TrimEnd('\','/') -eq [IO.Path]::GetPathRoot($absolute).TrimEnd('\','/')) {
+        throw 'Refusing to use a drive root as DSH_HOME.'
+    }
+    return $absolute.TrimEnd('\','/')
 }
 function Assert-ContourFile([string]$Path, [string]$Hash) {
     if (!(Test-Path -LiteralPath $Path -PathType Leaf)) { throw "Missing file: $Path" }
@@ -95,14 +112,30 @@ function Test-ContourBuild([string]$Path, [string]$Out) {
 if ($env:OS -ne 'Windows_NT' -or ![Environment]::Is64BitOperatingSystem) {
     throw 'This installer needs Windows x64.'
 }
-$project = Get-ContourDirectory $ProjectRoot
-if ($PackageDirectory) { $PackageDirectory = Get-ContourDirectory $PackageDirectory }
-$dsh = Join-Path $project '.dsh'
-$skills = Join-Path $dsh 'skills'
-foreach ($dir in $dsh,$skills) {
-    if (!(Test-Path -LiteralPath $dir)) { [void][IO.Directory]::CreateDirectory($dir) }
-    [void](Get-ContourDirectory $dir)
+# Keep earlier explicit -ProjectRoot commands project-local.
+if ($PSBoundParameters.ContainsKey('ProjectRoot')) {
+    if ($PSBoundParameters.ContainsKey('Scope') -and $Scope -ne 'Project') {
+        throw 'Use -ProjectRoot only with -Scope Project. For a user install omit -ProjectRoot.'
+    }
+    $Scope = 'Project'
 }
+if ($PackageDirectory) { $PackageDirectory = Get-ContourDirectory $PackageDirectory }
+if ($Scope -eq 'Project') {
+    $dsh = Join-Path (Get-ContourDirectory $ProjectRoot) '.dsh'
+} else {
+    $dsh = Get-ContourDshHome
+}
+$skills = Join-Path $dsh 'skills'
+Write-Host "DSH $Scope skill directory: $skills"
+try {
+    foreach ($dir in $dsh,$skills) {
+        if (!(Test-Path -LiteralPath $dir)) { [void][IO.Directory]::CreateDirectory($dir) }
+        [void](Get-ContourDirectory $dir)
+    }
+} catch {
+    throw "Cannot access DSH $Scope directory $skills. Check write permission. No fallback to another scope. $_"
+}
+if ($Scope -eq 'User') { Write-Host 'Project skills with matching names take precedence. Verify in a new project.' }
 $pending = @()
 foreach ($pkg in $packages) {
     if ($Edition -ne 'Both' -and $Edition -ne $pkg.Mode) { continue }
@@ -110,13 +143,13 @@ foreach ($pkg in $packages) {
     if (Test-Path -LiteralPath $target) {
         [void](Get-ContourDirectory $target)
         try { Test-ContourBundle $target $pkg }
-        catch { throw "Existing skill left unchanged: $target. Inspect it or choose another project. $_" }
+        catch { throw "Existing skill left unchanged: $target. Inspect it before retrying. $_" }
         Write-Host "Already present, retained: $target"
     } else { $pending += $pkg }
 }
 if (!$pending.Count) { return }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-$work = Join-Path $dsh ('c3d-' + [Guid]::NewGuid().ToString('N').Substring(0,12))
+$work = Join-Path $skills ('.c3d-' + [Guid]::NewGuid().ToString('N').Substring(0,12))
 if (Test-Path -LiteralPath $work) { throw 'Unexpected staging directory.' }
 [void][IO.Directory]::CreateDirectory($work)
 try {
@@ -144,8 +177,8 @@ try {
     }
 } finally {
     if ((Test-Path -LiteralPath $work) -and (Get-ContourDirectory $work) -eq $work -and
-        (Split-Path -Parent $work) -eq $dsh -and (Split-Path -Leaf $work) -match '^c3d-[0-9a-f]{12}$') {
+        (Split-Path -Parent $work) -eq $skills -and (Split-Path -Leaf $work) -match '^\.c3d-[0-9a-f]{12}$') {
         Remove-Item -LiteralPath $work -Recurse -Force
     }
 }
-Write-Host "DSH project skills: $skills. Confirm discovery in the skill list or a new project session."
+Write-Host "DSH $Scope skills installed in $skills. Confirm discovery in a fresh DSH session."

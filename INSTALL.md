@@ -1,53 +1,44 @@
-# 在 DeepSeek Harness 安装
+# 在 DSH 中安装一次，跨项目使用
 
-Windows x64 用户在目标项目打开 DSH，发送以下两行。
+在 Windows x64 上打开 DeepSeek Harness，发送这两行。
 
 ```text
 帮我安装
 https://github.com/CAP22223/contour-to-3d-skill
 ```
 
-## 给执行安装的 Agent
+默认安装完整版与轻量版，合计下载约 119 MiB，解压约 296 MiB。两个技能都自带运行所需文件，无需另装 Python、Blender 或 CUDA。安装时需要访问 GitHub 或提供已下载的 ZIP。生成的网页可离线观看。
 
-默认安装 Win64 两版。目标是**发出请求的项目根目录**，即使仓库下载在子目录中也不改变目标。无需管理员权限。不要把仓库的 Python 源码目录当成 Windows 完整版。
+## 安装范围
 
-在用户项目中运行已检查的 [install.ps1](install.ps1)。示例假设仓库位于当前项目的 `contour-to-3d-skill` 子目录。若仓库下载成 ZIP，请按实际解压位置调整脚本路径。
+| 用途 | 在仓库根目录运行 | 存放位置 |
+| --- | --- | --- |
+| 同一用户的所有 DSH 项目（默认） | `& .\install.ps1` | `~/.dsh/skills/` |
+| 用户级，只装轻量版 | `& .\install.ps1 -Edition Lite` | 同上 |
+| 用户级，只装完整版 | `& .\install.ps1 -Edition Full` | 同上 |
+| 仅指定项目 | `& .\install.ps1 -Scope Project -ProjectRoot 'D:\My Project'` | 该项目的 `.dsh/skills/` |
 
-```powershell
-$project = (Get-Location).Path
-& .\contour-to-3d-skill\install.ps1 -ProjectRoot $project
-```
+- 已设置 `DSH_HOME` 时，用户级安装写入该目录下的 `skills/`。请使用绝对路径或 `~/` 开头的路径。若客户端单独配置了技能根目录，请先核对 DSH 实际使用的目录。不同 Windows 用户、设备和独立 DSH 主目录各自安装。
+- 项目中的同名技能优先。已有项目版可保留，先在空项目验证用户版。想让旧项目也使用用户版时，确认无自定义修改后，把同名项目文件夹备份到技能搜索目录之外。[DSH 官方搜索顺序](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md#roots-and-priority)
+- 脚本不会覆盖已有技能。重复执行时保留匹配的版本，文件冲突则停止。兼容旧用法，单独传 `-ProjectRoot` 仍只装入该项目。
 
-安装器默认取 v1.0.0，按下表核验 SHA-256，运行内置的双水面示例，成功后才将技能放进项目目录。可选 `-Edition Full`、`-Edition Lite` 或 `-PackageDirectory <本地发行包目录>`。重复安装保留已有版本，文件冲突时停止。不要更改脚本执行策略、关闭证书校验或覆盖已有文件。
+## 安装与验证
 
-## 无法运行安装脚本时
+从用户项目调用下载好的仓库时，按实际路径运行 `& .\contour-to-3d-skill\install.ps1`。脚本仅在校验通过并成功构建自带的双水面示例后放入技能目录。安装目录内每个技能都有 `SKILL.md` 和 `terrain.exe`，完整版另含 `runtime/python311.dll`。
 
-用允许的 HTTPS 下载工具取得下列官方 ZIP。PowerShell 原生下载失败时，安装器也可使用机器上已有的 Node 或 Python 下载。两个技能的运行都不需要外部 Python、Blender 或 CUDA。
+打开另一个空项目，开启新 DSH 会话，发送「用地形技能自带的双水面示例生成离线 3D 网页」。可从技能列表分别加载 `contour-to-3d` 和 `contour-to-3d-lite`，核对路径指向同一用户目录。技能可见但不允许执行时，按 DSH 提示授权该程序和输出路径。项目级权限仍由各项目决定。
 
-| 文件 | SHA-256 |
+## 下载或写入受限时
+
+- **工作区限制**　用户级安装可能触发目录授权。只授权实际所需路径。若环境不允许，可以在有权限的 PowerShell 中检查并运行脚本，或明确选择项目安装。脚本不会自行改变安装范围。
+- **下载失败**　脚本会尝试系统 HTTPS 以及已有的 Node 或 Python。也可下载下表的 ZIP，运行 `& .\install.ps1 -PackageDirectory 'D:\Downloads'`。无需改变系统执行策略或关闭证书校验。
+- **脚本不可用**　用 `Get-FileHash -Algorithm SHA256` 核对所选 ZIP。校验不符时停止。先解压到独立临时目录，在解压出的技能目录运行 `& .\terrain.exe build examples/water/project.json -o .\check`，确认生成网页、GLB 和含 3 处地名的报告。将已验证的技能文件夹完整放入目标 `skills/`，避免多套一层目录。已有同名文件夹时先保留。
+
+| v1.0.0 官方下载 | SHA-256 |
 | --- | --- |
 | [contour-to-3d-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/contour-to-3d-Win64.zip) | `b5f70fb3b5e6cf15d0a675e052a8527ea2c6eef131cbaa4e0a608a22a00b4205` |
 | [contour-to-3d-lite-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/contour-to-3d-lite-Win64.zip) | `5ad989dee9203c0f1d87a3fb9a91bfb3e98f53bde6dee793c62ccab351f067cb` |
 
-1. 使用 `Get-FileHash -Algorithm SHA256` 等工具核对两个文件。校验不符时停止，不执行文件。
-2. 每个 ZIP 已含一层同名目录。先解压到项目内独立临时目录，确认 `terrain.exe`、`SKILL.md` 和示例齐全，完整版还需 `runtime/python311.dll`。在各自目录使用 `terrain.exe build examples/water/project.json -o <新目录>` 测试。确认生成网页、GLB 和包含 3 处地名的报告。
-3. 将两个完整目录放入项目的 `.dsh/skills/` 下，保持下面的层级。若有同名文件夹，先保留，向用户说明情况。
-
-```text
-.dsh/skills/
-├─ contour-to-3d/
-│  ├─ SKILL.md
-│  ├─ terrain.exe
-│  └─ runtime/python311.dll
-└─ contour-to-3d-lite/
-   ├─ SKILL.md
-   └─ terrain.exe
-```
-
-## 检查是否注册
-
-从当前项目的 DSH 技能列表分别加载 `contour-to-3d` 与 `contour-to-3d-lite`，核对技能路径。可在同项目新会话里说「用地形技能把自带的双水面示例做成离线网页」，无需提供文件路径。只下载仓库或只生成示例，还不能证明已完成注册。
-
 ## Windows x64 quick start
 
-For an installation request in DSH, run the reviewed `install.ps1` with `-ProjectRoot` pointing to the original user workspace. Both portable Win64 releases are installed under the project's `.dsh/skills/` by default. Verify both names in DSH's skill list. If scripts are unavailable, verify the two ZIPs above, extract their top-level directories into the same location without overwriting files, and check discovery. Other agents may use their own skill directories.
+Ask DSH to install this repository, or review and run `& .\install.ps1` from the checkout. Both portable editions go into the current DSH user's `$DSH_HOME/skills` (default `~/.dsh/skills`). Verify both names in a fresh project. Project copies take precedence. To keep one workspace isolated, use `-Scope Project -ProjectRoot 'D:\My Project'`. Choose `-Edition Lite` or `-Edition Full` for one edition. If user-directory access is blocked, request permission or select project scope explicitly.
