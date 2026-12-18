@@ -38,10 +38,10 @@ https://github.com/CAP22223/contour-to-3d-skill
 - **下载失败**　脚本会尝试系统 HTTPS 以及已有的 Node 或 Python。也可下载下表的 ZIP，运行 `& .\install.ps1 -PackageDirectory 'D:\Downloads'`。无需改变系统执行策略或关闭证书校验。
 - **脚本不可用**　用 `Get-FileHash -Algorithm SHA256` 核对所选 ZIP。校验不符时停止。先解压到独立临时目录，在解压出的技能目录运行 `& .\terrain.exe build examples/water/project.json -o .\check`，确认生成网页、GLB 和含 3 处地名的报告。将已验证的技能文件夹完整放入目标 `skills/`，避免多套一层目录。已有同名文件夹时先保留。
 
-| v2.0.0 官方下载 | SHA-256 |
+| v2.1.0 官方下载 | SHA-256 |
 | --- | --- |
-| [contour-to-3d-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-Win64.zip) | `0c05e21200c0a93b0ec0e25cf93d73a8992c31a629304164638dd1435b8f5525` |
-| [contour-to-3d-lite-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-lite-Win64.zip) | `784c464b2fb9505a48dbd2fea55797fb01fea15a6369f5337c6a773a95f37ec8` |
+| [contour-to-3d-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.1.0/contour-to-3d-Win64.zip) | `0f9e0fb8f379f3b9e86d558d63c2d58a8ff3beb2a668a8a4e9ca6b0f81e408dc` |
+| [contour-to-3d-lite-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.1.0/contour-to-3d-lite-Win64.zip) | `a8b64880270b1ed9f4650373bb9448b5b9d710c5ee59c0ff2a5873e8a30201d0` |
 
 ## Windows x64 quick start
 

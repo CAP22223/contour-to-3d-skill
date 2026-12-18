@@ -43,17 +43,9 @@ partial class Admission {
   static J Parse(string raw){
     var m=json.DeserializeObject(raw) as J;Require(m!=null,"Expected a JSON object.");return m;
   }
-  const string meta="const mapEvidence=",tag="id=\"savedMarks\">";
-  static J ReadEvidence(string html){
-    Require(html.Contains("function setupRegion(")&&html.Contains("function makeSiteMesh("),"Re-export this map using a build with landmark selection.");
-    int start=html.IndexOf(meta,StringComparison.Ordinal);
-    Require(start>=0,"No geographic metadata.");
-    int a=start+meta.Length,z=html.IndexOf(";\n",a,StringComparison.Ordinal),z2=html.IndexOf(";\r\n",a,StringComparison.Ordinal);
-    if(z<0||(z2>=0&&z2<z))z=z2;
-    Require(z>a&&z-a<=72*1024*1024,"Missing valid map evidence.");
-    return Parse(html.Substring(a,z-a));
-  }
-  static J Check(string html,string input,bool fetch,string client,out double[] uv,out J region){
+    const string tag="id=\"savedMarks\">";
+  static J ReadEvidence(string html){return Parse(ViewerProtocol.Data(html));}
+static J Check(string html,string input,bool fetch,string client,out double[] uv,out J region){
     var data=ReadEvidence(html);region=Parse(input);
     var frame=V(data,"frame");
     var map=S(data,"bodyKey");if(Blank(map))map=S(frame,"image");

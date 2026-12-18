@@ -63,7 +63,9 @@ partial class Admission{
    var f=new FileInfo(Path.GetFullPath(file));
    Require(f.Exists&&f.Extension.Equals(".html",StringComparison.OrdinalIgnoreCase)&&f.Length<=134217728&&(f.Attributes&FileAttributes.ReparsePoint)==0,"Select a local map from this edition.");
    string s=File.ReadAllText(f.FullName,Encoding.UTF8);
-   int start=s.IndexOf("const mapEvidence={",StringComparison.Ordinal);
+   bool modern=ViewerProtocol.Current(s);
+   if(modern)s=ViewerProtocol.Data(s);
+   int start=modern?0:s.IndexOf("const mapEvidence={",StringComparison.Ordinal);
    string prefix="\"bodyKey\":\"";
    int at=start<0?-1:s.IndexOf(prefix,start,StringComparison.Ordinal);
    Require(at>=0&&s.Length-at>prefix.Length+76,"Live building updates require a verified map built in footprint mode with this edition.");
@@ -92,7 +94,7 @@ partial class Admission{
        if(z[2]=="error"){Console.OutputEncoding=new UTF8Encoding(false);throw new ArgumentException("Rejected: "+(detail.Length>0?detail:"Check placement, name or cancellation."));}
       }
      }
-     throw new ArgumentException("Unconfirmed. Check the open workspace before retrying.");
+     throw new ArgumentException("Unconfirmed. Check -Receipt <map.html> "+id+" before retrying. Do not repeat the action blindly.");
     }
  }
  static int Studio(string[] a){
@@ -131,9 +133,10 @@ partial class Admission{
    }
    Require(new FileInfo(file).Length<=134217728,"The current live-session page limit is 128 MiB.");
    var html=File.ReadAllText(file,Encoding.UTF8);
-   Require(html.Contains("function buildForm("),"Use the Open Studio version of the exported map.");
-   Require(html.Contains("id=\"shapeDlg\"")&&html.Contains("function quickMesh(")&&html.Contains("id=\"terrainCode\""),"Use an HTML exported by the Quick Build preview.");
-   using(var notify=Lease(session)){
+   bool modern=ViewerProtocol.Accept(html),handshake=!modern;
+   using(var notify=Lease(session))
+   using(var log=Lease(file+".ct3receipts")){
+   var ledger=new Receipts(log);
    string sid=Guid.NewGuid().ToString("N");SendText(notify,sid);
    var listener=new TcpListener(IPAddress.Loopback,0);listener.Start(4);
    try{
@@ -168,25 +171,17 @@ partial class Admission{
          Reply(io,f.Exists&&f.Length<=25165824?File.ReadAllBytes(draftFile):new byte[0],"text/plain",true);
        }else if(req==path+"draft"&&head[0]=="POST"&&own){
          bool ok=Draft(draftFile,rd,size);Reply(io,new byte[0],"text/plain",ok);
-       }else if(req==path+"changes"&&head[0]=="GET"){
-         last=DateTime.UtcNow;string msg=Pending(feed,sid);
-         Reply(io,utf8.GetBytes(msg),"text/plain",true);
-       }else if(req!=""&&head[0]=="POST"){
-         bool ok=false;string msg=Pending(feed,sid);
-         if(msg.Length>12){
-           string id=msg.Substring(0,12),target=path+id+"/";
-           if(own&&(req==target+"ok"||req==target+"error")&&size>=0&&size<=5900){
-            string data="";
-            if(size>0){
-             var buf=new char[size];if(rd.ReadBlock(buf,0,size)!=size)continue;
-             data=new string(buf);
-             try{Convert.FromBase64String(data);}catch(FormatException){continue;}
-            }
-            SendText(notify,sid+"|"+id+"|"+req.Substring(target.Length)+(data==""?"":"|"+data));ok=true;
-           }
-         }
-         Reply(io,new byte[0],"text/plain",ok);
-       }else Reply(io,new byte[0],"text/plain",false);
+               }else if(modern&&own&&req==path+"hello/1"&&head[0]=="POST"&&size==0){
+          handshake=true;last=DateTime.UtcNow;
+          Reply(io,utf8.GetBytes("1 live regions layers"),"text/plain",true);
+        }else if(handshake&&req==path+"changes"&&head[0]=="GET"){
+          last=DateTime.UtcNow;string msg=Pending(feed,sid);
+          if(msg.Length>12)ledger.Track(msg.Substring(0,12));
+          Reply(io,utf8.GetBytes(msg),"text/plain",true);
+        }else if(handshake&&own&&req!=""&&head[0]=="POST"){
+          bool ok=CommitAck(ledger,notify,sid,req.Substring(path.Length),rd,size,feed);
+          Reply(io,new byte[0],"text/plain",ok);
+}else Reply(io,new byte[0],"text/plain",false);
       }catch(IOException){}catch(SocketException){}catch(UnauthorizedAccessException){}
      }
     }

@@ -153,7 +153,9 @@ def prepare(config):
     folder=config.parent
     quality=int(cfg.get("resolution",185))
     check(32<=quality<=241, "resolution 32..241")
-    report={"sources":cfg.get("sources",[]),"warnings":[]}
+    version = (Path(__file__).resolve().parents[1] / 'VERSION').read_text('ascii').strip()
+    report={"edition":"contour-to-3d "+version, "version":version, "renderer":"python",
+            "sources":cfg.get("sources",[]),"warnings":[]}
     def asset(name):
         check(isinstance(name,str) and name,"Missing file name")
         item=(folder/name).resolve()
@@ -391,6 +393,7 @@ def make_mask(path, output, seeds, tolerance, numeric=False):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--version',action='version',version='contour-to-3d '+(Path(__file__).resolve().parents[1]/'VERSION').read_text('ascii').strip())
     sub=ap.add_subparsers(dest="command",required=True)
     b=sub.add_parser('build',help='make offline HTML, GLB, report and height array')
     b.add_argument("project",type=Path)

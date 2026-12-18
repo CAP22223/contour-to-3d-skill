@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/media/icon.png" width="76" alt=""></p>
-<h1 align="center">Contour to 3D 2.0</h1>
+<h1 align="center">Contour to 3D 2.1</h1>
 <p align="center">Give your agent a place name or a map. Get an offline 3D webpage, model landmarks in a selected area, measure distances and plan routes.</p>
 <p align="center"><a href="#install-and-download">Install &amp; download</a> · <a href="https://cap22223.github.io/contour-to-3d-skill/westminster.html"><b>Explore Westminster</b></a> · <a href="https://cap22223.github.io/contour-to-3d-skill/florence.html"><b>Explore Florence</b></a> · <a href="README.md">简体中文</a></p>
 
@@ -16,8 +16,8 @@ https://github.com/CAP22223/contour-to-3d-skill
 
 | Manual download | Best for | Size |
 | --- | --- | ---: |
-| [**Lite**](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-lite-Win64.zip) | Maps, landmark models and route demos | 2.14 MiB |
-| [**Full**](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-Win64.zip) | Also includes ice and water analysis | 117.61 MiB |
+| [**Lite**](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.1.0/contour-to-3d-lite-Win64.zip) | Maps, landmark models and route demos | 2.14 MiB |
+| [**Full**](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.1.0/contour-to-3d-Win64.zip) | Also includes ice and water analysis | 117.72 MiB |
 
 Upgrading from 1.0? [Back up the old skill folders first](INSTALL.md#从旧版升级). Live control requires a local agent connection. Browsing and measuring work directly in the exported page.
 
@@ -36,4 +36,4 @@ Upgrading from 1.0? [Back up the old skill folders first](INSTALL.md#从旧版�
 
 <sub>Previews are edited. Footprints and landmark detail depend on available map data. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></sub>
 
-[Guide](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [Sources](docs/SOURCES.md) · [Apache 2.0](LICENSE) · [Brand and model weights](RIGHTS.md)
+[Guide](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [Build & test](viewer/README.md) · [Sources](docs/SOURCES.md) · [Apache 2.0](LICENSE) · [Brand and model weights](RIGHTS.md)

@@ -1,4 +1,11 @@
 #include "io.hpp"
+#include "version.h"
+static const char* packageName(){
+    wchar_t executable[32768]={};
+    const DWORD n=GetModuleFileNameW(nullptr,executable,32768);
+    const wchar_t* name=n>0 && n<32768 ? wcsrchr(executable,L'\\') : nullptr;
+    return name && _wcsicmp(name+1,L"terrain-grid.exe")==0 ? "contour-to-3d" : "contour-to-3d-lite";
+}
 namespace c3 {
 struct Inputs{
     json cfg; Path dir,assets;Wic wic;double sx,sy;int w=0,h=0;
@@ -79,7 +86,7 @@ Path build(const Path& input,const Path& out){
     glb(m,original?raw:tex[0],out/"terrain.glb",sources);
     if(autoDetect)glb(m,tex[3],out/"surface.glb",sources);
     gridfile(m.g,out/"height.npy");write(out/"index.html",html);
-    json report={{"edition","contour-to-3d-lite 1.0"},{"title",name},{"method",p.mode},{"sources",sources},{"texture_pixels",{p.w,p.h}},
+    json report={{"edition",string(packageName())+" " CT3_VERSION},{"version",CT3_VERSION},{"renderer","grid"},{"title",name},{"method",p.mode},{"sources",sources},{"texture_pixels",{p.w,p.h}},
         {"size_m",{p.sx,p.sy}},{"grid_rows_cols",{m.H,m.W}},{"terrain_vertices",m.W*m.H},{"terrain_triangles",2*(m.W-1)*(m.H-1)},
         {"range_m",{m.lo,m.hi}},{"interval_m",m.step},{"labels",m.marks},{"water",m.levels},{"surface",surf},
         {"vertical_exaggeration_viewer",ex},{"glb_vertical_exaggeration",1},{"warnings",m.warnings}};
@@ -124,8 +131,8 @@ int run(int argc,wchar_t** argv,bool& graphical){
         if(r==IDNO){op="demo";}else{input=choose();if(input.empty())return 0;}
     }else{
         string s=Path(argv[1]).u8string();
-        if(s=="--help"||s=="-h"||s=="help"){cout<<"Contour to 3D Lite 1.0\n  terrain.exe pick MAP.png [-o MAP.pick.html] [--open]\n  terrain.exe build project.json [-o DIR] [--open]\n  terrain.exe segment project.json [-o DIR]\n  terrain.exe demo [-o DIR] [--open]\n  terrain.exe FILE\n";return 0;}
-        if(s=="--version"){cout<<"contour-to-3d-lite 1.0.0 x86_64-win32"<<endl;return 0;}
+        if(s=="--help"||s=="-h"||s=="help"){cout<<packageName()<<" " CT3_VERSION "\n  terrain.exe pick MAP.png [-o MAP.pick.html] [--open]\n  terrain.exe build project.json [-o DIR] [--open]\n  terrain.exe segment project.json [-o DIR]\n  terrain.exe demo [-o DIR] [--open]\n  terrain.exe FILE\n";return 0;}
+        if(s=="--version"){cout<<packageName()<<" " CT3_VERSION " x86_64-win32"<<endl;return 0;}
         if(s=="build"||s=="pick"||s=="segment"||s=="demo"){
             op=s;int j=2;
             if(s!="demo"){check(argc>2,"Missing input path");input=argv[j++];}

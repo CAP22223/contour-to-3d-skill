@@ -42,7 +42,7 @@
 | 使用方式 | 从哪里开始 | 适合什么任务 |
 | --- | --- | --- |
 | Windows x64 轻量版 | Releases 中的 `contour-to-3d-lite-Win64.zip`，约 2.14 MiB | 课堂展示、PPT 汇报、快速建模和低配电脑 |
-| Windows x64 完整版 | Releases 中的 `contour-to-3d-Win64.zip`，约 117.61 MiB | 复杂地形、更多识别模型及多源数据分析 |
+| Windows x64 完整版 | Releases 中的 `contour-to-3d-Win64.zip`，约 117.72 MiB | 复杂地形、更多识别模型及多源数据分析 |
 | 源码 | [Python 版](../skills/contour-to-3d/README.md) · [Lite 构建方法](../skills/contour-to-3d-lite/src/BUILD.md) | 修改算法、复验结果或移植到其他环境 |
 
 两个 Windows 包都可直接解压使用，无需另装 Blender、Python 或 CUDA。仓库中也保留了可直接试用的 [Lite 技能目录](../skills/contour-to-3d-lite)。完整运行库单独随发行包提供。
@@ -70,7 +70,7 @@
 
 [项目字段与示例](../skills/contour-to-3d/references/format.md) · [用 Agent 核对原图](../skills/contour-to-3d/references/host-review.md)
 
-## 2.0 里的三种操作
+## 三种操作
 
 - **在网页里演示**　双击打开生成的 HTML。左键旋转，指向局部滚轮缩放，按 P 平移，按 R 复位。工具里可以加标记、导入文件和搭建模型。双击已放置的模型可查看和调整。更改后另存网页。
 - **让 Agent 操作**　只对自己信任的网页打开本机连接。请 Agent 使用所装技能的 `map-check.exe -Live` 连接当前文件。连好后可直接说“在这个地名放一个白色观景台”。已有同款模型可复用。网页回执确认后再继续。Agent 自己的推理可能需要联网。

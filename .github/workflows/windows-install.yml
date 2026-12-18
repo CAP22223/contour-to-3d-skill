@@ -1,13 +1,9 @@
 name: Windows DSH install
 on:
   workflow_dispatch:
+  pull_request:
   push:
     branches: [main]
-    paths:
-      - install.ps1
-      - tools/test_install.ps1
-      - tools/test_dsh_discovery.mjs
-      - .github/workflows/windows-install.yml
 
 permissions:
   contents: read
@@ -15,7 +11,7 @@ permissions:
 jobs:
   shared-skills:
     runs-on: windows-latest
-    timeout-minutes: 12
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -24,21 +20,51 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Rebuild this checkout in the disposable CI workspace
+        shell: pwsh
+        run: |
+          python -m pip install numpy playwright zopfli==0.4.3 ziglang==0.13.0 nlohmann_json==3.12.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm install --prefix viewer --ignore-scripts --no-fund --no-audit --no-package-lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node viewer/build.cjs --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/sync_release.py --sync
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git diff --exit-code -- skills/contour-to-3d/VERSION skills/contour-to-3d-lite/VERSION skills/contour-to-3d-lite/src/version.h
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $zig = python -c 'import ziglang;print(ziglang.__path__[0])'
+          $headers = python -c 'import nlohmann_json;print(nlohmann_json.get_include())'
+          & .\skills\contour-to-3d-lite\src\build.ps1 -Zig (Join-Path $zig 'zig.exe') -Include $headers
+          python tools/sync_release.py --grid
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $exe = & .\tools\map-check\build.ps1 -OutputDirectory "$env:RUNNER_TEMP\ctl"
+          foreach ($name in 'contour-to-3d','contour-to-3d-lite') {
+            Copy-Item -LiteralPath $exe -Destination ".\skills\$name\map-check.exe" -Force
+          }
       - name: Get the DSH discovery provider for tests only
         shell: pwsh
         run: |
           $deps = Join-Path $env:RUNNER_TEMP 'dsh-provider'
           New-Item -ItemType Directory -Path $deps | Out-Null
           npm install --prefix "$deps" --ignore-scripts --no-audit --no-fund --no-save --package-lock=false '@deepseek-ai/dsh-skill-filesystem@0.2.0-rc.2'
-      - name: Download both public Win64 releases
+      - name: Get pinned 2.0 runtimes and assemble both current Win64 packages
         shell: pwsh
         run: |
-          $packages = Join-Path $env:RUNNER_TEMP 'release-zips'
+          $packages = Join-Path $env:RUNNER_TEMP 'donors'
           New-Item -ItemType Directory -Path $packages | Out-Null
           foreach ($name in 'contour-to-3d-lite-Win64.zip','contour-to-3d-Win64.zip') {
             Invoke-WebRequest -Uri "https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/$name" -OutFile (Join-Path $packages $name) -MaximumRetryCount 2
           }
+          python tools/sync_release.py --package "$packages" "$env:RUNNER_TEMP\release-zips"
       - name: Install once, check DSH discovery and build in a different project
         shell: pwsh
         run: |
           & .\tools\test_install.ps1 -PackageDirectory "$env:RUNNER_TEMP\release-zips" -DshPackageRoot "$env:RUNNER_TEMP\dsh-provider"
+      - name: Offline Win64 viewer, Agent bridge, landmark and timetable tests
+        shell: pwsh
+        run: |
+          python -u tools/test_live.py "$env:RUNNER_TEMP\release-zips"

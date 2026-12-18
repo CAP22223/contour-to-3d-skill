@@ -1,8 +1,9 @@
 #include <windows.h>
+#include "version.h"
 1 ICON "app.ico"
 1 VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION CT3_VERSION_RC
+ PRODUCTVERSION CT3_VERSION_RC
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0
  FILEOS 0x40004L
@@ -15,11 +16,11 @@ BEGIN
   BEGIN
    VALUE "CompanyName", "Contour to 3D\0"
    VALUE "FileDescription", "Contour to 3D Lite - offline terrain builder\0"
-   VALUE "FileVersion", "1.0.0\0"
+   VALUE "FileVersion", CT3_VERSION "\0"
    VALUE "InternalName", "terrain\0"
    VALUE "OriginalFilename", "terrain.exe\0"
    VALUE "ProductName", "Contour to 3D Lite\0"
-   VALUE "ProductVersion", "1.0.0\0"
+   VALUE "ProductVersion", CT3_VERSION "\0"
   END
  END
  BLOCK "VarFileInfo"

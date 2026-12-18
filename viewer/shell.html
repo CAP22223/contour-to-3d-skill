@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="ct3-bridge" content="1 live regions layers"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body.rgOn>:is(header,footer,#tools,#quickLayers,#pins,#compass,#scale,#objectManager,#liveStatus,#umView,#tripBar,#fleetBar,#inkSurface,#miniBar,#annoLayer,#markLayer,#focusHint,#desk,#shadow,#toast){visibility:hidden!important}
+#rgLayer{position:fixed;inset:0;z-index:150;overflow:hidden;color:#16233b;user-select:none;font:14px/1.35 "Segoe UI","Microsoft YaHei UI",sans-serif}
+#rgLayer[hidden],#rgFrame[hidden]{display:none!important}
+#rgPane{position:absolute;inset:0;cursor:crosshair;touch-action:none;overflow:hidden}
+#rgLayer button,#rgMode,#rgActions{border:1px solid #dfe6f2;border-radius:15px;background:rgba(255,255,255,.965);box-shadow:0 4px 24px #1128551a,0 1px 4px #14295010;backdrop-filter:blur(14px);font:inherit}
+#rgLayer button{cursor:pointer;padding:10px 17px;color:#172844;font-weight:600}
+#rgMode,#rgActions{display:flex;gap:10px;align-items:center;position:absolute}
+#rgMode{left:24px;top:21px;padding:13px 16px;pointer-events:none}
+#rgCity{color:#64758e;max-width:28vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#rgLink{font-size:12px;color:#46566e;display:flex;align-items:center;border-left:1px solid #dae1e9;gap:6px;padding-left:11px;font-style:normal}
+#rgLink:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#8a9ab4}
+#rgLink.ok:before{background:#11ad79}
+#rgLayer #rgCancel{position:absolute;right:24px;top:21px}
+#rgFrame{position:absolute;box-sizing:border-box;pointer-events:none;background:#1d6cff0b;box-shadow:0 0 0 9999px rgba(20,37,66,.25),inset 0 0 0 2px #fff;border:2px solid #1761ef}
+#rgFrame>i{width:11px;height:11px;box-shadow:0 1px 4px #16488833;border:2px solid #1761ef;background:#fff;border-radius:4px;position:absolute;transform:translate(-50%,-50%);top:0;left:0}
+#rgFrame>i:nth-child(even){left:100%}
+#rgFrame>i:nth-child(n+3){top:100%}
+#rgTicks>span{position:absolute;box-sizing:border-box;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #012e8d69;background:#1761ef;width:12px;height:12px;transform:translate(-50%,-50%)}
+#rgTicks b{position:absolute;left:4px;bottom:16px;transform:translateX(-50%);border-radius:7px;background:white;color:#163564;box-shadow:0 2px 10px #26386029;font-weight:600;font-size:12px;padding:4px 8px;white-space:nowrap}
+#rgActions{left:50%;transform:translateX(-50%);bottom:25px;padding:10px;gap:7px;width:max-content;max-width:calc(100vw - 28px);border-radius:19px}
+#rgActions>div{margin:0 14px 0 7px;min-width:182px}
+#rgValue{display:block;font-size:15px;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+#rgHelp{display:block;font-size:12px;color:#617189;margin-top:2px}
+#rgLayer #rgActions button{border:0;border-radius:11px;background:#edf2f9;box-shadow:none;height:42px;white-space:nowrap}
+#rgLayer #rgActions #rgConfirm{color:#fff;background:#1261ef}
+#rgLayer button:hover{filter:brightness(.96)}
+#rgLayer button:disabled{opacity:.55;cursor:default}
+@media(max-width:580px){#rgMode{left:10px;top:12px;padding:11px 10px;gap:6px}#rgCity{display:none}#rgLayer #rgCancel{right:10px;top:12px}#rgActions{gap:4px;bottom:16px;padding:6px}#rgLayer #rgActions button{padding:7px 10px;font-size:13px}#rgActions>div{min-width:0;margin:0 4px}#rgValue{font-size:13px}#rgHelp{font-size:10px}}
+</style>
+<style>#desk{max-height:calc(100dvh - 120px);overflow:auto}
+body.measuring #stage,body.measuring #screen{cursor:crosshair}
+body.measuring :is(#pins,#user-layer,#propLayer) *{pointer-events:none!important}
+#msPanel,#msRead{position:fixed;left:50%;z-index:21;background:#fff;color:#12203b;font:600 14px 'Microsoft YaHei',sans-serif;box-shadow:0 4px 18px #09234d24,0 0 0 1px #162e5312;white-space:nowrap}
+#msPanel:not([hidden]){top:max(82px,10vh);transform:translateX(-50%);display:flex;align-items:center;gap:7px;border-radius:24px;padding:6px 7px 6px 16px}
+#msPanel strong{color:#155cdb}
+#msTip{font-size:13px;color:#42526b;border-left:1px solid #dee6ee;padding:0 6px 0 12px;margin-left:5px}
+#msPanel button{border:0;border-radius:18px;padding:7px 12px;background:#ecf3ff;color:#165dc8;cursor:pointer;font:inherit}
+#msPanel #msExit{background:#1764dc;color:white}
+#msPanel button:disabled{color:#96a2b4;background:#f3f5f8;cursor:default}
+#msLine,#msLine:before,#msLine:after{pointer-events:none;position:fixed;top:0;left:0;background:#1466ed;box-shadow:0 0 0 2px white,0 2px 6px #00275f49;z-index:18}
+#msLine{height:3px;margin-top:-1.5px;transform-origin:0 50%}
+#msLine:before,#msLine:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;top:50%;transform:translate(-50%,-50%)}
+#msLine:after{left:100%}
+#msRead{width:max-content;transform:translate(-50%,-50%);border-radius:20px;background:#145ee4;color:white;font:700 15px Arial,sans-serif;padding:7px 13px;box-shadow:0 0 0 2px white,0 3px 12px #10264c33;pointer-events:none;z-index:19}
+@media(max-width:700px){#msPanel:not([hidden]){top:136px;gap:4px;font-size:12px;padding-left:9px}#msPanel button{padding:6px 8px}#msTip{font-size:12px}}</style>
+<title>Contour to 3D</title><link rel="icon" href="data:image/png;base64,{{ICON}}">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;color:#f4f3e9;background:#0b1b25;font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}
+body{--accent:#e9c793;--muted:#afc1c6;position:relative;height:100dvh;min-height:300px;background:radial-gradient(ellipse at 49% 46%,#26404e,#10242e 59%,#081720 100%)}
+canvas,#stage,#pins{position:absolute;width:100%;height:100%;inset:0}#stage{touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+#shadow{position:absolute;top:59%;left:20%;width:60%;height:23%;background:#020c12b5;filter:blur(28px);border-radius:50%;pointer-events:none}
+header,footer,#tools,#scale,#compass{position:absolute;z-index:2}header{top:4.8vh;left:4vw;max-width:48vw;pointer-events:none}h1{font-size:clamp(24px,3.1vw,56px);font-family:"Songti SC","SimSun",serif;font-weight:500;margin:10px 0 6px;letter-spacing:.03em;text-shadow:1px 1px 7px #001018}
+#sub{font:italic clamp(15px,1.45vw,27px) Georgia;color:var(--accent);text-shadow:0 1px 4px black}
+.over{font:600 11px Arial;letter-spacing:.21em;color:var(--muted);text-transform:uppercase}
+#tools{display:flex;gap:7px;right:4vw;top:4.8vh;align-items:center}
+button,.control{font-weight:500;font-size:clamp(13px,1vw,17px);font-family:inherit;color:inherit;background:#0b1a24d4;border:1px solid #d5f1ff4d;border-radius:6px;min-height:38px;padding:8px 14px;cursor:pointer;backdrop-filter:blur(12px);white-space:nowrap}
+button:hover,button:focus-visible{background-color:#30515e;outline-color:#b9e5ec}button.active{background:#f4e1bd;color:#17262e;border-color:#f4e1bd}button:disabled{cursor:default;color:#91a8b1}
+.group{display:flex}.group>*{border-radius:0;border-right-width:0}.group>:first-child{border-radius:6px 0 0 6px}.group>:last-child{border-radius:0 6px 6px 0;border-right-width:1px}
+footer{left:4vw;right:4vw;bottom:4vh;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}footer>*{pointer-events:auto}
+#mode{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+#scale{left:4vw;bottom:17vh;line-height:1.95;text-shadow:0 1px 4px #071018;font-size:13px;pointer-events:none}
+#scale strong{display:block;font:21px Georgia;color:#f4dfb9}#scale small{font-size:11px;color:#d2dde1;letter-spacing:.06em}#ruler{margin:5px 0 3px;height:7px;border:1px solid #eff4e6;border-top:none;box-shadow:0 1px 0 #20313b}
+#compass{right:5vw;top:21vh;height:80px;width:56px;display:grid;place-items:center;transform-origin:center;pointer-events:none;text-shadow:0 0 8px black}
+#compass b{position:absolute;top:0;font:14px Georgia;color:#fcda98}#compass i{width:18px;height:48px;background:linear-gradient(#f8d99f 50%,#b5ccd6 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#pins{pointer-events:none;overflow:hidden}#compass{top:12.8vh;right:4vw;transform:scale(.82)}
+.callout{position:absolute;pointer-events:auto;transform:translate(0,-50%);text-align:left;max-width:17.4vw;min-height:0;padding:6px 11px 7px;color:#faf5e7;border:0;border-left:2px solid #e7c78c;border-radius:0;background:linear-gradient(90deg,#0c1d29ed,#11273489);box-shadow:0 2px 8px #00111623;line-height:1.2;text-shadow:0 1px 3px #01121f;backdrop-filter:none}
+.callout.west{transform:translate(-100%,-50%);text-align:right;border-left:0;border-right:2px solid #e7c78c;background:linear-gradient(-90deg,#0c1d29ed,#11273489)}
+.callout:hover,.callout.west:hover{background:#284554}
+.callout span,.callout small{display:block;overflow:hidden;text-overflow:ellipsis}
+.callout span{font-size:clamp(14px,1.26vw,22px);font-weight:600}
+.callout small{font:italic clamp(12px,1.06vw,20px) Georgia,serif;color:#ebcb8e;margin-top:3px}
+@media(max-height:640px),(max-width:995px){.callout{padding:4px 7px;max-width:19vw}.callout span{font-size:13px}.callout small{font-size:12px;margin-top:1px}#compass{display:none}}
+@media(max-width:740px){.callout{max-width:23vw}.callout small{display:none}.callout span{font-size:12px}.callout{padding:4px}}
+#byline{color:#c5d6db;font-size:12px;margin-top:11px;text-shadow:0 1px 3px #08131c;max-width:41vw}
+#readout{font:13px/1.35 'Microsoft YaHei',sans-serif;text-align:right;color:#bdd3d9;margin:0 0 10px;text-shadow:0 0 6px #061622}
+label.control{display:flex;align-items:center;gap:8px;font-size:13px}output{font-family:Georgia;color:#f1d093;width:36px}
+input{width:clamp(70px,8vw,155px);accent-color:#f1d198}dialog{max-width:min(92vw,630px);width:580px;max-height:76vh;background:#102531;color:#f2efe7;border:1px solid #8ca9b0;border-radius:10px;padding:26px 30px;line-height:1.75;font-size:14px;overflow-wrap:anywhere}
+dialog::backdrop{background:#041119a9}dialog h2{font:24px SimSun;margin:0 0 12px}a{color:#fada9d}#close{float:right}#info p{margin:10px 0}#info li{margin-bottom:5px}
+@media(max-width:920px),(max-height:590px){header{top:3vh;left:3vw}#tools{top:3vh;right:3vw;max-width:55vw;flex-wrap:wrap;justify-content:flex-end}button,label.control{padding:6px 9px;min-height:33px;font-size:12px}h1{font-size:25px;margin:5px 0}.over{font-size:9px}#byline{font-size:10px}#scale{font-size:12px;bottom:19vh}#scale strong{font-size:16px}#readout{font-size:11px}footer{left:3vw;right:3vw;bottom:3vh}#compass{right:3vw}}
+@media(max-width:690px){header{max-width:93vw;top:18px}#tools{top:111px;left:3vw;max-width:none;right:auto;justify-content:flex-start}footer{flex-direction:column-reverse;align-items:center;bottom:12px;gap:6px}#byline{text-align:center;max-width:95vw;font-size:10px;margin-top:5px}#modes{justify-content:center}#mode{gap:4px}#readout{text-align:center;margin:0 0 6px}#scale{bottom:164px;font-size:11px}#compass{display:none}#unit{display:none}.pin{font-size:12px}.control input{width:70px}button{padding:6px 8px}}
+#surface-mode.active{background:#91e1ef;border-color:#91e1ef;color:#062231}
+@media(max-width:920px){#modes button{padding:6px 7px;font-size:12px}}
+@media(max-width:720px){#modes button{padding:5px;font-size:11px}}
+
+/* Standard light presentation skin */
+:root{font-synthesis:none}
+html,body{font-family:'Segoe UI Variable Display','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',system-ui,sans-serif;letter-spacing:.005em;color:#111c30;background:#f1f4f9}
+body{background:radial-gradient(ellipse at 48% 33%,#fff 4%,#fbfcff 43%,#e9edf5 100%);--accent:#1262ee;--muted:#64718a}
+#shadow{width:52%;left:24%;top:62%;background:#092c554a;filter:blur(32px)}
+h1{font:700 clamp(25px,3.0vw,56px)/1.15 'Segoe UI','Microsoft YaHei',sans-serif;letter-spacing:-.04em;text-shadow:none;margin:10px 0 6px}
+#tag{font:700 clamp(10px,.77vw,14px) 'Segoe UI',sans-serif;letter-spacing:.17em;color:#1761da}
+#sub{font:500 clamp(15px,1.24vw,22px)/1.35 'Segoe UI',sans-serif;color:#66738c;text-shadow:none}
+button,.control,.group{color:#132038;font-weight:500;border:1px solid #152d5715;background:#ffffffeb;border-radius:999px;box-shadow:0 4px 14px #223c7410,0 1px 2px #263f5707}
+button{transition:background-color .19s,box-shadow .19s}
+#tools, #mode{gap:8px}#mode .control{padding:7px 15px}
+.group{padding:4px;gap:1px}
+.group>*,.group>:first-child,.group>:last-child{border:none;border-radius:999px;background:none;box-shadow:none;padding:8px 14px}
+button:hover,button:focus-visible,.group>button:hover{background:#e4eefb;box-shadow:0 5px 16px #17367012;outline-color:#1669ed}
+button.active,#surface-mode.active,.group>button.active{background:#115deb;color:white;border-color:#115deb;box-shadow:0 3px 8px #0d5ffa2a}
+#compass,#scale,#scale small,#byline,#readout{color:#596880;text-shadow:none}
+#byline,#readout{font:500 clamp(11px,.84vw,15px)/1.2 'Segoe UI','Microsoft YaHei',sans-serif}
+#scale strong{color:#14223b;font:600 clamp(17px,1.56vw,26px) 'Segoe UI',sans-serif}
+#ruler{border-color:#61728d;box-shadow:none}#scale{letter-spacing:.02em}
+#compass{filter:drop-shadow(0 3px 6px #2438581c)} #compass b{font:700 13px 'Segoe UI',sans-serif;color:#234679} #compass i{background:linear-gradient(#ff643b 50%,#8da4bf 50%)}
+.callout,.callout.west{text-shadow:none;border:1px solid #1b285314;box-shadow:0 5px 18px #101f4514,0 1px 2px #0f193714;background:#fffffff5;color:#132139;border-radius:14px;padding:8px 15px 9px;white-space:nowrap}
+.callout small{font:500 clamp(11px,.96vw,17px)/1.15 'Segoe UI',sans-serif;letter-spacing:0;color:#657590;margin-top:4px}
+.callout:hover,.callout.west:hover{background:#f3f7ff;border-color:#4178df75;box-shadow:0 7px 19px #1049ce23}
+#scale,#byline,#readout,header{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #fff)}
+.control output{font:600 14px 'Segoe UI',sans-serif;color:#1263ea}
+input{accent-color:#1462e3}
+dialog{background:#fbfcff;border-radius:20px;box-shadow:0 24px 80px #111f4252;border:1px solid #fff;color:#243751}dialog h2{font:700 23px 'Microsoft YaHei',sans-serif}dialog::backdrop{background:#0d1a3655;backdrop-filter:blur(6px)}
+a{color:#0f54bc}#close{background:#e5edfa}
+@media(max-width:980px){.group>*,.group>:first-child,.group>:last-child{padding:6px 8px}.control output{width:30px;font-size:11px}#mode{gap:5px}#mode .control{padding:6px 8px}.callout,.callout.west{padding:6px 9px;border-radius:11px}}
+@media(max-width:690px){#tools{top:102px}#mode{min-width:0}#sub{font-size:13px}h1{font-size:25px}#tools button{font-size:12px;padding:7px 10px}.callout,.callout.west{padding:6px 7px;max-width:26vw}.callout small{display:none}.callout span{font-size:12px}.group{padding:3px}}
+@media(max-height:570px) and (min-width:691px){#scale{display:none}#byline,#readout{display:none}header{top:3vh}h1{font-size:22px}#sub{font-size:13px}.callout,.callout.west{padding:6px 9px}.callout small{display:none}}
+#stage.freemove,#stage.freemove canvas{cursor:grab}#stage.freemove:active,#stage.freemove:active canvas{cursor:grabbing}
+#moveMap[aria-pressed=true]{background:#1d61e7;color:#fff;border-color:#1d61e7}
+@media(max-width:690px){#tools{gap:4px;flex-wrap:wrap;max-width:94vw}#tools button{padding:6px 7px;font-size:11px}}
+</style>
+<style>
+#user-layer .poi[hidden],#objectBox [hidden]{display:none!important}
+#objectBox{background:white;width:min(322px,94vw)!important;max-height:calc(100dvh - 158px)!important;padding:14px;scrollbar-gutter:stable;overflow-wrap:anywhere}
+#objectBox button,#objectBox input,#objectBox select{font:inherit;box-sizing:border-box;min-width:0;line-height:1.35;box-shadow:none;border-radius:10px}
+#objectBox button{background:#eff3f9;border:none;padding:7px 10px;color:#23406a;flex-shrink:0}
+#objectBox button:not(:disabled):hover{background:#dfeaff;color:#1053b2}
+#objectBox button:disabled{opacity:.45}
+#objectBox button.obLink{color:#175ed7;padding:4px 0;font-size:12px;background:none}
+#objectBox #obRestore{margin-left:auto;margin-right:5px;font-weight:500}
+#objectBox #obClose{padding:4px 8px}
+#objectBox input,#objectBox select{background:white;color:#142a4a;border:1px solid #dae3ed;padding:8px}
+#objectBox input{flex:1;width:10px}
+#objectBox select{min-width:72px}
+#objectBox :focus-visible{outline:2px solid #407ee9;outline-offset:-2px}
+#objectBox .obLine{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#objectBox .obMeta,#objectBox p,#obPage{color:#566b83;font-size:12px;margin:6px 0}
+#objectBox p:empty{display:none}
+#obList{max-height:clamp(82px,calc(100dvh - 485px),320px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#obList:empty{display:none}
+#obList button{display:flex;width:100%;text-align:left;background:none;align-items:center;gap:7px;margin-bottom:2px;padding:9px 7px}
+#obList button[aria-pressed=true]{background:#e4efff;color:#0d57cf;font-weight:600}
+#obList small{font-size:11px;font-weight:400;color:#546d8c;flex-shrink:0}
+#obList span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#obDetail{border-top:1px solid #e4eaf2;padding-top:10px;margin-top:6px}
+#obDetail .obLine+.obLine{margin-top:8px}
+#obDetail button,#obReview .obLine button{flex:1;padding:8px 6px}
+#obDetail #obRename,#obDetail #obWatch{max-width:59px}
+#obMember{flex:1}
+#objectBox button.obPrimary{background:#1665ec;color:white}
+#objectBox button.obPrimary:not(:disabled):hover{background:#0d52d9;color:white}
+#objectBox #obSave{width:100%;color:#1457b7;margin-top:6px}
+#obStats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:10px 0}
+#obStats span{padding:8px 3px;text-align:center;border-radius:8px;background:#eff5fd;color:#204475;font-size:12px}
+#objectBox [data-error="1"]{color:#ae401d}
+@media(max-width:690px){
+ #objectBox{width:min(304px,calc(100vw - 44px))!important;max-height:calc(100dvh - 242px)!important;padding:11px}
+ #obList{max-height:clamp(78px,calc(100dvh - 545px),240px)}
+ body:not(.folded):has(#objectBox:not([hidden])) :is(#scale,footer){visibility:hidden}
+}
+@media(min-width:691px){body:not(.clean):has(#objectBox:not([hidden])) #compass{right:calc(3.4vw + 348px)!important;top:92px}}
+@media(max-width:690px){#objectBox{top:174px!important;max-height:calc(100dvh - 184px)!important}body:not(.folded):has(#objectBox:not([hidden])) #compass{left:2px!important;top:131px!important}}
+@media(max-height:610px) and (min-width:691px){#objectBox{max-height:calc(100dvh - 122px)!important;top:60px!important}#obList{max-height:110px}}
+@media(max-height:760px){#desk button{padding-block:6px}#desk button small{margin-top:1px}}
+</style>
+<style>
+ #pins{z-index:2!important;pointer-events:none}
+ header,#scale,footer{z-index:6}
+ #quickLayers #qPlay{color:white!important;background:#165fe9;border-color:#175ad7;min-width:98px;justify-content:center;white-space:nowrap}
+ #quickLayers #qPlay:before{content:'▶';font-size:11px}
+ #quickLayers #qPlay[aria-pressed=true]:before{content:'Ⅱ';font-weight:bold}
+ #quickLayers #qPlay:hover{background:#0846b8!important}
+ body:has(#tripBox:not([hidden])) #qPlay,body:has(#stage.picking) #qPlay,body:is(.penLock,.assetPicking,.propPick) #qPlay{display:none!important}
+ #tripBox #trPlayback[hidden]{display:none!important}
+ #tripBox #trPlayback{padding-bottom:5px;border-bottom:1px solid #dce5ef}
+ @media(max-width:690px){
+  #quickLayers #qPlay{position:fixed;left:3vw;right:auto;top:139px;min-width:91px;height:32px;box-shadow:0 2px 9px #1536811c}
+  body:has(#foldPanel:not([hidden])) #qPlay,body:has(#desk:not([hidden])) #qPlay{display:none!important}
+ }
+ @media(max-width:690px) and (max-height:510px){#quickLayers #qPlay{top:97px}}
+ </style>
+ <style>#shapeDlg{width:min(870px,94vw);max-width:none;max-height:94dvh;border:1px solid #dce4f0;color:#162843;box-sizing:border-box;box-shadow:0 28px 95px #091f4942;padding:20px 22px 22px;border-radius:24px;background:#fff;overflow:auto;font:14px/1.45 "Microsoft YaHei",system-ui}
+#shapeDlg::backdrop{background:#10224345;backdrop-filter:blur(5px)}
+#shapeOpen{width:100%;box-sizing:border-box;margin:0 0 10px;padding:9px;background:#eef5ff;color:#0e59d4;border:1px solid #d6e4fa;border-radius:10px;font-size:13px}
+.shTop,.shRow,.shView>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shTop{margin-bottom:17px}.shTop small,.shProps small{color:#55708e;font-size:12px;font-weight:500}
+.shTop h2{font:700 24px/1.2 "Microsoft YaHei",system-ui;margin:6px 0 0;letter-spacing:-.5px}
+#shapeDlg button{padding:8px 10px;border:none;border-radius:10px;font:600 13px/1.3 "Microsoft YaHei",system-ui;color:#284366;box-shadow:none;background:#f3f6fa}
+#shapeDlg button:hover{background:#e8f0ff;color:#1b59c8}
+#shapeDlg #shapeClose{font-size:19px;min-height:32px;line-height:1}
+.shMain{display:grid;grid-template-columns:minmax(0,1fr) 234px;gap:23px}
+.shView{min-height:430px;isolation:isolate;overflow:hidden;position:relative;border:1px solid #dce7f4;border-radius:17px;background:radial-gradient(ellipse at 46% 32%,#fbfdff,#e3ebf5)}
+.shView[data-kind=dock]{background:radial-gradient(ellipse at 45% 34%,#f2fcff,#cee8f6)}
+.shView:before{content:'';position:absolute;left:22%;width:56%;bottom:22%;height:13%;border-radius:50%;background:#17416324;filter:blur(17px);transform:rotate(8deg)}
+.shView[data-kind=grape]:before{width:28%;height:5%;left:36%;bottom:14%;background:#3b225d23;filter:blur(10px)}
+#shapeCV{position:absolute;display:block;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:0}
+#shapeCV:active{cursor:grabbing}
+.shView #shapeInfo,.shView>div{position:absolute;left:15px;right:15px;color:#516b88;font-size:12px}
+#shapeInfo{top:14px;pointer-events:none}
+.shView>div{bottom:13px;justify-content:flex-end}.shView>div span{margin-right:auto}
+#shapeDlg .shView button{background:#ffffffd9;padding:7px 12px;border:1px solid #dce6f1}
+.shProps{display:flex;flex-direction:column;justify-content:space-between;padding:4px 1px 0}
+.shRow{font-size:13px;font-weight:600;margin:19px 0 9px}
+#shapeDlg .shRow output{width:auto!important;min-width:0;white-space:nowrap;text-align:right;font:500 13px system-ui;line-height:1.5;color:#245dad;font-variant-numeric:tabular-nums;font-weight:500}
+#shapeDlg input[type=range]{width:100%;margin:1px 0;accent-color:#1763ea}
+#shapeDlg input[type=checkbox]{width:18px;height:18px;accent-color:#1763ea}
+#shapeDlg .shChoice{border-top:1px solid #e7edf5;padding-top:11px;margin-bottom:0}
+#shStatus{margin:4px 0 11px;color:#607691;font-size:12px;min-height:34px}
+#shapeDlg #shBuild{width:100%;padding:13px;color:#fff;background:#1162eb;font-size:14px;border-radius:13px}
+#liveStatus{position:fixed;z-index:28;bottom:16vh;left:50%;max-width:82vw;transform:translateX(-50%);pointer-events:none;color:#fff;background:#16335af0;border:1px solid #abd0fc66;box-shadow:0 10px 25px #1021401c;border-radius:14px;padding:10px 17px;font:13px/1.4 "Microsoft YaHei"}
+body.clean #liveStatus{display:none}
+body.clockFocus #liveStatus{top:14px;bottom:auto;max-width:65vw}
+@media(max-width:740px){#shapeDlg{padding:15px}.shMain{grid-template-columns:1fr;gap:13px}.shView{min-height:min(34dvh,280px)}.shTop h2{font-size:21px}.shTop{margin-bottom:10px}.shRow{margin-top:11px}.shView>div span{font-size:10px}.shView>div{left:8px;right:8px}.shProps{padding:0 2px}}
+#assetBox #shConnect{width:100%;font-size:12px;background:#e7f6ef;color:#12644d;padding:7px;margin-bottom:9px}
+#assetBox #shConnect[hidden]{display:none!important}
+#shapeDlg [hidden]{display:none!important}
+#shBlank{position:absolute;text-align:center;left:5%;right:5%;top:41%;color:#365577;pointer-events:none;font-size:20px;font-weight:600}#shBlank small{font:13px/2 "Microsoft YaHei";color:#5e758c}
+.shView[data-kind=form]{background:radial-gradient(ellipse at 46% 32%,#fff,#dfedf7)}
+.shView[data-kind=empty]:before{display:none}
+#shColors{display:grid;grid-template-columns:repeat(8,1fr);gap:9px 4px;padding:0 2px}
+#shapeDlg #shColors button{width:22px;height:22px;min-height:0;padding:0;border:2px solid white;border-radius:50%;background:var(--c);outline:1px solid #d1dcec}
+#shapeDlg #shColors button.on{outline:2px solid #2363e5}
+#shapeDlg select,#shArgs{background:#f1f5fa;font:13px/1.5 "Microsoft YaHei";color:#264467;border:1px solid #e0e8f1;border-radius:10px;min-width:0;padding:7px;box-sizing:border-box;width:100%}
+#shActions{display:flex;align-items:center;gap:7px;margin-top:6px}
+#shapeDlg #shNew,#shapeDlg #shDel,#shapeDlg #shSet{font-size:12px;white-space:nowrap;color:#2364cb}
+#shapeDlg button:disabled{cursor:default}
+#shapeDlg #shBuild:disabled{opacity:.58}
+#shapeDlg #shDel{color:#a94b42}
+#shapeDlg details{display:block;margin:9px 0}#shapeDlg summary{color:#2b548f;font-size:13px;cursor:pointer}
+#shHint{display:block;padding:4px 0}
+#shStatus{overflow-wrap:anywhere}
+#shapeDlg .shRow:first-child{margin-top:0}
+#shapeDlg #shSet{margin-top:5px;width:100%}
+#shSize{min-height:16px}</style>
+<body>
+<style>#motionBar,#unitCard{position:fixed;z-index:25;background:#fffffff7;color:#142b4b;border-radius:18px;border:1px solid #d8e1ef;box-shadow:0 8px 30px #0b224421;padding:12px 14px;font:13px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;box-sizing:border-box;user-select:none}
+#motionBar[hidden],#unitCard[hidden],body:is(.clean,.inking,.propPick,.penLock,.assetPicking) #motionBar,body.clean #unitCard{display:none!important}
+#motionBar{width:min(588px,93vw);left:50%;bottom:83px;transform:translateX(-50%)}
+#motionBar>div,#unitCard>div{display:flex;align-items:center;gap:8px}
+#motionBar :is(button,select),#unitCard button{background:#eef3fa;color:#21456c;border:0;border-radius:10px;box-shadow:none;line-height:1.25;padding:8px 10px;font-size:13px;white-space:nowrap;font-weight:600;min-height:0;min-width:0}
+#motionBar button:hover,#unitCard button:hover{background:#dceaff}
+#motionBar #mbPlay,#unitCard #umMove{background:#1165ed;color:white;min-width:60px}
+#motionBar #mbPlay:hover,#unitCard #umMove:hover{background:#0457d3}
+#motionBar #mbFollow,#motionBar #mbHide,#unitCard #umClose{padding:4px 9px}
+#unitCard #umClose{font-size:16px}
+#motionBar b,#unitCard b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#motionBar output{font-size:12px;flex:1;color:#4a6686;white-space:nowrap;width:auto;font-variant-numeric:tabular-nums}
+#mbName{max-width:38%}.mbMain{margin-top:5px}
+#motionBar input{accent-color:#1266ee;min-width:0;width:100%;cursor:pointer;margin:0;padding:0;height:20px;display:block}
+#mbSeek{flex:1}
+#motionBar label{font-size:12px;line-height:1.1;width:104px;display:block;color:#2f5283;white-space:nowrap;margin:0 3px;padding:0;text-align:center}
+#motionBar select{width:72px!important;padding:7px 5px}
+#unitCard{top:88px;right:3vw;width:248px}
+#unitCard b{flex:1}
+#unitCard{max-height:calc(100dvh - 101px);overflow:auto;overscroll-behavior:contain}
+#unitCard.wide{max-height:92dvh}
+#umScale:not([hidden]){display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:3px 5px;font-size:12px;color:#385377;margin-bottom:6px}
+#unitCard.moving #umScale{display:none}
+#unitCard #umMeters{box-sizing:border-box;width:100%;min-width:0;max-width:126px;justify-self:end;padding:5px 3px;background:#eff5ff;border:1px solid #d9e5fa;border-radius:7px;color:#095bd4;font:600 13px Arial;text-align:right;appearance:textfield}
+#umMeters::-webkit-inner-spin-button{appearance:none}
+#unitCard #umResetSize{padding:6px;font-size:12px}
+#unitCard #umSizer{width:100%;grid-column:1/-1;margin:0;height:23px;accent-color:#1165ed;cursor:ew-resize;touch-action:none}
+#unitCard.wide #umScale{max-width:378px;margin:0 auto 6px}
+@media(max-width:690px){#unitCard:not(.wide) #umScale{gap:3px}#unitCard #umResetSize{padding:5px 3px}}
+#unitCard #umPicture{display:block;position:static!important;margin:10px 0;width:100%;height:auto;aspect-ratio:92/53;touch-action:none;pointer-events:auto;cursor:zoom-in;background:radial-gradient(ellipse,#f9fcff,#dbe8fa);border-radius:13px}
+#unitCard.wide{top:48%;right:50%;transform:translate(50%,-50%);width:min(92vw,90vh,690px)}
+#unitCard.wide #umPicture{cursor:zoom-out}
+#unitCard .umActions button{flex:1}
+#unitCard small{display:block;color:#4d6788;margin-top:7px}
+#unitCard small:empty{display:none}
+#unitCard button:disabled{opacity:.6}
+#unitCard.moving{top:86px;right:3vw;transform:none}
+#unitCard.moving #umPicture{display:none}
+#unitCard.moving .umActions{margin-top:10px}
+body.unitMoving #stage{cursor:crosshair!important}
+body:not(.folded):has(:is(#tripBox,#desk,#propBox,.sheet,#markbox):not([hidden])) #motionBar{display:none}
+body:has(#unitCard:not([hidden],.wide)) #compass{right:calc(3vw + 265px);top:88px}
+body.unitMoving :is(#pins,#user-layer,#compass) *{pointer-events:none!important}
+#motionBar.mini{width:auto;display:flex;gap:8px;padding:6px 10px}
+#motionBar.mini :is(#mbName,#mbFollow,#mbSeek,#mbZero,label,select){display:none}
+#motionBar.mini .mbMain{margin:0;order:-1}
+#motionBar.mini #mbMeters{width:max-content}
+#motionBar #mbRate{width:66px!important}
+@media(min-width:691px) and (max-width:1230px){#motionBar{width:min(52vw,550px);left:54%}#motionBar label{width:78px}#motionBar b,#motionBar output{font-size:11px}#motionBar :is(button,select){padding:6px;font-size:11px}#motionBar #mbPlay{min-width:48px}#motionBar #mbRate{width:54px!important}}
+@media(min-width:691px) and (max-width:1080px){body:has(#motionBar:not([hidden],.mini)) #scale #attribution{max-width:18vw}#motionBar{left:52%;width:50vw}}
+@media(max-width:690px){#motionBar{bottom:142px;padding:9px 10px}#motionBar #mbRate{width:50px!important}body:has(#motionBar:not([hidden])) #scale{bottom:234px}body:has(#unitCard:not([hidden],.wide)) #compass{right:calc(3vw + 191px);top:172px}#unitCard:not(.moving,.wide) small{display:none}#motionBar>div,#unitCard>div{gap:5px}#motionBar label{width:68px;font-size:10px}#motionBar :is(button,select){font-size:11px;padding:7px 5px}#motionBar #mbPlay{min-width:41px}#motionBar select{width:52px!important}#motionBar b,#motionBar output{font-size:11px}#mbName{max-width:27%}#unitCard{top:168px;width:188px;padding:9px}#unitCard #umPicture{max-width:148px;margin:5px auto}#unitCard.wide #umPicture{max-width:100%}#unitCard.wide #umPicture{height:auto}#unitCard button{padding:7px;font-size:12px}#unitCard.moving{top:162px}}
+@media(max-height:580px){body:has(#unitCard:not([hidden],.wide)) #compass{top:65px;right:calc(3vw + 183px)}#unitCard:not(.moving,.wide) small{display:none}#motionBar{bottom:64px;max-width:53vw}#unitCard{top:65px;width:172px;padding:8px}#unitCard #umPicture{margin:4px 0}#unitCard button{font-size:11px;padding:6px}}
+@media(max-height:540px) and (max-width:690px){#motionBar{max-width:94vw;bottom:92px}#unitCard{top:134px}#unitCard:not(.wide) #umPicture{display:none}body:has(#unitCard:not([hidden],.wide)) #compass{top:143px}}</style>
+<style>#desk .history{display:flex;grid-column:1/-1;align-items:center;gap:6px;width:100%;box-sizing:border-box}
+#desk .history button,#trLocal button,#trNodes,#trAll{padding:7px 10px!important;font-size:12px!important;width:auto;white-space:nowrap;min-height:28px}
+#diStatus{font-size:11px;line-height:1.4;color:#546883;flex:1}
+#diToast{position:fixed;bottom:26%;left:50%;transform:translateX(-50%);padding:9px 15px;color:white;background:#173057ed;pointer-events:none;border-radius:22px;z-index:79;font-size:13px}
+#diDraft{color:#102751;border:0;border-radius:20px;padding:24px;box-shadow:0 15px 70px #0a24534a;max-width:80vw}
+#diDraft::backdrop{background:#17396647}#diDraft p{font-size:13px}
+#diDraft[open] button{margin-right:9px;padding:9px 18px;border:0;border-radius:11px;background:#f0f4f9;color:#203052}
+#diDraft[open] #diRestore,#trNodes[aria-pressed=true],#trAll[aria-pressed=true],#motionBar #mbLines[aria-pressed=true]{background:#1263ec;color:white}
+#trLocal[hidden],#trAll[hidden],#motionBar [hidden],#motionBar.mini :is(#mbEdit,#mbLines,#mbSwitch),.clean #diToast{display:none!important}
+#trLocal,#trExtra{display:flex;gap:5px;margin:5px 0}
+#trLocal button,#trExtra button{flex:1}
+#motionBar #mbEdit,#motionBar #mbLines{padding:4px 8px}
+#motionBar #mbSwitch{max-width:132px;width:23%!important;padding:3px 4px!important;overflow:hidden}
+.editingNodes #screen{cursor:crosshair}
+.editingNodes :is(#pins,#user-layer) *{pointer-events:none!important}
+@media(max-width:999px){
+ #motionBar .mbTop{gap:4px}#motionBar .mbTop>button{padding:4px!important;font-size:11px}
+ #motionBar .mbTop #mbSwitch{width:22%!important;font-size:11px}
+ #mbName{max-width:25%}#motionBar:not(.mini) #mbMeters{overflow:hidden;text-overflow:ellipsis}
+}</style>
+<output hidden id="diToast" role="status"></output>
+<dialog id="diDraft"><b id="diWhen"></b><p>草稿仅在本机保存，恢复后可以撤销。</p><button id="diRestore">恢复草稿</button><button id="diDiscard">放弃草稿</button></dialog>
+<style>#motionBar:not(.mini){width:min(633px,94vw)}
+#motionBar #mbTime,#tripBox #trTime{white-space:nowrap;padding:5px 9px;border-radius:9px}
+#tripBox #trTime{font-size:12px;min-height:28px;margin:3px 0 4px 4px}
+#motionBar.mini #tmBox,#motionBar.mini #mbTime,#motionBar.planned #mbLines,#tripBox #trAll:disabled{display:none}
+#motionBar #mbTime[aria-pressed=true],#tripBox #trTime[aria-pressed=true]{color:#0959ce;background:#e6f0ff}
+#motionBar:has(#tmBox:not([hidden])):not(.mini){width:min(676px,94vw);max-width:94vw;left:50%}
+#tmBox{border-bottom:1px solid #dfe7f3;margin-bottom:8px;padding-bottom:7px;font-variant-numeric:tabular-nums;line-height:1.38}
+#tmBox .tmHeader,#tmScale,.tmRow>div{display:flex;gap:7px;align-items:center}
+#tmBox .tmHeader strong{font-size:15px;color:#152f51}
+#tmNow{white-space:nowrap;margin-right:auto;color:#075fd9;font-size:15px;font-weight:650}
+#motionBar #tmBox button{font-size:12px;padding:5px 9px;border-radius:8px}
+#motionBar #tmEnable:not([aria-pressed=true]){background:#1165ed;color:white}
+#motionBar #tmFold{font-size:16px;padding:3px 9px}
+#tmScale{margin:7px 0 1px;font-size:11px;color:#58718b;justify-content:space-between}
+#tmList{max-height:clamp(90px,26vh,242px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tmRow{--hue:#1368ea;padding:7px 2px;border-top:1px solid #e6edf7}
+.tmRow[data-env=water]{--hue:#008478}
+.tmRow[data-env=air]{--hue:#7042c9}
+.tmRow>div+div{margin-top:4px}
+.tmRow strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.tmRow strong:before{content:'';display:inline-block;background:var(--hue);width:8px;height:8px;margin-right:6px;border-radius:50%}
+.tmRow small{font-size:11px;color:#476282;white-space:nowrap}
+.tmRow time{font-weight:600;white-space:nowrap}
+.tmRow em{color:var(--hue);font-style:normal;font-size:11px;white-space:nowrap}
+#motionBar .tmRow input{box-sizing:border-box;cursor:text;border:1px solid #dbe4f1;border-radius:6px;background:white;width:76px;height:25px;text-align:center;letter-spacing:.35px;color:#132e51;font:600 12px/1.4 'Segoe UI',sans-serif}
+#motionBar .tmRow input:focus{outline:2px solid #87b5ff}
+#motionBar .tmRow input[aria-invalid=true]{border-color:#b52e1e}
+#motionBar #tmList button{color:#30527a;padding:4px 6px;font-weight:500}
+#tmList :disabled{opacity:.64;cursor:default}
+.tmTrack{flex:1;position:relative;height:8px;background:#edf1f6;border-radius:4px;cursor:pointer}
+.tmTrack i{position:absolute;top:0;height:100%;min-width:2px;overflow:hidden;border-radius:4px;background:var(--hue)}
+.tmTrack i:after{content:'';position:absolute;inset:0;background:#ffffff88;transform:translateX(var(--done,0%))}
+.tmTrack:after{content:'';position:absolute;left:var(--cursor);width:2px;background:#142a42;top:-3px;bottom:-3px;border-radius:2px}
+.tmWait{min-width:94px;text-align:right}
+#tmHint{font-size:11px;color:#516b87;padding-top:3px}
+#tmHint.bad{color:#aa341c}
+#motionBar:not(.mini) #mbName{max-width:27%}
+#motionBar:not(.mini) #mbMeters{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:691px) and (max-width:1230px){#motionBar:not(.mini):not(:has(#tmBox:not([hidden]))){width:min(57vw,575px);left:54%}#motionBar .mbTop{gap:4px}#motionBar #mbTime{padding:4px 6px}}
+@media(max-width:690px){#motionBar:not(.mini){max-width:95vw}#motionBar:not(.mini) .mbTop{flex-wrap:wrap}#motionBar:not(.mini) #mbMeters{font-size:10px;flex:1 1 74px}#motionBar #mbTime{padding:4px!important}#motionBar #mbTime[aria-pressed=true]{font-size:11px}#motionBar:not(.mini) #mbName{max-width:20%}
+#tmBox .tmHeader,#tmScale,.tmRow>div{gap:4px}.tmRow>div:first-child{flex-wrap:wrap}.tmRow strong{flex-basis:35%}.tmRow .tmInfo{order:3;flex-basis:100%}#tmBox .tmHeader strong,#tmNow{font-size:13px}.tmWait{min-width:66px}.tmRow small{font-size:10px}#tmBox #tmHint{font-size:10px}}
+@media(max-height:580px){#motionBar:not(.mini):has(#tmBox:not([hidden])){max-height:calc(100vh - 115px);overflow:auto}#tmList{max-height:22vh}}
+body.clockFocus :is(header,#pins,#pins *){visibility:hidden!important;pointer-events:none!important}
+body.clockFocus :is(#quickLayers,#tools,#compass,#user-layer span,footer>div:first-child,#readout,#mode .control,#spin,#scale>:not(#attribution),#mbEdit,#mbFollow,#mbTime,#mbHide){display:none!important}
+body.clockFocus footer{justify-content:flex-end;align-items:flex-end;right:2.6vw;bottom:40px;left:auto}
+body.clockFocus:not(.clean) #scale{left:auto;right:2.6vw;bottom:10px;display:block;max-width:46vw;pointer-events:none;color:#384e68;background:white;width:max-content;padding:3px 8px;min-height:0;border-radius:8px;box-shadow:none;margin:0}
+body.clockFocus #scale:before{display:none}
+body.clockFocus:not(.clean) #scale #attribution{display:block;font-size:10px;max-width:44vw;line-height:13px;margin:0}
+body.clockFocus #motionBar:not(.mini){bottom:clamp(49px,6vh,72px)}
+body.clockFocus #motionBar #mbSwitch{max-width:58%;width:52%!important}
+body.clockFocus #motionBar #mbMeters{text-align:right}
+@media(max-width:1040px){body.clockFocus footer{bottom:8px}body.clockFocus:not(.clean) #scale{right:auto;left:2.5vw;top:auto!important;bottom:6px!important;max-width:55vw;max-height:37px;box-sizing:border-box;overflow:hidden}body.clockFocus:not(.clean) #scale #attribution{max-width:50vw;font-size:9px;line-height:10px!important;margin:0!important}}
+
+@media(max-height:440px){body.clockFocus #motionBar:not(.mini){max-height:calc(100dvh - 58px);padding:6px 10px}#tmHint:not(.bad){display:none}#tmBox{margin-bottom:3px;padding-bottom:2px}#tmScale{margin-top:2px}#tmList{max-height:24vh}}
+
+#motionBar.compressed:not(.mini):not([hidden]){width:min(508px,94vw)!important;max-width:94vw!important;bottom:clamp(36px,4.8vh,48px)!important;display:grid;align-items:center;grid-template-columns:auto auto minmax(36px,1fr) auto auto auto;grid-template-rows:34px;gap:10px;padding:8px 10px;border-radius:17px;overflow:visible;box-shadow:0 9px 30px #07193629}
+#motionBar.compressed :is(#tmBox,.tmHeader,.mbMain){display:contents!important}
+#motionBar.compressed :is(.mbTop,#tmScale,#tmHint,#tmEnable,.tmHeader strong,.mbMain label,#mbZero,.tmRow>div:first-child,.tmRow button,.tmRow input,.tmWait){display:none!important}
+#motionBar.compressed #mbPlay{min-width:50px;font-size:13px;padding:8px;grid-area:1/1}
+#motionBar.compressed #tmNow{grid-area:1/2;font-size:15px}
+#motionBar.compressed #tmList,#motionBar.compressed #mbSeek{grid-area:1/3}
+#motionBar.compressed #tmList{position:relative;overflow:visible;height:32px;display:flex;flex-direction:column;gap:2px;justify-content:center;max-height:none}
+#motionBar.compressed #mbSeek{opacity:0;z-index:1;cursor:ew-resize;width:calc(100% + 14px);margin:0 -7px;height:32px;touch-action:none}
+#motionBar.compressed #tmList:after{content:'';position:absolute;top:3px;bottom:3px;left:var(--cursor);width:3px;transform:translateX(-50%);border-radius:3px;background:#0c294c;box-shadow:0 0 0 1px white}
+#motionBar.compressed .tmRow{padding:0;border:0}
+#motionBar.compressed .tmRow>div+div{margin:0}
+#motionBar.compressed .tmTrack{height:6px}
+#motionBar.compressed .tmTrack:after{display:none}
+#motionBar.compressed #mbRate{grid-area:1/4;width:61px!important}
+#motionBar.compressed #tmMini{grid-area:1/5;color:#075ace;background:#e9f2ff;height:31px}
+#motionBar.compressed #tmFold{grid-area:1/6;background:none;padding:4px}
+#motionBar #tmMini{color:#125ccd;background:#eaf2ff}
+@media(max-width:1100px){#motionBar.compressed:not(.mini):not([hidden]){bottom:49px!important}}
+@media(max-width:500px){#motionBar.compressed:not(.mini):not([hidden]){gap:6px;padding:6px;grid-template-columns:auto auto minmax(32px,1fr) auto auto}#motionBar.compressed #mbRate{display:none}#motionBar.compressed #tmNow{font-size:13px}#motionBar.compressed #tmMini{grid-area:1/4}#motionBar.compressed #tmFold{grid-area:1/5}}
+#motionBar.compressed .tmRow:nth-child(n+5),#motionBar.compressed #tmList:has(.tmRow:nth-child(5)) .tmRow{display:none}
+#motionBar.compressed #tmList:has(.tmRow:nth-child(5)):before{content:attr(data-many);color:#38516f;font-size:10px;text-align:right;line-height:18px;height:25px;background:linear-gradient(90deg,#1671ef var(--cursor),#c8d9f0 var(--cursor)) left bottom/100% 6px no-repeat}
+#motionBar.compressed:has(#mbSeek:focus-visible) #tmList{outline:2px solid #2087f0;border-radius:7px}</style>
+<aside id="motionBar" hidden aria-label="路线播放控制">
+<section id="tmBox" aria-label="路线时间轴" hidden>
+ <div class="tmHeader"><strong>路线时间轴</strong><time id="tmNow"></time><button id="tmEnable"></button><button id="tmMini" hidden>缩略</button><button id="tmFold" title="收起时间轴" aria-label="收起时间轴">×</button></div>
+ <div id="tmScale"><time id="tmFirst"></time><span id="tmSpan"></span><time id="tmLast"></time></div>
+ <div id="tmList"></div>
+ <div id="tmHint" role="status"></div>
+</section>
+<div class="mbTop"><b id="mbName"></b><select hidden id="mbSwitch" aria-label="当前路线"></select><output id="mbMeters"></output><button id="mbLines" hidden title="同时播放可用路线">多线</button><button id="mbTime" aria-controls="tmBox">时间轴</button><button id="mbEdit" title="回到路线设置">编辑</button><button id="mbFollow">跟随</button><button id="mbHide" title="收起播放控制" aria-label="收起播放控制">⌄</button></div>
+<div class="mbMain"><button id="mbPlay" title="空格暂停或继续">播放</button><button id="mbZero" title="回到起点">起点</button><input id="mbSeek" title="在路线上调整位置" aria-label="路线进度" type="range" min="0" max="10000" step="1"><label><span id="mbKmh"></span><input type="range" aria-label="行进速度" id="mbSpeed" title="调整行进速度（千米/时）" min="1" step="0.01"></label><select id="mbRate" title="时间倍率，1× 按实际速度行进" aria-label="时间倍率"></select></div></aside>
+<aside id="unitCard" hidden aria-label="已选模型">
+<div><b id="umName"></b><button id="umInfo">详情</button><button id="umClose" aria-label="关闭模型预览">×</button></div>
+<canvas width="920" height="530" id="umPicture" title="点击放大，拖动旋转" role="button" tabindex="0" aria-label="查看模型大图"></canvas>
+<section id="umScale" hidden><label for="umMeters">最长边</label><input id="umMeters" type="number" min="0.1" max="5000" step="0.01" inputmode="decimal" aria-label="地图上模型的最长边（米）"><span>米</span><button id="umResetSize" title="恢复本件模型最初的尺寸">原尺寸</button><input id="umSizer" type="range" min="-1000" max="3700" step="1" aria-label="等比调整地图上的模型大小"></section>
+<div class="umActions"><button id="umSpin">暂停环绕</button><button id="umMove">移位</button></div>
+<small id="umTip" role="status"></small></aside>
+<div id="shadow"></div><div id="stage"><canvas id="screen"></canvas></div>
+<header><div class="over" id="tag"></div><h1 id="name"></h1><div id="sub"></div></header>
+<div id="tools" role="group" aria-label="视图和绘图工具"><button id="editMarks">标记</button><button id="moveMap" aria-pressed="false" title="P · 左键平移，右键旋转，滚轮在指针处缩放">自由移动</button><button id="morph" title="切换平面与立体视图">原图平铺</button><button id="names" title="切换地名显示">隐藏地名</button><button id="drawInk" title="画笔 · 按住圈画，可换色" aria-label="画笔" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 14 11-11 5 5-11 11-6 1z" fill="currentColor"/><path d="m12 6 5 5M5.3 14l3.7 3.7" stroke="white" stroke-width="1.6"/><path d="M13 21h8"/></svg><span>画笔</span></button><button id="about" title="数据来源" aria-label="数据来源">数据来源</button><button id="full" title="全屏">全屏</button><div id="tray"><button id="trClean" title="纯净参观 · H 或 Esc 退出，触屏双击空白处退出">纯净参观</button><button title="标记、路线、物体与图层" id="trMenu" aria-expanded="false">工具</button></div>
+</div>
+<div id="scale"><small id="elevhead">模型高程 / m</small><strong id="elev"></strong><div id="water"></div><div id="ruler"></div><span id="distance"></span><div id="attribution"></div></div>
+<div id="compass" role="button" tabindex="0" title="指北针 · 点击恢复正北朝上" aria-label="正北朝上"><b>N</b><i></i></div>
+<div id="pins"></div>
+<footer><div><div id="modes" class="group"><button data-kind="0">原图贴地</button><button data-kind="1">分层设色</button><button data-kind="2">等高线</button></div><div id="byline"></div></div>
+<div><div id="readout"></div><div id="mode"><label class="control">高程<input aria-label="高程夸张" id="ex" type="range" min=".25" max="12" step=".05"><output id="val"></output></label>
+<div class="group"><button id="out" aria-label="缩小" title="缩小">−</button><button id="in" aria-label="放大" title="放大">＋</button></div><button id="spin" title="双击场景中的模型，让镜头绕着它转">环绕</button><button id="reset" title="R · 回到全图，退出自由移动">复位</button></div></div></footer>
+<dialog id="info"><button id="close">关闭</button><h2>地形与数据来源</h2><div id="detail"></div><details id="viewer-license" style="margin-top:1em"><summary style="cursor:pointer">查看器许可 · Apache 2.0</summary>
+<p>Copyright 2026 Contour to 3D contributors</p>
+<p>Apache 2.0 适用于本页的原创查看器代码。地图、地名数据、影像、模型和品牌标识另有权利归属。可原样展示、转交本页随附的图标及项目署名，用于说明来源。独立使用标识或暗示官方背书须另获许可。</p>
+<p>Original viewer code is licensed under Apache 2.0. Data, imagery, model assets and branding are excluded. The bundled icon and name may accompany the unmodified viewer for identification. No endorsement is implied.</p>
+<pre lang="en" style="font:12px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></details></dialog>
+<style>
+#user-layer,#course{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:2}#course{z-index:1}
+#user-layer .poi{position:absolute;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;border-radius:0;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);color:#122241;gap:0}
+#user-layer .poi span{font-size:12px;font-weight:650;line-height:1.4;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ffffffed;box-shadow:0 2px 9px #1728452b;padding:3px 6px;border-radius:6px}
+#user-layer .poi canvas{position:static!important;display:block;pointer-events:none;width:49px;height:42px;margin-top:1px;filter:drop-shadow(0 2px 1px #14203751)}
+#user-layer .poi:after{content:'';background:#1463ea;position:absolute;width:6px;height:6px;bottom:-4px;border:1px solid white;border-radius:6px}
+#user-layer.picking .poi{pointer-events:none}
+#markbox{position:fixed;right:4vw;top:calc(4.8vh + 47px);width:246px;max-height:calc(88vh - 100px);overflow:auto;z-index:9;background:#fffffffa;border:1px solid #d9e3f1;padding:14px;border-radius:17px;box-shadow:0 7px 27px #112c541c;color:#16243a;font:13px 'Segoe UI','Microsoft Yahei',sans-serif}
+#markbox[hidden]{display:none}#markbox .line{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px}
+#markbox button{background:#eff3f9;box-shadow:none;border:0;color:#293f61;border-radius:9px;font-size:12px;font-weight:600;padding:7px 10px;flex:1}
+#markbox #mkClose{max-width:32px}#markbox #mkDelete{color:#ad3518}#markbox button.on,#markbox #mkSave{background:#165de2;color:#fff}
+#markbox button:disabled{opacity:.4}#markbox input{width:100%;box-sizing:border-box;border:1px solid #cedaea;font:inherit;padding:8px;border-radius:8px;margin:1px 0 8px}
+#markbox #mkTypes button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;background:#f4f7fc;color:#233a5f;padding:5px 0;border:1px solid transparent}
+#markbox #mkTypes button.on{background:#eaf3ff;border-color:#4284eb}#markbox #mkTypes img{width:33px;height:29px}
+#markbox p{font-size:12px;line-height:1.55;color:#49607d;margin:6px 0}#mkHelp{min-height:2.5em}
+#tools,footer{z-index:5}#stage.picking,#stage.picking canvas{cursor:crosshair}
+@media(max-width:1000px){#tools{max-width:63vw;flex-wrap:wrap;justify-content:flex-end}#markbox{top:115px}}
+@media(max-width:690px){#tools{max-width:96vw;justify-content:flex-start;top:90px}#markbox{top:169px;right:9px;width:212px;max-height:calc(100vh - 256px)}}
+</style>
+<svg id="course" xmlns="http://www.w3.org/2000/svg"><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path fill="none" stroke="#145fe7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div id="user-layer"></div>
+<aside id="markbox" hidden><div class="line"><b id="mkTitle">添加标记</b><button id="mkClose" aria-label="关闭标记面板">×</button></div>
+<div class="line" id="mkTypes"></div><input id="mkText" maxlength="36" placeholder="可填写地点名" aria-label="标记名称">
+<div class="line"><button id="mkAdd">选点</button><button id="mkRename">更新</button><button id="mkDelete">删除</button></div>
+<div class="line"><button id="mkNext">连续添加</button><button id="mkRoute">顺序连线</button></div><p id="mkHelp"></p>
+<div class="line"><button id="mkSave">另存带标记的网页</button></div><div class="line"><button id="mkUndo">撤销</button><button id="mkShow">隐藏标记</button></div>
+<button id="mkMotion"></button><p id="mkLength"></p><p>单击已有标记可编辑。连线沿地表显示，距离按水平直线累计。关闭前请另存网页。</p>
+</aside>
+<style>
+#tray{position:fixed;right:28px;top:24px;display:flex;align-items:center;gap:8px;z-index:25}
+#tray button,#desk button{border:1px solid #e0e6ee;border-radius:22px;box-shadow:0 3px 14px #1325470c;background:#fffffff5;font:600 13px 'Microsoft Yahei';padding:10px 17px;color:#223451}
+#tray #trMenu{background:#165de2;border-color:#165de2;color:white}
+#tray #trMenu:before{content:'☰';font-size:14px;padding-right:8px}
+#desk{position:fixed;right:28px;top:74px;z-index:22;background:white;padding:11px;width:270px;box-sizing:border-box;border-radius:19px;box-shadow:0 12px 38px #18345127}
+#desk button{display:flex;align-items:center;gap:12px;box-shadow:none;width:100%;border-radius:12px;text-align:left;border:none;padding:12px 10px}
+#desk button:hover{background:#edf4ff}#desk button b{color:#1965e6;font-size:13px;background:#ecf2ff;border-radius:10px;padding:9px;min-width:36px;text-align:center;box-sizing:border-box}
+#desk small{display:block;margin-top:3px;color:#667794;font-size:11px;font-weight:400}
+#trVehicles{z-index:3!important}
+body.clean #tools,body.clean header,body.clean footer,body.clean #pins,body.clean #scale,body.clean #tray,body.clean #compass,body.clean #desk,body.clean #markbox,body.clean #tripBox,body.clean #propBox,body.clean #user-layer span,body.clean #trBad{display:none!important}
+#tripBox,#markbox,#propBox{top:75px!important;right:28px!important;max-height:calc(100vh - 115px)!important;width:250px;box-sizing:border-box}
+#mkMotion{width:100%}
+#user-layer .poi canvas{background:none!important;border:0!important;box-shadow:none!important}
+#user-layer.motion .poi canvas{animation:driftMark 5.3s ease-in-out infinite;transform-origin:50% 100%}
+#user-layer.motion .poi span{margin-bottom:4px}
+@keyframes driftMark{0%,100%{transform:translateY(-1px) }50%{transform:translateY(-5px) }}
+@media(prefers-reduced-motion:reduce){#user-layer.motion .poi canvas{animation:none!important}}
+@media(max-width:700px){#tray{right:10px;top:13px}#tray button{font-size:12px;padding:8px 10px}#desk,#tripBox,#markbox,#propBox{right:10px!important;top:59px!important}body.viewTools #tools{max-width:90vw;top:100px;right:12px}header{max-width:50vw}}
+#propBox input[type=checkbox]{width:auto;margin-right:6px}
+#tripBox output{width:auto;white-space:nowrap}
+#propBox output{color:#165fe6;width:auto}
+#user-layer{z-index:4}#markbox{z-index:11!important}
+#user-layer .poi{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#user-layer .poi canvas{filter:drop-shadow(0 1px 1px #01183254) drop-shadow(0 0 1px #ffffffb8)}
+#propBox button,#tripBox button,#markbox button{backdrop-filter:none;transition:background .16s ease,color .16s ease}
+#propBox button.chosen,#tripBox button.on{background:#165fe6}
+/* Viewing functions are always exposed. Authoring tools stay in the menu. */
+#tools{top:24px;right:3.4vw;left:auto;gap:7px;display:flex;justify-content:flex-end;align-items:center;max-width:none;z-index:25}
+#tools #tray{position:static;display:flex;flex-wrap:nowrap;gap:7px}
+#tools>button,#tools #tray button{font:500 clamp(12px,.98vw,15px)/1.15 'Microsoft YaHei',sans-serif;padding:9px 15px;min-height:39px;white-space:nowrap}
+#tools #tray #trMenu{font-weight:600}
+#desk{right:3.4vw;top:78px}
+#compass{display:grid;pointer-events:auto;cursor:pointer;right:5.25vw;top:15.8vh;z-index:6}
+#compass:focus-visible{outline:2px solid #2467ee;border-radius:45px}
+#readout{display:block;font-variant-numeric:tabular-nums}
+#mode,#modes{white-space:nowrap}
+#mode button,#modes button{min-width:38px}
+#mode input{cursor:ew-resize}
+#mode .group button{font-size:18px;line-height:1}
+#tools #moveMap.active,#tools #moveMap[aria-pressed=true]{color:white}
+body:not(.clean) footer{display:flex}
+body.clean #tools,body.clean #tools #tray,body.clean footer,body.clean #compass,body.clean #scale{display:none!important}
+#markbox,#tripBox,#propBox{top:78px!important;right:3.4vw!important;max-height:calc(100dvh - 190px)!important}
+#desk small{line-height:1.42}
+body:has(#propBox:not([hidden]),#tripBox:not([hidden]),#markbox:not([hidden]),#desk:not([hidden])) #compass{right:calc(3.4vw + 284px);top:92px}
+#readout,.over,#compass b{user-select:none}
+#scale,#readout,header{pointer-events:none}
+#scale{bottom:max(17vh,117px)}
+@media(min-width:1460px){#tools{top:4.4vh}#markbox,#tripBox,#propBox,#desk{top:calc(4.4vh + 56px)!important}}
+@media(max-width:1100px){#tools>button,#tools #tray button{font-size:12px;min-height:35px;padding:8px 10px}#tools,#tools #tray{gap:5px}#mode .control{padding:5px 9px}#mode input{width:74px}#mode .group button{font-size:16px}#readout{font-size:12px}#compass{right:4vw;top:15.5vh}#tools{top:22px}}
+@media(max-width:920px){
+ #tools{top:19px;max-width:70vw;justify-content:flex-end;flex-wrap:wrap}#tools>button,#tools #tray button{font-size:12px;padding:7px 8px}
+ #compass{scale:.82;right:2.7vw;top:13vh}
+ footer{gap:6px;left:2.8vw;right:2.8vw}
+ #mode button,#modes button{font-size:12px;min-height:28px;padding:6px 8px}
+ #markbox,#tripBox,#propBox{max-height:calc(100dvh - 188px)!important}
+ #mode .control{gap:4px;padding:5px 8px;font-size:12px}#mode .control input{width:65px}
+}
+@media(min-width:691px) and (max-width:775px){
+ #tools>button,#tools #tray button{font-size:11px;padding:6px 7px}
+ #tools{max-width:72vw}#mode button,#modes button{font-size:11px;padding:6px}#mode .group button{min-width:29px}
+}
+@media(max-width:690px){
+ header{left:4vw;top:15px;max-width:50vw}header h1{margin:2px 0;font-size:23px}#sub{font-size:11px}
+ #tools{position:fixed;top:98px;right:3vw;left:3vw;max-width:94vw;gap:6px;justify-content:center;flex-wrap:nowrap}
+ #tools #tray{position:fixed;top:15px;right:3vw}
+ #tools>button,#tools #tray button{padding:7px 9px;font-size:11.5px;min-height:32px}
+ #tools #tray #trMenu:before{padding-right:5px;font-size:12px}
+ #markbox,#tripBox,#propBox,#desk{top:140px!important;right:3vw!important;max-height:calc(100dvh - 285px)!important;overflow:auto}
+ #tools>button{min-width:0;flex-shrink:0}
+ #compass{top:132px;right:4vw;display:grid;scale:.7;transform-origin:50% 50%}
+ body:has(#propBox:not([hidden]),#tripBox:not([hidden]),#markbox:not([hidden]),#desk:not([hidden])) #compass{right:auto;left:3vw;top:133px}
+ #readout{font-size:11.5px;display:block!important;white-space:nowrap;text-align:center}
+ #scale{bottom:155px;font-size:10px;line-height:1.42}
+ #scale strong{font-size:14px}#scale small{font-size:10px}
+ #mode{justify-content:center;gap:5px}
+ #mode .control{font-size:11px;min-height:32px;gap:4px;padding:5px 8px}
+ #mode button,#modes button{font-size:12px;padding:5px 9px;min-width:30px;min-height:28px}
+ #mode .control input{width:55px}
+ footer{bottom:12px;gap:5px}
+ #byline{max-width:92vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:374px){
+ #tools>button,#tools #tray button{font-size:11px;padding:6px}#tools{gap:3px}#mode button,#modes button{font-size:11px;padding:5px 6px}
+ #mode .control{padding:5px}#mode .control input{width:40px}header h1{font-size:20px}
+}
+@media(max-height:600px) and (min-width:691px){
+ #tools{top:12px}#readout{display:block!important;margin:0 0 3px;font-size:11px}#compass{scale:.65;top:49px}
+ #markbox,#tripBox,#propBox,#desk{top:57px!important;max-height:calc(100dvh - 137px)!important;overflow:auto}
+ #mode button,#modes button{min-height:26px}footer{bottom:10px}#mode .control{min-height:30px}
+}
+</style>
+<nav id="desk" hidden>
+<button id="mvMark"><b>01</b><span>地点标记<small>连点地图，按顺序编号</small></span></button>
+<button id="mvAsset"><b>02</b><span>放置模型<small>车、船、飞机 · 导入 GLB / OBJ</small></span></button>
+<button id="mvTravel"><b>03</b><span>绘制路线<small>单击定点或按住分段画</small></span></button>
+<button id="mvFleet"><b>04</b><span>路线动画<small>选择模型，播放、编队与调速</small></span></button>
+<button id="mvProp"><b>05</b><span>建筑与设施<small>手动添加房屋、机场和铁路</small></span></button>
+<button id="mvScene"><b>06</b><span>地图图层<small>对照多张地图，检查要素来源</small></span></button>
+<button id="mvObjects"><b>07</b><span>对象管理<small>定位、显隐、锁定 · 恢复旧作</small></span></button>
+<button id="mvRegion" type="button"><b>08</b><span>框选地标<small>俯视框选，让 Agent 单独建模</small></span></button>
+
+<button id="mvMeasure" type="button"><b>09</b><span>测量距离<small>右击两点，测量直线距离</small></span></button>
+
+<div class="history"><button id="diUndo" title="Ctrl+Z" disabled>撤销</button><button id="diRedo" title="Ctrl+Y" disabled>重做</button><small id="diStatus">本机草稿</small></div><button id="mvSave"><b>↓</b><span>另存网页<small>保留模型、标记、笔迹和路线</small></span></button>
+</nav>
+
+<div id="rgLayer" hidden aria-label="俯视框选地标" role="group">
+ <div id="rgPane"><div id="rgFrame" hidden><i></i><i></i><i></i><i></i><div id="rgTicks"></div></div></div>
+ <div id="rgMode"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="#1861ec" stroke-width="1.8" stroke-linecap="round"><path d="M3 7V3h4m6 0h4v4M3 13v4h4m6 0h4v-4"/><path d="M7 10h6m-3-3v6"/></svg><strong>框选地标</strong><span id="rgCity"></span><em id="rgLink"></em></div>
+ <button id="rgCancel" type="button" title="Esc">退出</button>
+ <div id="rgActions"><div role="status"><strong id="rgValue">拖动框选地图范围</strong><small id="rgHelp">滚轮缩放 · 右键拖动平移</small></div><button id="rgReset" type="button">重选</button><button id="rgConfirm" type="button">确认范围</button></div>
+</div>
+
+<div id="msPanel" role="group" aria-label="测量距离" hidden><strong>直线测距</strong><span id="msTip">右击起点</span><button id="msClear" disabled>清除</button><button id="msExit" title="Esc">退出</button></div>
+<div id="msLine" hidden></div><output id="msRead" hidden></output>
+<div id="quickLayers" hidden role="group" aria-label="地图快捷工具"><button id="qPlay" hidden aria-keyshortcuts="Space" title="空格键控制路线，环绕按钮控制镜头">播放</button><button id="openScene" title="查看图层来源和数量"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="m10 2 9 4.5L10 11 1 6.5zM1 10l9 4.5 9-4.5M1 13.5l9 4.5 9-4.5"/></svg><span id="layerList">图层</span></button><button id="qBends" hidden title="定位路网中连续的盘山弯道">看山路</button><button id="qVisit" title="定位建筑密集区">看街区</button></div>
+<aside class="sheet" id="objectBox" hidden aria-label="对象管理">
+ <div class="hd">对象管理<button id="obRestore" class="obLink">恢复旧作</button><button id="obClose" aria-label="关闭对象管理">×</button></div>
+ <input id="obFile" hidden type="file" accept=".htm,.html,text/html">
+ <section id="obReview" hidden>
+  <b id="obFileName"></b><p id="obCheck" aria-live="polite"></p>
+  <div id="obStats"></div><p id="obNotice"></p>
+  <div class="obLine"><button id="obCancel">返回列表</button><button id="obApply" class="obPrimary" disabled>确认合并</button></div>
+ </section>
+ <section id="obWork">
+  <div class="obLine"><input id="obQuery" type="search" maxlength="64" placeholder="搜索名称或类型" aria-label="搜索对象"><select id="obKind" aria-label="对象类别"><option value="">全部</option><option>标记</option><option>路线</option><option>模型</option><option>设施</option><option>笔迹</option></select></div>
+  <div class="obLine obMeta"><span id="obCount"></span><button class="obLink" id="obLayers">自动要素 · 地图图层 ↗</button></div>
+  <div id="obList" role="group" aria-label="手动添加的对象"></div>
+  <div id="obPage" class="obLine" hidden><button id="obPrev">上一页</button><span id="obNo"></span><button id="obNext">下一页</button></div>
+  <div id="obDetail" hidden>
+   <div class="obLine"><input id="obName" maxlength="36" aria-label="对象名称"><button id="obRename">更名</button></div>
+   <div class="obLine" id="obFleet" hidden><label for="obMember">编队成员</label><select id="obMember"></select><button id="obWatch">跟随</button></div>
+   <div class="obLine obActions"><button id="obLocate" class="obPrimary">定位</button><button id="obVisible">隐藏</button><button id="obLock">锁定</button><button id="obEdit">编辑</button></div>
+  </div>
+  <p id="obTip" aria-live="polite"></p>
+  <button id="obSave">另存网页</button>
+ </section>
+</aside>
+<aside class="sheet" id="scenePanel" hidden>
+<div class="hd">地图图层<button id="scClose" aria-label="关闭图层">×</button></div>
+<div id="switchMaps"></div>
+<div id="mapSwitchBox" hidden><p id="switchStatus"></p></div>
+<div id="scOptions"></div>
+<div id="scFacilities"></div>
+<p id="scNote"></p>
+<button class="wide" id="scSources">查看来源与配准记录</button>
+</aside>
+<canvas id="inkSurface"></canvas>
+<aside class="sheet" id="inkPanel" hidden>
+<div class="hd">地图画笔<button id="inkDone" aria-label="退出画笔">完成</button></div>
+<div id="inkColors" class="r2"></div>
+<div class="r2"><label for="inkWidth">粗细</label><input type="range" id="inkWidth" min="2" max="12" step="1" value="4"><output id="inkWidthV">4 px</output></div>
+<div class="r2"><button id="inkUndo">撤回</button><button id="inkRedo">重做</button><button id="inkClear">清空</button></div>
+<p id="inkHint">旋转已暂停。按住拖动圈画，笔迹会跟随地形。</p>
+<button id="inkSave" class="wide">另存带笔迹的网页</button>
+</aside>
+<dialog id="shapeDlg" aria-labelledby="shapeTitle">
+<div class="shTop"><div><small>模型工作台　/　自由搭建</small><h2 id="shapeTitle">新模型</h2></div><button id="shapeClose" aria-label="关闭快速搭建">×</button></div>
+<div class="shMain">
+<section class="shView">
+<canvas id="shapeCV" width="1080" height="916" aria-label="拖动旋转预览"></canvas>
+<span id="shBlank">从一个想法开始<br><small>把需求告诉已连接的 Agent，或在右侧添加零件。</small></span>
+<span id="shapeInfo"></span>
+<div><span>拖动旋转 · 滚轮缩放</span><div><button id="shCycle">环绕</button> <button id="shHome">复位</button></div></div>
+</section>
+<section class="shProps">
+<div class="shRow"><label for="shPart">零件</label><button id="shNew">新建</button></div>
+<select id="shPart" aria-label="选中零件"></select>
+<div id="shActions"><select id="shAdd" aria-label="添加零件"><option value="">＋ 添加零件</option></select><button id="shDel">删除</button></div>
+<div class="shRow"><label>配色</label><output id="shTint"></output></div><div id="shColors"></div>
+<div class="shRow"><label for="shSize">模型最长边</label><output id="shM"></output></div>
+<input type="range" id="shSize" min=".1" max="100" step=".1">
+<details id="shDetails"><summary>零件参数</summary><small id="shHint"></small><input id="shArgs" aria-label="零件参数" maxlength="150" autocomplete="off"><button id="shSet">应用</button></details>
+<p id="shStatus" aria-live="polite"></p>
+<button id="shBuild">放到地图</button>
+</section></div></dialog>
+<span id="liveStatus" role="status" hidden></span>
+<aside class="sheet" id="assetBox" hidden aria-label="模型工作台">
+<div class="hd"><span>模型工作台</span><button id="assetOpen" title="导入本地静态 GLB 或 OBJ 文件">＋ 导入</button><button id="asSave" title="另存含全部模型的网页" aria-label="另存网页">另存</button><button id="asClose" aria-label="关闭模型工作台">×</button></div>
+<button id="shapeOpen">＋ 快速搭建</button><button id="shConnect" hidden>已连接 Agent</button><input id="assetInput" type="file" accept=".glb,.obj" hidden>
+<div class="r2 asFiles"><select id="assetList" aria-label="选择预制或导入模型"></select><button id="assetDrop" hidden aria-label="从模型库移除">移除</button></div>
+<div id="assetChooser">
+<div id="asHero">
+<canvas id="assetThumb" width="540" height="220" aria-label="三维预览，左右拖动查看模型"></canvas>
+<span id="asBadge"></span><span id="asSize"></span>
+</div>
+<div class="asTabs" id="asKinds" aria-label="预制交通工具"><button>轿车</button><button>巴士</button><button>货车</button><button>小船</button><button>飞机</button></div>
+<div class="asTabs" id="asMode"><button id="asEasy">简易模式</button><button id="asAdvanced">详细模式</button></div>
+<div id="asQuick"><div class="asTabs" id="asRoles" aria-label="导入模型的行为预设"><button>静物</button><button>小车</button><button>小船</button><button>飞机</button></div><div class="asTabs" id="asSkySimple" hidden aria-label="飞机放置状态"><button>地面停放</button><button>空中展示</button></div><div id="asSummary"></div></div>
+<div id="asDetails" hidden>
+<div class="r2" id="asEnvRow"><label for="asEnv">活动范围</label><select id="asEnv"><option value="fixed">静物 · 贴地</option><option value="land">地面</option><option value="water">水面</option><option value="air">空中</option></select></div>
+<div class="r2" id="asSpeedRow"><label for="asSpeed">路线速度</label><span><input id="asSpeed" type="number" min="1" max="1200" step="0.01" inputmode="decimal"> km/h</span></div>
+<div class="r2" id="asGradeRow"><label for="asGrade">最大坡角</label><span><input id="asGrade" type="number" min="1" max="45" step="1" inputmode="numeric"> °</span></div>
+<div class="r2" id="asHeightMode"><label for="asReference">高度基准</label><select id="asReference"><option value="agl">随地形 · 离地</option><option value="msl">平飞 · 海拔</option></select></div>
+<div class="r2" id="asAirRow"><label id="asAltLabel" for="asAlt">离地高度</label><span><input id="asAlt" type="number" min="0" max="20000" step="1" inputmode="numeric"> 米</span></div>
+</div>
+<div class="r2" id="asLength"><label for="asMeters">模型最长边</label><span><input id="asMeters" type="number" min=".1" max="5000" value="8" step=".1" inputmode="decimal"> 米</span></div>
+<div class="r2" id="asHeading"><label for="asAngle">朝向</label><input id="asAngle" type="range" min="-180" max="180" value="0"><output id="asDegrees">0°</output></div>
+<div class="r2 asActions asPrimary"><button id="asAdd" class="main">放到地图</button><button id="asLink">沿路线</button></div>
+<p id="asHint" role="status"></p>
+<div id="assetPlaced" hidden>
+<div class="r2"><select id="asPlaced" aria-label="选择已放置模型"></select><button id="asFind">定位</button></div>
+<div class="r2 asActions"><button id="asMove">移位</button><button id="asDelete">删除</button><button id="asUndo">撤回放置</button></div>
+</div></div>
+</aside><button id="foldPanel" hidden>收起面板</button>
+<style>
+#editMarks{display:none!important}body.inking #user-layer .poi,body.clean #user-layer .poi,body.propPick #user-layer .poi{pointer-events:none}
+#propLayer{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}
+#propBox{position:fixed;border-radius:18px;border:1px solid #d9e4f2;box-shadow:0 10px 34px #11284f20;background:#fffffff7;overflow:auto;padding:15px;font:13px/1.55 'Microsoft Yahei';color:#203149;z-index:10}
+#propBox button{padding:8px 4px;flex:1;border-radius:9px;background:#ecf1f8;border:0;font-weight:600;font-size:12px;box-shadow:none}
+#propBox button.chosen,#propBox #propSave{background:#1166e7;color:white}
+#propBox .row{display:flex;align-items:center;gap:5px;margin:9px 0}
+#propBox p{font-size:12px;color:#445977}#propBox select{width:100%;background:white;border:1px solid #ccdaed;border-radius:8px;padding:8px}
+#propBox input{accent-color:#165fe6}#propAngle{width:100%}#propBox #propClose{flex:0 0 26px}
+#propList{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}
+#propBox #propList button{background:#f1f5fb;border:1px solid transparent;color:#24395b}#propBox #propList button.chosen{border-color:#1a68ec;background:#e6f0ff}
+#propList canvas{position:static!important;width:86px;height:50px;background:transparent;display:block;margin:auto;pointer-events:none}
+#propState{padding:9px;background:#f1f5fb;border-radius:10px}
+body.propPick #stage{cursor:crosshair}
+</style>
+<canvas id="propLayer"></canvas><aside id="propBox" hidden>
+<div class="row"><b style="flex:1;font-size:15px">建筑与设施</b><button id="propClose">×</button></div>
+<div class="row" id="propGroup"><button>乡村</button><button>城市</button><button>交通</button></div>
+<div id="propList"></div>
+<div class="row"><span style="flex:1">朝向</span><output id="propAngleV">0°</output></div>
+<input type="range" id="propAngle" aria-label="朝向" min="-180" max="180" step="5" value="0">
+<div class="row"><button id="propPlace">选点放置</button><button id="propUndo">撤回一处</button></div>
+<div id="propAutoBox"><label><input type="checkbox" id="propAuto" checked>显示已核对的交通设施</label></div>
+<p id="propState"></p>
+<div class="row"><button id="propSave">另存带设施的网页</button></div>
+<p>手动放置属于示意。机场套组含航站楼、塔台和跑道。已核对的机场按图上跑道布置。远看时建筑以图标大小呈现，放大后随地形变化。</p>
+</aside><style>
+#tripBox{position:fixed;width:253px;top:calc(4.8vh + 47px);right:4vw;border-radius:17px;max-height:calc(88vh - 108px);overflow:auto;padding:14px;background:#fffffff7;color:#162338;box-shadow:0 9px 24px #23365420;border:1px solid #d8e2f1;z-index:10;font:13px 'Microsoft Yahei',sans-serif}
+#tripBox .r{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 0}
+#tripBox button,#tripBox select{border-radius:8px;flex:1;border:none;font:600 12px 'Microsoft Yahei';background:#edf2fa;color:#293b55;padding:7px 3px;box-shadow:none}
+#tripBox button.on,#tripBox #trSave{background:#195fed;color:white}
+#tripBox button:disabled{opacity:.5}#tripBox input{width:100%;height:13px;accent-color:#1863ee;margin:0}#tripBox output{font-size:12px;color:#1356c0}
+#tripBox #trClose{flex:0 0 28px}#tripBox p{font-size:12px;line-height:1.55;margin:7px 0}#trNote{color:#365270;background:#eef4fc;padding:8px;border-radius:9px;min-height:30px}
+#tripBox hr{border:none;border-top:1px solid #dfe5ec;margin:9px 0}
+#trHeader{font-size:15px}#trPreview,#trVehicles{pointer-events:none;position:fixed;inset:0;z-index:3;width:100%;height:100%;touch-action:none}
+#trBad{pointer-events:none;position:fixed;z-index:4;color:white;background:#c03b29;border:2px solid white;border-radius:22px;line-height:23px;width:23px;text-align:center;font-weight:bold;transform:translate(-50%,-50%)}
+body.inking #stage,body.inking #stage canvas{cursor:crosshair}body.inking #pins,body.inking #pins *,body.inking #user-layer,body.inking #user-layer *{pointer-events:none!important}
+@media(max-width:1120px){#tools{max-width:62vw;flex-wrap:wrap;justify-content:flex-end}#tripBox{top:122px;max-height:calc(100vh - 225px)}}
+@media(max-width:690px){#tools{top:83px;max-width:95vw;left:3vw;gap:3px;justify-content:start}#tripBox{top:158px;right:8px;width:208px;max-height:calc(100vh - 244px)}#tripBox .r{margin:4px 0}}
+</style>
+<svg id="trPreview" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ffffffed" stroke-width="6"/><path stroke="#185ddb" stroke-width="3.4"/><path stroke="#ff9823" stroke-width="4" stroke-dasharray="6 4"/></g></svg>
+<canvas id="trVehicles"></canvas><span hidden id="trBad">×</span>
+<aside id="tripBox" hidden>
+<div class="r"><b id="trHeader">绘制路线</b><button id="trClose" aria-label="关闭">×</button></div>
+<div class="r"><select id="trRoutes" aria-label="已画路线"></select><button id="trNew">＋ 新建</button></div>
+<button id="trAll" hidden>多线</button><button id="trTime" hidden aria-controls="tmBox">时间轴</button><div id="trPlayback" hidden><div class="r"><button id="trPlay" class="on">播放</button><button id="trStart">回到起点</button></div><input type="range" aria-label="行进位置" id="trSeek" min=0 max=10000 value=0>
+<div class="r"><small id="trLength"></small><small id="trNum"></small></div></div>
+<div id="trEditor"><div id="trExtra"><button id="trRoad" aria-pressed="false">严格沿道路</button><button id="trNodes">编辑节点</button></div><div id="trLocal" hidden><button id="trDelNode">删除选点</button><button id="trPatch">局部重画</button></div>
+<div class="r"><input id="trLabel" aria-label="路线名称" type="text" maxlength="28" placeholder="路线名称"><button id="trRemove">删除</button></div>
+<div class="r"><button id="trPen">开始绘制</button><button id="trUndo">撤回</button><button id="trClear">清空</button></div>
+<div class="r"><button id="trMarks">按标记顺序生成路线</button></div>
+<div id="trMileage"></div>
+<div class="r"><button class="on" id="trBind">添加运动物体 →</button></div>
+</div>
+<div id="trSelection" hidden>
+<div class="r"><button id="trBack">← 编辑路线</button><button id="trUnbind">移除物体</button></div>
+<div class="r" id="trTypes"><button>轿车</button><button>巴士</button><button>货车</button><button>小船</button><button>飞机</button></div>
+<div class="r" id="trCustomRow" hidden><select id="trCustom" aria-label="导入模型的路线预设"></select><button id="trUse">应用</button></div>
+<div class="r"><button id="trApply" hidden>应用模型</button><button id="trGoPlace">直接放置或导入模型</button></div>
+</div>
+<p id="trNote" role="status"></p><button id="trCancelPending" hidden>取消待绑定模型</button>
+<div id="trRun" hidden>
+
+<div class="r"><b id="trSet">车队</b><output id="trCountV"></output></div><input aria-label="编队数量" type="range" id="trCount" min="1" max="12" step="1">
+<div id="trGapRow"><div class="r">间距<output id="trGapV"></output></div><input aria-label="间距" type="range" id="trGap" min="10" max="1000" step="5"></div>
+<div id="trGradeRow"><div class="r">最大坡角<output id="trGradeV"></output></div><input aria-label="最大坡角" type="range" id="trGrade" min=1 max=45 step=1></div>
+<div id="trAirRow" hidden><div class="r"><label id="trAltName" for="trAlt">离地高度 / 米</label><input id="trAlt" type="number" min="1" max="20000" step="1" value="80" inputmode="numeric"></div></div>
+<div class="r">行进速度<output id="trSpeedV"></output></div><input aria-label="速度" type="range" id="trSpeed" min="1" max="160" step="0.01">
+<div class="r">时间倍率<select id="trRate"><option value="1">1× 实时</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option><option value="100">100×</option></select></div>
+<div id="trActual"></div>
+
+</div>
+<div class="r"><button id="trSave">另存网页</button></div>
+<p id="trFoot">可分段绘制，完成后选择车船。距离按地图水平尺度计算。</p></aside><style>[hidden],#desk[hidden],#trEditor[hidden],#trSelection[hidden],#trRun[hidden],#trGapRow[hidden],#trGradeRow[hidden]{display:none!important}
+#desk{overflow:auto;max-height:calc(100dvh - 158px);overscroll-behavior:contain;padding:9px;width:268px}
+#desk button{padding:9px 8px}#desk button b{padding:8px;font-family:system-ui}
+#desk button#mvSave{border-top:1px solid #ebeff4;border-radius:2px 2px 12px 12px}
+#desk button#mvSave b{color:white;background:#175dea;font-size:17px;padding:5px}
+#tools #drawInk{display:inline-flex;align-items:center;gap:5px}
+#tools #drawInk svg{width:16px;height:16px;color:var(--ink,#ee3839);filter:drop-shadow(0 0 1px #0002)}
+#tools #drawInk[aria-pressed=true]{border-color:var(--ink,#ee3839);box-shadow:0 0 0 2px #ffffffad,0 2px 9px #8b152618}
+#inkSurface{z-index:5;position:fixed;pointer-events:none;inset:0;width:100%;height:100%;touch-action:none}
+#quickLayers{position:fixed;left:4vw;top:calc(5.4vh + 110px);display:flex;align-items:center;gap:7px;z-index:6;pointer-events:none}
+#quickLayers button{pointer-events:auto;font:550 12px 'Microsoft YaHei',sans-serif;border:1px solid #dce5f2;box-shadow:0 3px 12px #0f29400b;border-radius:20px;background:#fffffff0;color:#1c365c;display:flex;align-items:center;gap:6px;padding:8px 12px;white-space:nowrap}
+#quickLayers #qVisit{color:#155ae1;background:#eef4ff;border-color:#d9e8ff}
+#quickLayers button:hover,#quickLayers button:focus-visible{color:white!important;background:#175fe9!important}
+#openScene svg{color:#176afa}#openScene:hover svg{color:white}
+.sheet,#tripBox,#propBox,#markbox{z-index:21!important;position:fixed;right:3.4vw!important;top:78px!important;width:270px!important;max-width:calc(100vw - 24px);background:#fffffff7;padding:15px;border:1px solid #dee5ef;box-shadow:0 14px 38px #09244a21;border-radius:19px;box-sizing:border-box;font:13px/1.5 'Microsoft YaHei',sans-serif;color:#182a4b;max-height:calc(100dvh - 178px)!important;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sheet .hd,.sheet .r2{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:8px 0}
+.sheet .r2{margin:10px 0}.sheet .hd{font-size:15px;font-weight:700;margin:0 0 10px}
+.sheet button,.sheet select,.sheet input[type=number],#trLabel{border-radius:10px;font:550 12px/1.5 'Microsoft YaHei',sans-serif;padding:8px 9px;box-sizing:border-box;color:#223857;background:#f0f4fa;border:none;box-shadow:none;min-width:0}
+.sheet .hd button,#trClose,#mkClose,#propClose{font-size:15px;font-weight:500;line-height:1;padding:6px 9px;border-radius:14px}
+.sheet button:hover,.sheet .selected{background:#e4eeff;color:#0e57d4}
+.sheet button.main,.sheet button.chosen,#trBind{color:white;background:#155fef}
+.sheet p{color:#60728e;font-size:12px;line-height:1.65;margin:10px 0}
+.sheet select,.sheet input[type=range],.sheet input[type=number]{flex:1;min-width:0;accent-color:#1764f0}
+.sheet input[type=number]{max-width:84px}.sheet output{font:600 12px/1.5 system-ui;color:#155de3;min-width:36px;white-space:nowrap;text-align:right}
+.sheet button.wide{width:100%}.sheet button:disabled,#trEditor button:disabled{opacity:.46;cursor:default}
+#inkColors button,#inkColors input{flex:none;min-width:0;width:25px;height:25px;border-radius:50%;padding:0;background:var(--tint);outline-offset:3px;border:1px solid #12213726;cursor:pointer}
+#inkColors button.selected{outline:1.8px solid currentColor}
+#inkColors input{padding:0;background:#fff;border:1px dashed #8ba7c4;border-radius:6px}
+#inkColors input::-webkit-color-swatch-wrapper{padding:3px}#inkColors input::-webkit-color-swatch{border:0;border-radius:4px}
+#inkPanel .hd button{color:#145cda;font-size:13px;padding:8px 12px;background:#edf4ff}
+#inkPanel .r2 button{flex:1}
+#assetThumb{position:static!important;pointer-events:none;display:block;width:100%;height:108px;border-radius:13px;background:radial-gradient(ellipse at center,#fff,#eff4fa)}
+#scOptions label{display:flex;gap:8px;font-size:12.5px;align-items:center;padding:10px 0;border-top:1px solid #e9eef5}
+#scOptions label button{margin-left:auto;padding:5px 8px;color:#135bdb}
+#scOptions label small{color:#6a7991;margin-left:auto}
+#scOptions input{appearance:auto;accent-color:#1667ef;cursor:pointer;width:15px;height:15px;margin:0}
+#scFacilities button{font-weight:500;display:block;width:100%;margin:5px 0;text-align:left;color:#155adf}
+#switchMaps{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+#switchMaps button{flex:auto;padding:7px 6px}
+#trMileage,#trActual{font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;color:#294e7e;background:#f2f7fb;border-radius:8px;padding:7px 9px;margin:7px 0}
+#trRoutes,#trLabel{width:0;min-width:0;flex:3!important}#trLabel{height:31px;padding:4px 7px;background:#f4f7fb;font-size:12px}
+#tripBox #trRate{flex:none;max-width:112px;padding:4px 8px}
+#trRun .r,#trRun p{margin:4px 0}#trRun input[type=range]{height:12px}
+#trNew,#trRemove{max-width:67px}#trRun #trPlay{padding:8px}
+body.clean #quickLayers,body.clean .sheet,body.clean #attribution{display:none!important}
+body.penLock #stage,body.penLock #stage canvas{cursor:crosshair!important}
+body.penLock #pins,body.penLock #pins *,body.penLock #user-layer *,body.penLock #compass,body.penLock #quickLayers button,body:has(#stage.picking) #pins *,body.propPick #pins *,body.propPick #user-layer *,body.inking #user-layer *{pointer-events:none!important}
+body.penLock #spin,body.penLock #compass{opacity:.48}
+body:has(.sheet:not([hidden])) #compass{right:calc(3.4vw + 286px);top:92px}
+#attribution{font:10px/1.4 'Microsoft YaHei',sans-serif;color:#59708d;max-width:45vw;white-space:normal;margin-top:4px}
+#mkTypes button{padding-inline:3px}
+#detail .scData{font-size:13px;color:#304b70;padding:13px 0;border-top:1px solid #dfe8f0;line-height:1.65}
+#info a{overflow-wrap:anywhere}
+#scDataList{max-height:150px;overflow:auto}
+#scDataList a{display:inline-block;padding:3px 5px;margin:2px 3px;background:#edf4ff;font-size:11px;border-radius:5px}
+@media(min-width:1460px){.sheet,#tripBox,#markbox,#propBox,#desk{top:calc(4.4vh + 56px)!important}}
+@media(max-width:1160px){#tools>button,#tools #tray button{font-size:12px;min-height:35px;padding:8px 10px}#tools,#tools #tray{gap:5px}#quickLayers button{font-size:11px;padding:6px 9px}}
+@media(max-width:980px){#tools{max-width:75vw;gap:4px;flex-wrap:wrap}#tools>button,#tools #tray button{font-size:11px;padding:7px 8px}#quickLayers{gap:5px}#quickLayers #layerList{font-size:0}#layerList:before{content:'图层';font-size:12px}#drawInk span{display:none}#tools #drawInk{padding:8px}#attribution{font-size:9px}}
+@media(min-width:691px) and (max-width:825px){#tools>button,#tools #tray button{padding:6px;font-size:10.8px}#tools,#tools #tray{gap:3px}#tools{max-width:77vw}#tools #trMenu:before{padding-right:4px}}
+@media(max-width:690px){
+ #tools{top:95px;max-width:95vw;gap:4px;flex-wrap:nowrap}#tools>button,#tools #tray button{font-size:11px;padding:6px 7px;min-height:32px}
+ #quickLayers{top:58px!important;left:auto;right:3vw}#quickLayers button{padding:5px 8px;min-height:28px}
+ .sheet,#tripBox,#propBox,#markbox,#desk{top:136px!important;right:3vw!important;width:244px!important;max-height:calc(100dvh - 275px)!important;padding:12px}
+ body:has(.sheet:not([hidden])) #compass{right:auto;left:2.5vw;top:135px}#attribution{display:none}
+ #desk button{padding:6px}#desk button small{margin-top:1px}
+}
+@media(max-height:610px) and (min-width:691px){.sheet,#tripBox,#propBox,#markbox,#desk{top:56px!important;max-height:calc(100dvh - 127px)!important}#quickLayers{top:109px}#scale{bottom:85px}}
+@media(max-width:361px){#tools{gap:2px}#tools>button,#tools #tray button{font-size:10px;padding:6px 5px}#tools #drawInk{padding:7px}}
+
+#scale,header,#byline,#readout{text-shadow:0 0 3px white,0 0 7px white}
+header:before,#scale:before{content:'';position:absolute;inset:-8px -13px;pointer-events:none;z-index:-1;background:#ffffffca;border-radius:14px}
+#scale,header{isolation:isolate}
+#compass{border-radius:50%;background:#ffffff7d}
+#propList canvas{position:static!important}
+#quickLayers #qVisit:hover{background:#145bde!important}
+body.penLock .poi{pointer-events:none}
+
+#tools button,#tray button,.group,.control,header,#pins button,footer button,#markbox,#assetBox,#tripBox,#propBox,#scenePanel,#inkPanel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#modes button,#mode button,#quickLayers button,#tools button,.group button{transition:none!important}
+#foldPanel{display:none}
+@media(max-width:690px){
+ body:not(.clean) #foldPanel:not([hidden]){display:block;position:fixed;top:137px;right:3vw;font-size:12px;line-height:1.2;border:1px solid #dde7f4;padding:6px 11px;border-radius:20px;z-index:23;color:#1456b0;box-shadow:0 3px 10px #14223920;background:#fffffff0}
+ .sheet,#tripBox,#propBox,#markbox{top:170px!important;max-height:calc(100dvh - 305px)!important}
+ body.folded :is(.sheet,#tripBox,#propBox,#markbox){display:none!important}
+ body.folded #compass{left:2.6vw!important;right:auto}
+ #quickLayers{z-index:17}
+ body:has(#markbox:not([hidden]),#propBox:not([hidden]),#tripBox:not([hidden]),.sheet:not([hidden])) #scale{pointer-events:none}
+}#assetBox,#tripBox{width:298px!important;background:#fff!important;scrollbar-gutter:stable}
+#assetBox{padding-right:10px}
+@media(min-width:691px){body:not(.clean):has(#assetBox:not([hidden]),#tripBox:not([hidden])) #compass{right:calc(3.4vw + 310px);visibility:visible}}
+#trBind,#trApply,#trCancelPending{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#asSummary,#trNote,#asHint{overflow-wrap:anywhere}
+#trCancelPending{color:#8a5026;font-size:12px}
+#assetBox .r2{margin:7px 0}
+#assetBox .hd{margin-bottom:9px}
+#assetBox button,#assetBox select,#assetBox input[type=number]{padding:7px 9px}
+#assetBox label{color:#4b6381;font-size:12px}
+#assetBox input[type=number]{width:75px;text-align:right;background:#edf3fb;color:#123760}
+#assetBox .r2>span{color:#516886;font-size:12px}
+#assetBox .asFiles{gap:5px}#assetBox .asFiles button{white-space:nowrap}#assetOpen{color:#155ede;background:#e9f1ff}
+#asHero{position:relative;background:radial-gradient(ellipse at 52% 39%,#eff5ff,#d7e4f5 87%);border:1px solid #e3ebf7;border-radius:13px;overflow:hidden;isolation:isolate}
+#asHero:before{content:"";position:absolute;inset:28% -30% -32%;background-image:linear-gradient(#8cadd82b 1px,transparent 1px),linear-gradient(90deg,#8cadd82b 1px,transparent 1px);background-size:21px 21px;transform:perspective(108px) rotateX(48deg);mask-image:linear-gradient(#0000,#000 85%);z-index:-1}
+#asHero #assetThumb{background:none;width:100%;height:auto;aspect-ratio:27/11;cursor:grab;touch-action:none;pointer-events:auto;border:0}
+#asHero #assetThumb:active{cursor:grabbing}
+#asHero span{position:absolute;font:600 10px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;pointer-events:none;color:#627e9a}
+#asHero #asBadge{top:8px;left:10px;color:#1b61cc}#asSize{bottom:8px;right:10px}
+.asTabs{display:flex;background:#f0f4fa;gap:2px;border-radius:10px;padding:3px;margin:7px 0}
+.sheet .asTabs button{flex:1;font-weight:500;font-size:12px;border-radius:8px}
+#assetBox .asTabs button{background:transparent;white-space:nowrap;padding:5px 1px;color:#49607d}
+#assetBox .asTabs button[aria-pressed=true]{color:#135fea;background:#fff;box-shadow:0 1px 4px #1032611d;font-weight:650}
+#assetBox #asKinds{background:none;padding:0;gap:4px}#assetBox #asKinds button{border:1px solid #deE7f2}
+#assetBox #asKinds button[aria-pressed=true]{border-color:#abcaff;background:#eaf2ff;box-shadow:none}
+#asSummary{font:600 12px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#305071;margin:9px 0;font-variant-numeric:tabular-nums}
+#asDetails,#assetPlaced{border-top:1px solid #e2ebf7;margin:8px 0}
+#assetBox .asActions button{flex:1}#assetBox .asActions #asAdd{flex:1.4}
+#asLink{color:#135edf}#asDelete{color:#bd442f}#asAdd[aria-pressed=true]{background:#17437f}
+#assetBox #asHint{margin:8px 0;line-height:1.5;font-size:12px}
+#assetBox #asHint.bad{color:#aa4025;background:#fff0e9;padding:7px 9px;border-radius:8px}
+#asSave{color:#185bbb!important;background:#e9f1ff!important}
+#tripBox #trTypes{gap:4px}#tripBox #trTypes button{padding:8px 2px;white-space:nowrap}
+#tripBox #trCustom{min-width:0;width:100%;flex:1}
+#tripBox #trGoPlace,#tripBox #trApply{color:#125ad0;background:#e8f1ff}
+#tripBox #trAirRow input{font:600 12px 'Segoe UI',sans-serif;border:0;background:#edf3fb;padding:6px 8px;border-radius:8px;text-align:right;width:90px}
+#trRun #trAirRow .r{justify-content:space-between}
+@media(max-width:690px){#assetBox,#tripBox{width:min(274px,94vw)!important}#assetBox .asTabs button{padding:6px 1px}}
+@media(min-width:691px) and (max-height:770px){#assetBox .r2{margin:5px 0}#assetBox .asTabs{margin:5px 0}#assetBox #assetThumb{width:200px;margin:auto}#assetBox button{padding:6px 8px}}
+#assetBox .hd #assetOpen{font-size:12px;margin-left:auto;line-height:1.5;padding:5px 10px;border-radius:10px}
+#assetBox #asClose{width:28px;height:28px;padding:0;line-height:1}
+#assetBox .hd{gap:8px}
+#assetBox .asTabs button[aria-pressed=true]:disabled{opacity:.9}
+#tripBox #trAirRow input[type=number]{height:28px;line-height:1.35;padding:4px 8px}
+#tripBox #trSelection .r{margin:4px 0}#tripBox #trSelection button{line-height:1.35;padding-top:6px;padding-bottom:6px}
+#tripBox #trNote{margin:7px 0;line-height:1.45}
+#tripBox #trFoot{margin-bottom:0}
+#tripBox #trLength,#tripBox #trNum{font-variant-numeric:tabular-nums}
+@media(min-width:691px) and (max-height:775px){#tripBox,#assetBox{top:79px!important;max-height:calc(100dvh - 182px)!important}
+#tripBox #trSelection .r{margin:4px 0}#tripBox .r{margin:4px 0}#tripBox #trFoot{font-size:11px}}
+@media(max-width:690px){#assetBox #assetThumb{width:184px;margin:auto}#assetBox .r2{margin:6px 0}#assetBox .asTabs{margin:5px 0}}
+@media(max-height:500px) and (max-width:690px){body:has(#assetBox:not([hidden]),#tripBox:not([hidden])) #foldPanel{top:125px}
+#assetBox,#tripBox{top:155px!important;max-height:calc(100dvh - 174px)!important;z-index:26!important}}
+
+#assetBox .hd{position:sticky;top:-15px;z-index:2;background:white;padding:8px 0;margin:-7px 0 2px}
+#assetBox .hd #asSave{font-size:12px;line-height:1.5;border-radius:10px;padding:5px 10px;background:#165fec!important;color:#fff!important}
+#assetBox .hd>span{white-space:nowrap}
+@media(max-width:370px){#assetBox .hd{gap:4px;font-size:13px}#assetBox .hd #asSave,#assetBox .hd #assetOpen{padding:6px}}
+
+#trApply:not([hidden])+#trGoPlace{display:none}
+#assetBox .asPrimary{position:sticky;bottom:-10px;z-index:1;margin-top:0;padding:6px 0;background:#fff;box-shadow:0 -7px 7px -7px #17407128}
+@media(max-width:690px){
+ #assetBox,#tripBox{top:177px!important;max-height:calc(100dvh - 335px)!important}
+ #assetBox .hd{top:-12px}
+ body:not(.folded):has(#assetBox:not([hidden]),#tripBox:not([hidden])) #foldPanel{top:138px}
+}
+@media(max-width:475px){
+ body:not(.folded):has(#assetBox:not([hidden]),#tripBox:not([hidden])) #scale{visibility:hidden}
+}
+@media(max-width:690px) and (max-height:530px){
+ body:not(.folded):has(#assetBox:not([hidden]),#tripBox:not([hidden])) footer{visibility:hidden}
+ #assetBox,#tripBox{top:166px!important;max-height:calc(100dvh - 175px)!important}
+ body:not(.folded):has(#assetBox:not([hidden]),#tripBox:not([hidden])) #foldPanel{top:127px}
+}
+@media(min-width:691px) and (max-height:640px){
+ #assetBox,#tripBox{top:66px!important;max-height:calc(100dvh - 155px)!important}
+ #assetBox .hd{top:-15px}
+ #assetBox #assetThumb{width:160px}
+}
+
+@media(max-width:360px) and (min-height:531px){body:not(.folded):has(#assetBox:not([hidden]),#tripBox:not([hidden])) #compass{left:2px!important;top:136px!important}}
+
+body.assetPicking #pins *,body.assetPicking #user-layer *{pointer-events:none!important}
+body.assetPicking #stage canvas{cursor:crosshair!important}
+body:not(.clean):has(#inkPanel:not([hidden])) #compass{visibility:visible}
+body:has(#stage.picking) #user-layer .poi{pointer-events:none!important}
+#user-layer .poi span{font-variant-numeric:tabular-nums}
+#trPreview{z-index:1!important}#course{z-index:1!important}#propLayer{z-index:2!important}#pins{z-index:4!important}.ct3-moving button,.ct3-moving header,.ct3-moving footer,.ct3-moving button *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+:root{--ink0:#1b2e4b;--accent:#135fdf;--edge:1px solid #1636601a;--float:0 3px 15px #1427470c,0 1px 3px #14274708;--paper:#fffffff5}
+#tools,#mode,#modes{gap:2px;background:var(--paper);border:var(--edge);padding:4px;border-radius:15px;box-shadow:var(--float)}
+#tools{flex-wrap:nowrap;max-width:unset;top:clamp(16px,3.4vh,34px);right:3.4vw}
+#tools #tray{gap:3px}
+#tools>button,#tools #tray button,#mode button,#mode .group,#mode .control,#modes button{
+ background:transparent;color:var(--ink0);border:0;border-radius:11px;box-shadow:none;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;white-space:nowrap;
+ padding:7px 12px;font:550 clamp(12px,.93vw,15px)/1.25 "Segoe UI","Microsoft YaHei",sans-serif}
+#tools>button:hover,#tools #tray button:hover,#modes button:hover,#mode button:hover{color:var(--accent);background:#eaf2ff}
+#tools>button.active,#tools>button[aria-pressed=true],#mode button.active{color:var(--accent);background:#e8f1ff}
+#tools #tray #trMenu,#modes button.active{color:white;background:var(--accent)}
+#tools #tray #trMenu:before{padding:0}
+#tools #tray #trMenu:hover,#modes button.active:hover{background:#0e4bbd}
+#tools #drawInk[aria-pressed=true]{color:var(--ink,#e74443);background:#f5f7fb;box-shadow:inset 0 0 0 1px currentColor}
+#tools #about,#tools #full{font-size:0;width:35px;padding:0;gap:0}
+#tools #about{margin-left:5px}
+#tools #about:after{content:'';position:absolute;left:-4px;width:1px;height:16px;background:#19395720}
+#tools #about{position:relative}
+#tools button:focus-visible,#mode button:focus-visible,#modes button:focus-visible,#quickLayers button:focus-visible,#compass:focus-visible{outline:2px solid #4089ff;outline-offset:2px}
+#mode .control{min-height:31px;padding:3px 9px 3px 11px;gap:7px}
+#mode .group{padding:0;gap:0;min-height:0}
+#mode .group button{font-size:17px;padding:3px 9px;min-width:31px;font-weight:500}
+#mode .group:before,#mode .group:after{content:'';width:1px;height:16px;background:#1939571f}
+#mode .group:after{margin-left:3px}
+#mode #reset{color:var(--accent)}
+#mode #ex{max-width:8.6vw;height:4px}
+#mode #val{font-variant-numeric:tabular-nums;text-align:right}
+#compass{width:66px;height:66px;right:3.4vw;top:clamp(84px,12vh,138px);box-shadow:var(--float);filter:none;border:var(--edge);background:#ffffffeb;box-sizing:border-box}
+#compass b{top:3px;font:700 11px/1 "Segoe UI",sans-serif;letter-spacing:.2px;color:#244061}
+#compass i{width:14px;height:37px}
+#compass:after{content:"";position:absolute;inset:7px;border-radius:50%;background:repeating-conic-gradient(#526d924d 0 2deg,transparent 2deg 30deg);mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));clip-path:polygon(0 0,37% 0,49% 41%,62% 0,100% 0,100% 100%,0 100%)}
+#compass:hover{background:white;border-color:#acccfa}
+#scale,header,#byline,#readout{filter:none;text-shadow:none}
+#scale:before,header:before{inset:-9px -12px;background:#ffffffdc;border-radius:13px}
+#scale{line-height:1.48;bottom:max(124px,16vh);letter-spacing:0}
+#scale strong{font-size:clamp(16px,1.36vw,23px);line-height:1.55}
+#scale #ruler{height:6px}
+#scale #distance,#scale #elevhead{font-size:11px;letter-spacing:0}
+#scale #attribution{color:#536881;max-width:clamp(155px,22vw,335px);line-height:1.32;font-size:10px;margin-top:5px}
+#readout,#byline{color:#445b78;display:table;background:#ffffffd9;padding:3px 7px;border-radius:6px;line-height:1.3;font-size:clamp(11px,.86vw,14px)}
+#readout{margin:0 0 6px auto;font-variant-numeric:tabular-nums}
+#byline{margin-top:6px}
+#quickLayers{gap:5px}
+#quickLayers button{border-radius:11px;box-shadow:var(--float);border:var(--edge);background:var(--paper);padding:8px 12px;gap:5px;min-height:33px}
+#quickLayers #qBends,#quickLayers #qVisit{color:var(--accent);background:#f3f8ffee;border-color:#cfdef5}
+#quickLayers #qBends:after,#quickLayers #qVisit:after{content:'↗';font:600 13px/1 "Segoe UI"}
+#quickLayers button[hidden],#tools [hidden]{display:none!important}
+#quickLayers #qBends:hover,#quickLayers #qVisit:hover{color:white!important;background:var(--accent)!important}
+#tag{display:flex;align-items:center;gap:7px;white-space:nowrap}
+@media(min-width:691px){
+ #tools #drawInk{padding-inline:10px}
+ #tools #tray #trClean{padding-inline:10px}
+ #quickLayers{left:4vw}
+ #tools #tray{position:static}
+}
+@media(min-width:691px) and (max-width:1060px){
+ #tools{right:2.6vw}
+ #tools>button,#tools #tray button,#mode button,#mode .control,#modes button{font-size:11.5px;min-height:30px;padding:6px 8px}
+ #tools #tray #trClean,#tools #drawInk{padding-inline:7px}
+ #tools #about,#tools #full{width:30px}
+ #tools #drawInk span{display:none}
+ #tools #moveMap:before,#tools #tray #trClean:before,#mode #reset:before{display:none}
+ #mode .group button{min-width:26px;font-size:16px;padding:0 6px}
+ #scale{left:3vw;bottom:111px}
+ #quickLayers{left:3vw}
+}
+@media(min-width:691px) and (max-width:850px){
+ #tools>button,#tools #tray button{font-size:11px;padding:5px 6px}
+ #tools #tray #trClean{font-size:0;padding:5px 6px;gap:0}
+ #tools #tray #trClean:before{display:block}
+ #tools{top:16px;right:2.2vw}
+ #tools #about{margin-left:2px}
+ #tools #about,#tools #full{width:27px}
+ #compass{top:77px;width:54px;height:54px}
+ header{max-width:34vw}
+}
+@media(max-width:690px){
+ #tools{top:96px;right:auto;left:3vw;padding:3px;gap:1px;max-width:94vw;border-radius:13px}
+ #tools>button,#tools #tray button,#mode button,#mode .control,#modes button{font-size:11.5px;padding:6px 9px;gap:3px;min-height:31px;border-radius:9px}
+ #tools #tray{gap:5px;top:13px}
+ #tools #tray #trClean,#tools #tray #trMenu{border:var(--edge);box-shadow:var(--float)}
+ #tools #tray #trClean{background:var(--paper)}
+ #tools #drawInk span,#tools #moveMap:before,#mode #reset:before,#tools #tray #trClean:before{display:none}
+ #tools #about,#tools #full{width:31px}
+ #tools #about{margin-left:3px}
+ #tools #drawInk{padding-inline:7px}
+ #tools #tray #trMenu:before{padding-right:1px}
+ #compass{width:50px;height:50px;top:149px;right:3.2vw}
+ #compass i{width:11px;height:28px}
+ #compass b{font-size:9px;top:1px}
+ #quickLayers button{padding:5px 8px;min-height:29px;gap:3px}
+ #quickLayers{gap:4px;right:3vw;top:56px!important}
+ #quickLayers #qVisit:after,#quickLayers #qBends:after{display:none}
+ #quickLayers:has(#qBends:not([hidden])) #qVisit{display:none}
+ #scale{bottom:166px;left:4vw}
+ #scale #distance,#scale #elevhead{font-size:10px}
+ #scale #attribution{display:block;font-size:9px;max-width:155px}
+ #readout,#byline{font-size:10px;margin:3px auto;text-align:center;line-height:1.3}
+ #scale:before,header:before{inset:-6px -9px}
+ #mode .group button{min-width:27px;font-size:16px;padding:0 6px}
+ #mode,#modes{border-radius:13px;padding:3px}
+ #mode #ex{max-width:54px}
+ #mode .control{padding-inline:7px;gap:5px}
+ footer{gap:4px}
+}
+@media(max-width:364px){
+ #tools>button,#tools #tray button,#modes button,#mode button,#mode .control{font-size:10.5px;padding:5px 6px}
+ #tools #about,#tools #full{width:27px}
+ #quickLayers button{padding:4px 6px;font-size:10.5px}
+ #mode #ex{max-width:38px}
+ #tools #drawInk{padding-inline:6px}
+ #readout,#byline{font-size:9px}
+}
+@media(max-height:610px) and (min-width:691px){#scale{bottom:88px}#scale #attribution{max-width:208px}#compass{top:74px;width:52px;height:52px}#compass i{height:26px;width:11px}#compass b{font-size:10px}}
+@media(max-height:510px){#scale,#readout,#byline{display:none}#tools{top:12px}#compass{top:67px}}
+@media(max-height:510px) and (max-width:690px){#tools{top:91px}#compass{top:136px}}
+@media(prefers-reduced-motion:reduce){#tools *,#quickLayers *,footer *{transition:none!important}}
+/*vector*/
+#tools #about:before{content:"";width:18px;height:18px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M21%2012a9%209%200%201%201-18%200%209%209%200%201%201%2018%200%20M12%2016.8v-5.6%20M12%207.4v.1%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+#tools #full:before{content:"";width:18px;height:18px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M4%209V4h5m6%200h5v5m0%206v5h-5m-6%200H4v-5%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+:fullscreen #tools #full:before{content:"";width:18px;height:18px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M9%204v5H4m11-5v5h5M4%2015h5v5m11-5h-5v5%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+#tools #moveMap:before{content:"";width:15px;height:15px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M2%2012h20M12%202v20M5%209l-3%203%203%203m14%200%203-3-3-3M9%205l3-3%203%203m0%2014-3%203-3-3%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+#mode #reset:before{content:"";width:15px;height:15px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M3%204v6h6M4%2010a8.2%208.2%200%201%201%201.5%208.3%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+#tools #tray #trClean:before{content:"";width:15px;height:15px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M2%2012C7%202%2017%202%2022%2012%2017%2022%207%2022%202%2012%20M15%2012a3%203%200%201%201-6%200%203%203%200%200%201%206%200%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+#tag:before{content:"";width:15px;height:15px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cpath%20d=%22M3%2017%2012%2021%2021%2017M3%2012%2012%2016%2021%2012%20M3%207%2012%203%2021%207%2012%2011Z%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.9%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+
+@media(max-width:690px) and (max-height:740px){
+ #scale{bottom:151px}
+ #scale #elevhead{display:none}
+ #scale strong{font-size:14px}
+ #scale #attribution{margin-top:1px;max-width:182px;font-size:9px}
+ #ruler{margin:3px 0 0}
+}
+@media(max-height:510px){
+ body:not(.clean) #scale{display:flex;align-items:center;gap:5px;left:3vw;bottom:72px}
+ #scale #elevhead,#scale #water,#scale #elev,#scale #distance,#scale #ruler{display:none}
+ #scale #attribution{font-size:9px;max-width:42vw;display:block;margin-top:0}
+ #scale:before{inset:-2px -4px}
+ #readout,#byline{display:none!important}
+ #tools{top:12px}
+}
+@media(max-height:510px) and (max-width:690px){
+ #tools{top:91px}
+ body:not(.clean) #scale{bottom:99px}
+ #scale #attribution{max-width:88vw}
+}
+@media(max-width:365px){#tag{letter-spacing:.03em;font-size:9px;gap:4px}}
+
+</style><script type="application/json" id="ct3Evidence">null</script><script type="application/json" id="savedMarks">{"items":[],"route":false}</script><script id="terrainCode">{{JS}}</script></body></html>
+

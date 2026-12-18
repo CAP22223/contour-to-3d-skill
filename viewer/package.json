@@ -1,0 +1,11 @@
+{
+  "name": "contour-viewer-build",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node build.cjs --check"
+  },
+  "devDependencies": {
+    "terser": "5.43.1"
+  }
+}

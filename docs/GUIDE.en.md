@@ -34,7 +34,7 @@ From the extracted Windows skill directory you can also run
 .\terrain.exe build .\examples\water\project.json -o .\output\island
 ```
 
-## Working with 2.0
+## Working with maps
 
 Open an exported HTML offline. Use Tools to add a marker, import a model or build one. Double-click a model to adjust it. Save a copy to keep changes. Use P to pan and R to reset.
 

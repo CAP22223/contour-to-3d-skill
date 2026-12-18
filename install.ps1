@@ -10,31 +10,31 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$version = 'v2.0.0'
+$version = 'v2.1.0'
 $baseUrl = "https://github.com/CAP22223/contour-to-3d-skill/releases/download/$version"
 # Pin the ZIPs to this reviewed release. These are the same files as the manual downloads.
 $packages = @(
     @{ Mode='Lite'; Name='contour-to-3d-lite'
-       Archive='784c464b2fb9505a48dbd2fea55797fb01fea15a6369f5337c6a773a95f37ec8'
-       Program='05bcb575e6bd89fa09e6af6449dabb17f43a1f8d9acb26e6e917d26a9aba41ed'
-       Controller='9f1dfda31aa29ce7edf87d4090ae64fd54255491d18052c9352d0be6c15ab442'
-       Viewer='69f9d266d0a4bab67847dd5bce86327b219d9197e0d9fc08fcbd99703dae73db'
+       Archive='a8b64880270b1ed9f4650373bb9448b5b9d710c5ee59c0ff2a5873e8a30201d0'
+       Program='4a053461bcf49d2adceb15cd6ce16ff2a0c90b62ed59a9d79001ab8f45ec00cb'
+       Controller='399c76c22ae91d1dda9c0cb085da70da77f17d8ad531bfdf4d190ae653ce04f9'
+       Viewer='cc4e153e0ec7799416661898c651885e9f12718156c7339e21eaf3473618a088'
        Labels='0ba2e02dde0ced5c5646246035bd05a00b37a72d84c7548048641ad973cf92ca'
        Tools='5a42b08644bf98b71c2f9c9f0de1aa9b74872fa59c8942444679913886d5de6d'
-       Guide='984830b497fecbdc5969853ce1c97532698dfa99350f5c6e59c338bb8bee3977'
-       Handbook='d81fa43099adb79cf661839484e767617fab7f5c30246e86087e0b14a9528b53'
+       Guide='0ab681238e776e84a114ba67690803fffdaac32449dc9da40142d433d55afe8a'
+       Handbook='98c1234113444111addd811b2ad91eef146ef4f67cdb66bd65b4c611f9d863c6'
        Modes='03979099c943b0ff595b28953161e7684d7f7a6b3eb2a86effb85ebdb17c2baa' }
     @{ Mode='Full'; Name='contour-to-3d'
-       Archive='0c05e21200c0a93b0ec0e25cf93d73a8992c31a629304164638dd1435b8f5525'
+       Archive='0f9e0fb8f379f3b9e86d558d63c2d58a8ff3beb2a668a8a4e9ca6b0f81e408dc'
        Program='ed3f6ed16c8682078275d1688a7532c04e3360f1aa9bc65c23ccdc939c7fb7db'
-       Controller='9f1dfda31aa29ce7edf87d4090ae64fd54255491d18052c9352d0be6c15ab442'
-       Viewer='d896fd41698ead0899e5b1b8b15bb8ef3f1614ea188ed2513adb947ba5acc884'
+       Controller='399c76c22ae91d1dda9c0cb085da70da77f17d8ad531bfdf4d190ae653ce04f9'
+       Viewer='af8f348124842b87d0080e2fb0cb21678b4e7e7c9ba1e222dde30bc344846101'
        Labels='0ba2e02dde0ced5c5646246035bd05a00b37a72d84c7548048641ad973cf92ca'
        Tools='5a42b08644bf98b71c2f9c9f0de1aa9b74872fa59c8942444679913886d5de6d'
-       Guide='ee700cd6852660a97d6d2222e8a11dc8f5e11d6129ada1d0eb6036195f777e04'
-       Handbook='b67105ff2ee86331f197c4359ac7945fe2b60a20e7590b1e86cb1a4682301625'
+       Guide='b78bcbc5062f8c64fb92a57481feafced48e0bd1785bdfd2cdc423510caa1b5f'
+       Handbook='97fd6e114850f75331854d42e08340d65e632abbe9ad862d52f802b449c10af4'
        Modes='03979099c943b0ff595b28953161e7684d7f7a6b3eb2a86effb85ebdb17c2baa'
-       Grid='05bcb575e6bd89fa09e6af6449dabb17f43a1f8d9acb26e6e917d26a9aba41ed' }
+       Grid='4a053461bcf49d2adceb15cd6ce16ff2a0c90b62ed59a9d79001ab8f45ec00cb' }
 )
 function Get-ContourDirectory([string]$Path) {
     $item = Get-Item -LiteralPath $Path -Force

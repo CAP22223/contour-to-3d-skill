@@ -211,6 +211,7 @@ partial class Admission {
   try{
    if(args.Length>0&&args[0]=="-RoofCandidates")return RoofCandidates(args);
    if(args.Length>0&&In(args[0],"-Place","-Drawing","-Overlay"))return new Atlas().Run(args);
+   if(args.Length==3&&args[0]=="-Receipt")return Receipts.Read(Path.GetFullPath(args[1]),args[2]);
    if(args.Length>0&&(args[0]=="-Live"||args[0]=="-Put"||args[0]=="-Refine"))return Studio(args);
    var opt=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
    foreach(string a in args)if(a=="--help"||a=="/?"||a=="-Help"){

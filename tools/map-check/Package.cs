@@ -167,7 +167,7 @@ partial class Admission {
     if(pregridded){
       string grid=Path.Combine(here,"terrain-grid.exe");
       if(File.Exists(grid)){
-        Require(Hash(grid)=="05BCB575E6BD89FA09E6AF6449DABB17F43A1F8D9ACB26E6E917D26A9ABA41ED","The supplied grid renderer has changed. Verify the release package.");
+        Require(Hash(grid)=="4A053461BCF49D2ADCEB15CD6CE16FF2A0C90B62ED59A9D79001AB8F45EC00CB","The supplied grid renderer has changed. Verify the release package.");
         exe=grid;
       }
       gridEngine=Path.GetFileName(exe);
@@ -194,11 +194,9 @@ partial class Admission {
           throw new InvalidDataException("未能创建输出。请先核对当前项目的可写范围，在 project.json 旁选择新目录。Check project output access. Terrain engine reported basic_string.");
         throw new InvalidDataException("Terrain engine failed. "+text.Substring(0,Math.Min(1024,text.Length)));}
     }
-    var dest=Path.Combine(tmp,"index.html");const string token="/*EVIDENCE*/null";
+    var dest=Path.Combine(tmp,"index.html");
     string original=File.ReadAllText(dest,utf8);
-    Require(original.Contains("const mapEvidence="+token)&&original.Contains("scene.drape.init()"),"Keep both supplied viewer and engine in the same Skill folder");
-    string page=Optimize(original,keep);string evidence=Evidence();
-    page=page.Replace("const mapEvidence="+token,"const mapEvidence="+evidence);
+    string page=ViewerProtocol.Inject(Optimize(original,keep),Evidence());
     CheckUnchanged();
     File.WriteAllText(dest,page,utf8);
     report["html_bytes"]=new FileInfo(dest).Length;
