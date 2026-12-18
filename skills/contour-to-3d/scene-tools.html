@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contour to 3D · 多图核对</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;background:#f5f7fb;color:#172842;font:14px/1.6 system-ui,'Microsoft YaHei',sans-serif;width:min(1440px,96vw);padding:3vh 1.4vw}small{color:#1661e8;font-weight:700;letter-spacing:1.8px}h1{font-size:28px;margin:.15em 0}.help{max-width:850px;color:#506382;margin:.55em 0 1.2em}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,.bar{background:white;padding:14px;border-radius:17px;border:1px solid #e1e6f0;box-shadow:0 6px 15px #162e4705}article b{font-size:15px}button,label.btn,select,input{border-radius:9px;padding:8px 11px;font:inherit;background:#ebf2fe;color:#1856b6;border:1px solid transparent;cursor:pointer}button:disabled{opacity:.5;cursor:default}input[type=text]{color:#162b4a;background:#f6f8fb;border:1px solid #dde4ee;width:min(320px,90vw);cursor:auto}button.primary{background:#155ee7;color:white}.r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top{justify-content:space-between}.bar{margin-top:14px}.bar .r+.r{margin-top:10px}.cut{font-size:12px;color:#516884;max-width:23vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}canvas{display:block;width:100%;height:44vh;min-height:220px;touch-action:none;cursor:crosshair;margin-top:12px;border-radius:11px;background:#eef2f7}#hint{font-weight:600;color:#0c599b}#hint.bad{color:#b74230}#report{font-size:13px;color:#62758f}details{margin-top:14px;color:#526783}a{color:#165fcc} @media(max-width:800px){.cols{grid-template-columns:1fr}canvas{height:29vh}.cut{max-width:55vw}}</style></head>
+<body><small>CONTOUR TO 3D　/　LOCAL</small><h1>同一区域，多图核对</h1>
+<p class="help">先选主图和辅助图，依次点击两图里的同一个位置。前 3 对定位置，后 3 对独立检验。优先选分散的路口、桥头和地物转角。滚轮可放大，拖动平移。图片留在本机。</p>
+<div class="cols"><article><div class="r top"><b>① 主图</b><span id="name0" class="cut"></span><label class="btn">选图<input type="file" id="file0" accept="image/jpeg,image/png" hidden></label></div><canvas id="map0"></canvas></article>
+<article><div class="r top"><b>② 辅助图</b><span id="name1" class="cut"></span><label class="btn">选图<input type="file" id="file1" accept="image/jpeg,image/png" hidden></label></div><canvas id="map1"></canvas></article></div>
+<section class="bar"><div class="r top"><span id="hint">选入两张图后，从主图开始。</span><div class="r"><button id="undo">撤销</button><button id="home">适应窗口</button><button id="compare" disabled>叠加核对</button></div></div>
+<div class="r"><label>类型 <select id="role"><option value="street">街道图</option><option value="orthophoto">正射影像</option><option value="topography">地形图</option><option value="buildings">建筑图</option><option value="amap">高德 · 仅参考</option></select></label><input id="origin" type="text" placeholder="原图来源或网址" aria-label="来源"><input id="crs" type="text" placeholder="坐标系，不确定请写 unknown" aria-label="坐标系"><button class="primary" id="save" disabled>导出核对记录</button></div>
+<div id="report"></div></section>
+<details><summary>何时需要换图</summary><p>选点要覆盖图幅，不要沿一条公路连续取点。独立点偏差超过主图 2 像素、局部明显错位、地图范围不同或原图带有斜视透视时，请补正射原图或原始矢量。位置和日期冲突时先复核。高德等来源需核对坐标系与授权，默认仅供参考。导出的是辅助依据，需交由 Agent 复核后并入项目，不能用色块推算单栋建筑。</p></details>
+<script>
+const $=id=>document.getElementById(id),pairs=[],views=[],files=[];
+let first=null,matrix=null,over=false,quality=false;
+function home(v){
+ if(!v.im)return;const c=v.c;v.scale=Math.min(c.width/v.im.width,c.height/v.im.height);v.start=v.scale;
+ v.tx=(c.width-v.im.width*v.scale)/2;v.ty=(c.height-v.im.height*v.scale)/2
+}
+function draw(v){
+ const c=v.c,g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);
+ if(!v.im){g.fillStyle='#7185a3';g.font='500 '+Math.round(14*v.px)+'px system-ui';g.textAlign='center';g.fillText(v.j?'街道图、正射影像或建筑图':'地形图或主底图',c.width/2,c.height/2);return}
+ g.save();g.setTransform(v.scale,0,0,v.scale,v.tx,v.ty);g.drawImage(v.im,0,0);
+ if(!v.j&&over&&matrix){g.globalAlpha=.5;g.translate(.5,.5);g.transform(...matrix);g.translate(-.5,-.5);g.drawImage(views[1].im,0,0)}g.restore();
+ const marks=pairs.map(p=>v.j?p.slice(0,2):p.slice(2));if(!v.j&&first)marks.push(first);
+ marks.forEach(([x,y],i)=>{x=(x+.5)*v.scale+v.tx;y=(y+.5)*v.scale+v.ty;
+  g.beginPath();g.arc(x,y,9*v.px,0,Math.PI*2);g.fillStyle=i<3?'#1464ed':'#008271';g.fill();g.lineWidth=1.5*v.px;g.strokeStyle='white';g.stroke();g.fillStyle='white';g.textAlign='center';g.font='bold '+Math.round(11*v.px)+'px system-ui';g.fillText(i+1,x,y+4*v.px)
+ })
+}
+function all(){views.forEach(draw)}
+function state(){
+ const count=pairs.length,ref=views[1].im,base=views[0].im;
+ const visual=$('role').value==='amap'||/gcj|bd-?09|amap\.com|高德|gaode/i.test($('origin').value+' '+$('crs').value);
+ let msg=ref&&base?'第 '+(count+1)+' 对 · 请选择'+(first?'辅助图':'主图'):'请先选入两张图片。';
+ matrix=null;quality=false;let detail='';
+ if(count>=3){
+  const [a,b,c]=pairs,u=b[0]-a[0],v=b[1]-a[1],r=c[0]-a[0],s=c[1]-a[1],det=u*s-r*v;
+  if(Math.abs(det)<.12*(ref.width-1)*(ref.height-1))msg='前三对过近或共线，请撤销重选。';
+  else{
+   const m=[];for(let j=0;j<2;j++){
+    const p=b[j+2]-a[j+2],q=c[j+2]-a[j+2];m[j]=(p*s-q*v)/det;m[j+2]=(u*q-r*p)/det;m[j+4]=a[j+2]-m[j]*a[0]-m[j+2]*a[1]
+   }
+   if(m[0]*m[3]-m[1]*m[2]<=0)msg='方向颠倒，请核对点序。';
+   else{
+    matrix=m;
+    const tests=pairs.slice(3),err=tests.map(([x,y,a,b])=>Math.hypot(m[0]*x+m[2]*y+m[4]-a,m[1]*x+m[3]*y+m[5]-b));
+    if(err.length){
+     const peak=Math.max(...err),axes=[0,1].map(j=>Math.max(...tests.map(p=>p[j]))-Math.min(...tests.map(p=>p[j])));
+     detail='独立检验 '+err.length+' 对　·　最大偏差 '+peak.toFixed(2)+' 主图像素';
+     quality=err.length>=3&&peak<=2&&axes[0]>=ref.width*.32&&axes[1]>=ref.height*.32;
+     if(err.length>=3&&!first)msg=quality?'通过几何初检，请继续核对地物与日期。':'偏差过大或检验点太集中，请重选或换图。'
+    }
+   }
+  }
+ }
+ if(visual){quality=false;matrix=null;over=false;msg='此来源仅作参考，不参与叠图和几何生成。'}
+ if(!matrix)over=false;
+ const hasInfo=$('origin').value.trim()&&$('crs').value.trim();
+ $('undo').disabled=!(pairs.length||first);$('compare').disabled=!matrix;
+ $('compare').textContent=over?'回到原图':'叠加核对';$('save').disabled=!(hasInfo&&ref&&base&&!first&&(quality||visual));
+ $('report').textContent=detail;$('hint').textContent=msg;$('hint').classList.toggle('bad',count>=6&&!quality);all()
+}
+for(let j=0;j<2;j++){
+ const c=$('map'+j),v={c,j,px:Math.min(2,devicePixelRatio||1)};views.push(v);let drag;
+ const xy=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+ $('file'+j).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!/\.(png|jpe?g)$/i.test(f.name)){$('hint').textContent='请选择可用于生成的 PNG 或 JPEG 图片。';return}
+  const url=URL.createObjectURL(f);try{
+   const im=new Image();im.src=url;await im.decode();files[j]=f.name;v.im=im;first=null;pairs.length=0;over=false;home(v);
+   $('name'+j).textContent=f.name+' · '+im.width+' × '+im.height;state()
+  }catch{$('hint').textContent='图片打不开，请选 JPG 或 PNG。'}finally{URL.revokeObjectURL(url)}
+ };
+ c.onwheel=e=>{e.preventDefault();if(!v.im)return;const[x,y]=xy(e),next=Math.max(v.start,Math.min(60*v.start,v.scale*Math.exp(-e.deltaY*.0015)));v.tx=x-(x-v.tx)*next/v.scale;v.ty=y-(y-v.ty)*next/v.scale;v.scale=next;draw(v)};
+ c.onpointerdown=e=>{if(!v.im)return;c.setPointerCapture(e.pointerId);drag=[...xy(e),v.tx,v.ty]};
+ c.onpointermove=e=>{if(!drag)return;const[x,y]=xy(e);v.tx=drag[2]+x-drag[0];v.ty=drag[3]+y-drag[1];draw(v)};
+ c.onpointercancel=()=>drag=null;
+ c.onpointerup=e=>{
+  if(!drag)return;const [u,t]=xy(e),d=Math.hypot(u-drag[0],t-drag[1]);drag=null;
+  if(d>4*v.px||!views[0].im||!views[1].im||over)return;
+  const pt=[(u-v.tx)/v.scale-.5,(t-v.ty)/v.scale-.5].map(k=>+k.toFixed(3));
+  if(pt[0]<0||pt[1]<0||pt[0]>v.im.width-1||pt[1]>v.im.height-1)return;
+  if(j===0)first=pt;else if(first){
+    if(pairs.some(([x,y,u,v])=>Math.hypot(x-pt[0],y-pt[1])<.05||Math.hypot(u-first[0],v-first[1])<.05)){
+      first=null;state();$('hint').textContent='该点已用过，请改选另一处共同地标。';return
+    }
+    pairs.push([...pt,...first]);first=null
+   }state()
+ }
+}
+function size(){for(const v of views){v.c.width=Math.round(v.c.clientWidth*v.px);v.c.height=Math.round(v.c.clientHeight*v.px);home(v)}all()}
+$('undo').onclick=()=>{if(first)first=null;else pairs.pop();over=false;state()};$('home').onclick=size;
+$('compare').onclick=()=>{over=!over;state()};
+for(const id of ['role','origin','crs'])$(id).oninput=state;
+$('save').onclick=()=>{
+ const r={id:'ref_'+Date.now().toString(36),title:$('role').selectedOptions[0].text,file:files[1],source:$('origin').value.trim(),role:$('role').value,crs:$('crs').value.trim(),mode:quality?'anchors':'visual',embed:false,points:quality?pairs:[]};
+ const u=URL.createObjectURL(new Blob([JSON.stringify({reference_maps:[r]},null,2)],{type:'application/json'})),a=document.createElement('a');a.download='reference-'+r.id+'.json';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+};
+window.onresize=size;size();state()
+</script></body></html>

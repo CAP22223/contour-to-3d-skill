@@ -1,5 +1,20 @@
 # 数据来源与署名
 
+## 重点建筑的数据来源
+
+- [Overture Maps 公开瓦片](https://docs.overturemaps.org/examples/overture-tiles/)、[建筑定义](https://docs.overturemaps.org/schema/reference/buildings/building/)与[署名指引](https://docs.overturemaps.org/attribution/)。选用具备 OpenStreetMap 几何来源的建筑，关联同一建筑的分部。数据版次和原始 way 或 relation 链接随图保留。网页的地标示意网格由本地构件规则生成。瓦片会简化轮廓，保存数据的小数位数不能用来推断实测精度。
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL。仅向地图服务请求地块、公开位置或瓦片，用户上传的图片和自有模型留在本机。
+
+## 街区与地标
+
+联网取数时只请求目标区域。来源随每张地图保存在 sources.json。版权和使用条件由各来源决定，发布者须核对署名和再分发条件。
+
+- [OpenFreeMap](https://openfreemap.org/) 提供基于 [OpenMapTiles](https://openmaptiles.org/schema/) 的地图矢量。© OpenStreetMap contributors，[ODbL](https://www.openstreetmap.org/copyright)。按建筑轮廓展示，简化几何、拆分面和估算高度可能与现实有出入。
+- [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 提供高程。瓦片源和分辨率决定可见细节。
+- 词条用于初始定位。例如 [Big Ben](https://en.wikipedia.org/wiki/Big_Ben)。示例塔基使用 [OSM way 123557148](https://www.openstreetmap.org/way/123557148)，还原的是建筑外环。模型本身是风格化示意。
+- 配准测试使用 [IGN Plan](https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN) 等本地测试材料。它们没有随安装包分发。
+- 外部轮廓由提供者负责核对出处。controller 不向编辑接口发起批量取数，也不依赖公共 Overpass 实例作为后端。参见 [OSMF API 条款](https://operations.osmfoundation.org/policies/api/) 和 [Overpass 公共实例说明](https://dev.overpass-api.de/overpass-doc/en/preface/commons.html)。
+
 ## 圣托里尼高程与影像
 
 [交互地形](index.html) 和首页的动态预览来自同一份离线三维模型。打开网页，点击「数据来源」可查看该模型完整的输入出处。

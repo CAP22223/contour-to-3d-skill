@@ -30,6 +30,31 @@ const coords=D.labels.map((p,i)=>{
  return {i,indices,shadow,path,dot,button,side:0}
 });
 function projected(p,axis){let v=0;for(let [j,k] of p.indices)v+=P[j*5+axis]*k;return v}
+// Measure only after a HUD resize, never in the drag loop. Keep callout
+// anchors away from the action strips, compass, ruler and bottom controls.
+let nameBounds=null;
+{
+ let posted=false;
+ const hud=[document.querySelector('header'),$('quickLayers'),$('tools'),$('compass'),$('scale'),document.querySelector('footer'),$('unitCard'),$('motionBar'),...document.querySelectorAll('#assetBox,#tripBox,#desk,#propBox,#markbox,#scenePanel,#inkPanel,#objectBox')];
+ const measure=()=>{
+  posted=false;if(document.body.classList.contains('clean'))return;
+  const [header,q,tools,compass,scale,footer,card,transport,...panels]=hud;
+  const bottom=el=>el.offsetHeight?el.offsetTop+el.offsetHeight:0;
+  const foot=Math.min(footer.offsetTop,transport.offsetHeight&&innerWidth<950?transport.offsetTop:innerHeight),top=Math.max(bottom(header)+7,bottom(q),bottom(tools));
+  const leftEnd=scale.offsetHeight?Math.min(foot,scale.offsetTop-8):foot;
+  const panelEnd=Math.max(...panels.map(bottom));
+  const tight=panelEnd&&panels.some(e=>e.offsetHeight&&e.offsetLeft<114);
+  nameBounds=[tight?innerHeight:top,Math.max(bottom(compass)+2,bottom(card)+6,bottom(tools),panelEnd?innerHeight:0,q.offsetLeft>innerWidth/2?bottom(q):0),leftEnd,foot];
+  if(typeof loaded!=='undefined'&&loaded)refresh()
+ };
+ const schedule=()=>{if(!posted){posted=true;requestAnimationFrame(measure)}};
+ if(window.ResizeObserver){
+  const heights=new WeakMap(),r=new ResizeObserver(es=>{
+   for(const e of es)if(e.contentRect.height!==heights.get(e.target)){heights.set(e.target,e.contentRect.height);schedule()}
+  });for(const el of hud)r.observe(el)
+ }
+ addEventListener('resize',schedule);schedule()
+}
 function placeLabels(w,h){
  if(trace.length){
   let route='';
@@ -44,8 +69,7 @@ function placeLabels(w,h){
  for(const p of coords){
   const x=(projected(p,0)+1)*w*.5,y=(1-projected(p,1))*h*.5;
   p.x=x;p.y=y;
-  p.button.hidden=true;
-  for(const o of [p.shadow,p.path,p.dot])o.style.display='none';
+  p.keep=false;
   if(labels&&(focus<0||focus===p.i)&&x>=0&&y>=0&&x<=w&&y<=h)list.push(p)
  }
  // Order by screen X with hysteresis, then allocate collision-free vertical lanes.
@@ -55,8 +79,10 @@ function placeLabels(w,h){
   const left=direction===-1;
   const pool=(left?list.slice(0,cut):list.slice(cut)).sort((a,b)=>a.y-b.y);
   const gap=small?39:compact?60:Math.max(67,Math.min(89,Math.ceil(27+.029*w)));
-  const top=small?176:left?Math.max(h*.215,130):Math.max(h*.21,103);
-  const bottom=small?h-189:left?h- Math.max(193,h*.345):h- Math.max(h*.175,92);
+  const pad=small?22:compact?29:38;
+  const lanes=nameBounds||[132,137,h-164,h-91];
+  const top=Math.max(lanes[left?0:1]+pad,h*.16),bottom=lanes[left?2:3]-pad;
+  if(bottom<top-1)continue;
   const capacity=Math.max(1,1+Math.floor((bottom-top)/gap));
   if(pool.length>capacity){
    pool.sort((a,b)=>a.i-b.i);pool.length=capacity;pool.sort((a,b)=>a.y-b.y)
@@ -66,13 +92,18 @@ function placeLabels(w,h){
   for(let j=0;j<pool.length;j++){
    const p=pool[j],b=p.button,y=target[j];
    p.side=direction;
-   const edge=small?.235:compact?.196:.182;
+   const edge=small?.254:compact?.205:.188;
    const x=left?w*edge:w*(1-edge),elbow=x-direction*(small?10:32);
-   b.hidden=false;b.style.left=x+'px';b.style.top=y+'px';
+   p.keep=true;if(!p.shown){p.shown=true;b.hidden=false;for(const o of [p.shadow,p.path,p.dot])o.style.display=''}
+   b.style.left=x+'px';b.style.top=y+'px';
    b.classList.toggle('west',left);b.classList.toggle('quiet',focus>=0&&focus!==p.i);
    const path='M'+x+' '+y+' L'+elbow+' '+y+' L'+p.x+' '+p.y;
-   for(const line of [p.shadow,p.path]){line.style.display='';line.setAttribute('d',path)}
-   p.dot.style.display='';p.dot.setAttribute('cx',p.x);p.dot.setAttribute('cy',p.y)
+   for(const line of [p.shadow,p.path])line.setAttribute('d',path);
+   p.dot.setAttribute('cx',p.x);p.dot.setAttribute('cy',p.y)
   }
+ }
+ for(const p of coords)if(!p.keep&&p.shown!==false){
+   p.shown=false;p.button.hidden=true;
+   for(const o of [p.shadow,p.path,p.dot])o.style.display='none'
  }
 }

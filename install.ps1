@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 # Contour to 3D for DeepSeek Harness. Default: current DSH user, all projects.
 [CmdletBinding()]
 param(
@@ -10,18 +10,31 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
-$version = 'v1.0.0'
+$version = 'v2.0.0'
 $baseUrl = "https://github.com/CAP22223/contour-to-3d-skill/releases/download/$version"
 # Pin the ZIPs to this reviewed release. These are the same files as the manual downloads.
 $packages = @(
     @{ Mode='Lite'; Name='contour-to-3d-lite'
-       Archive='5ad989dee9203c0f1d87a3fb9a91bfb3e98f53bde6dee793c62ccab351f067cb'
+       Archive='784c464b2fb9505a48dbd2fea55797fb01fea15a6369f5337c6a773a95f37ec8'
        Program='05bcb575e6bd89fa09e6af6449dabb17f43a1f8d9acb26e6e917d26a9aba41ed'
-       Guide='6e38c0a38f0b68e537d9939fe34703f178d3abc700103f547d980430b3f5fc64' }
+       Controller='9f1dfda31aa29ce7edf87d4090ae64fd54255491d18052c9352d0be6c15ab442'
+       Viewer='69f9d266d0a4bab67847dd5bce86327b219d9197e0d9fc08fcbd99703dae73db'
+       Labels='0ba2e02dde0ced5c5646246035bd05a00b37a72d84c7548048641ad973cf92ca'
+       Tools='5a42b08644bf98b71c2f9c9f0de1aa9b74872fa59c8942444679913886d5de6d'
+       Guide='984830b497fecbdc5969853ce1c97532698dfa99350f5c6e59c338bb8bee3977'
+       Handbook='d81fa43099adb79cf661839484e767617fab7f5c30246e86087e0b14a9528b53'
+       Modes='03979099c943b0ff595b28953161e7684d7f7a6b3eb2a86effb85ebdb17c2baa' }
     @{ Mode='Full'; Name='contour-to-3d'
-       Archive='b5f70fb3b5e6cf15d0a675e052a8527ea2c6eef131cbaa4e0a608a22a00b4205'
+       Archive='0c05e21200c0a93b0ec0e25cf93d73a8992c31a629304164638dd1435b8f5525'
        Program='ed3f6ed16c8682078275d1688a7532c04e3360f1aa9bc65c23ccdc939c7fb7db'
-       Guide='6703b8c3832d0c72ea1ef48790280d20fe429fa615d241b03f9dea41e4c266e3' }
+       Controller='9f1dfda31aa29ce7edf87d4090ae64fd54255491d18052c9352d0be6c15ab442'
+       Viewer='d896fd41698ead0899e5b1b8b15bb8ef3f1614ea188ed2513adb947ba5acc884'
+       Labels='0ba2e02dde0ced5c5646246035bd05a00b37a72d84c7548048641ad973cf92ca'
+       Tools='5a42b08644bf98b71c2f9c9f0de1aa9b74872fa59c8942444679913886d5de6d'
+       Guide='ee700cd6852660a97d6d2222e8a11dc8f5e11d6129ada1d0eb6036195f777e04'
+       Handbook='b67105ff2ee86331f197c4359ac7945fe2b60a20e7590b1e86cb1a4682301625'
+       Modes='03979099c943b0ff595b28953161e7684d7f7a6b3eb2a86effb85ebdb17c2baa'
+       Grid='05bcb575e6bd89fa09e6af6449dabb17f43a1f8d9acb26e6e917d26a9aba41ed' }
 )
 function Get-ContourDirectory([string]$Path) {
     $item = Get-Item -LiteralPath $Path -Force
@@ -90,7 +103,14 @@ function Get-ContourPackage([string]$Name, [string]$Path) {
 function Test-ContourBundle([string]$Path, $Package) {
     Assert-ContourFile (Join-Path $Path 'terrain.exe') $Package.Program
     Assert-ContourFile (Join-Path $Path 'SKILL.md') $Package.Guide
-    foreach ($file in 'assets/viewer.html','examples/water/project.json','LICENSE','NOTICE','RIGHTS.md') {
+    Assert-ContourFile (Join-Path $Path 'workflow.md') $Package.Handbook
+    Assert-ContourFile (Join-Path $Path 'multi-map.md') $Package.Modes
+    if ($Package.Mode -eq 'Full') { Assert-ContourFile (Join-Path $Path 'terrain-grid.exe') $Package.Grid }
+    Assert-ContourFile (Join-Path $Path 'map-check.exe') $Package.Controller
+    Assert-ContourFile (Join-Path $Path 'assets/viewer.html') $Package.Viewer
+    Assert-ContourFile (Join-Path $Path 'assets/labels.js') $Package.Labels
+    Assert-ContourFile (Join-Path $Path 'scene-tools.html') $Package.Tools
+    foreach ($file in 'assets/viewer.html','examples/water/project.json','map-admission.md','multi-map.md','LICENSE','NOTICE','RIGHTS.md') {
         if (!(Test-Path -LiteralPath (Join-Path $Path $file) -PathType Leaf)) { throw "Incomplete package: $Path" }
     }
     if ($Package.Mode -eq 'Full' -and !(Test-Path -LiteralPath (Join-Path $Path 'runtime/python311.dll') -PathType Leaf)) {

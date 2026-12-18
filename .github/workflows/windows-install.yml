@@ -36,7 +36,7 @@ jobs:
           $packages = Join-Path $env:RUNNER_TEMP 'release-zips'
           New-Item -ItemType Directory -Path $packages | Out-Null
           foreach ($name in 'contour-to-3d-lite-Win64.zip','contour-to-3d-Win64.zip') {
-            Invoke-WebRequest -Uri "https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/$name" -OutFile (Join-Path $packages $name) -MaximumRetryCount 2
+            Invoke-WebRequest -Uri "https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/$name" -OutFile (Join-Path $packages $name) -MaximumRetryCount 2
           }
       - name: Install once, check DSH discovery and build in a different project
         shell: pwsh

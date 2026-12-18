@@ -30,3 +30,7 @@ verify-*/
 .dsh/skills/contour-to-3d-lite/
 .dsh/c3d-*/
 .dsh/skills/.c3d-*/
+!skills/contour-to-3d/map-check.exe
+!skills/contour-to-3d-lite/map-check.exe
+
+!skills/contour-to-3d/terrain-grid.exe

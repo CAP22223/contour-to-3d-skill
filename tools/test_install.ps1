@@ -1,4 +1,4 @@
-# Run on Windows with the two v1.0.0 ZIPs from Releases in -PackageDirectory.
+# Run on Windows with the two v2.0.0 ZIPs from Releases in -PackageDirectory.
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)][string]$PackageDirectory,

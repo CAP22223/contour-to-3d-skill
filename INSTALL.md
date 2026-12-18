@@ -7,7 +7,11 @@
 https://github.com/CAP22223/contour-to-3d-skill
 ```
 
-默认安装完整版与轻量版，合计下载约 119 MiB，解压约 296 MiB。两个技能都自带运行所需文件，无需另装 Python、Blender 或 CUDA。安装时需要访问 GitHub 或提供已下载的 ZIP。生成的网页可离线观看。
+默认安装完整版与轻量版，合计下载约 120 MiB，解压约 299 MiB。两个技能都自带运行所需文件，无需另装 Python、Blender 或 CUDA。安装时需要访问 GitHub 或提供已下载的 ZIP。生成的网页可离线观看。
+
+## 从旧版升级
+
+安装器会保留已有的同名目录。升级前先把自定义内容和项目另存，将旧版技能目录移到技能目录之外，再安装新版本。已保存的旧网页保留生成时的功能，需要新功能时用原项目另存一份新网页。请保留旧文件，核对地名和模型后再切换。
 
 ## 安装范围
 
@@ -34,10 +38,10 @@ https://github.com/CAP22223/contour-to-3d-skill
 - **下载失败**　脚本会尝试系统 HTTPS 以及已有的 Node 或 Python。也可下载下表的 ZIP，运行 `& .\install.ps1 -PackageDirectory 'D:\Downloads'`。无需改变系统执行策略或关闭证书校验。
 - **脚本不可用**　用 `Get-FileHash -Algorithm SHA256` 核对所选 ZIP。校验不符时停止。先解压到独立临时目录，在解压出的技能目录运行 `& .\terrain.exe build examples/water/project.json -o .\check`，确认生成网页、GLB 和含 3 处地名的报告。将已验证的技能文件夹完整放入目标 `skills/`，避免多套一层目录。已有同名文件夹时先保留。
 
-| v1.0.0 官方下载 | SHA-256 |
+| v2.0.0 官方下载 | SHA-256 |
 | --- | --- |
-| [contour-to-3d-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/contour-to-3d-Win64.zip) | `b5f70fb3b5e6cf15d0a675e052a8527ea2c6eef131cbaa4e0a608a22a00b4205` |
-| [contour-to-3d-lite-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v1.0.0/contour-to-3d-lite-Win64.zip) | `5ad989dee9203c0f1d87a3fb9a91bfb3e98f53bde6dee793c62ccab351f067cb` |
+| [contour-to-3d-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-Win64.zip) | `0c05e21200c0a93b0ec0e25cf93d73a8992c31a629304164638dd1435b8f5525` |
+| [contour-to-3d-lite-Win64.zip](https://github.com/CAP22223/contour-to-3d-skill/releases/download/v2.0.0/contour-to-3d-lite-Win64.zip) | `784c464b2fb9505a48dbd2fea55797fb01fea15a6369f5337c6a773a95f37ec8` |
 
 ## Windows x64 quick start
 

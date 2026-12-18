@@ -1,4 +1,4 @@
-interface:
-  display_name: "等高线三维地形"
-  short_description: "把等高线原图和高程数据转换为可离线旋转、标注和演示的三维地形"
-  default_prompt: "请用 $contour-to-3d 核对地形图高程，生成保留原图的离线三维模型。"
+interface:
+  display_name: "等高线三维地形"
+  short_description: "用地名、独立原图或配准补图生成可旋转的离线 3D 网页与 GLB"
+  default_prompt: "请用 $contour-to-3d 按我的目标选择联网建图、原图独立或配准补图模式，生成可旋转、缩放和标注地名的离线地图。"

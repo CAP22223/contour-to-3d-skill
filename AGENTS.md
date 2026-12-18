@@ -8,7 +8,7 @@
    ```powershell
    & .\contour-to-3d-skill\install.ps1
    ```
-2. 脚本按 `DSH_HOME` 或默认的 `~/.dsh` 定位用户目录，下载约 119 MiB，校验两个 ZIP 的 SHA-256，试跑双水面示例后注册。单装一版可加 `-Edition Lite` 或 `-Edition Full`。只有明确要求项目安装时才加 `-Scope Project -ProjectRoot <用户原项目根目录>`。
+2. 脚本按 `DSH_HOME` 或默认的 `~/.dsh` 定位用户目录，下载约 120 MiB，校验两个 ZIP 的 SHA-256，试跑双水面示例后注册。单装一版可加 `-Edition Lite` 或 `-Edition Full`。只有明确要求项目安装时才加 `-Scope Project -ProjectRoot <用户原项目根目录>`。
 3. 如 DSH 限制写入用户技能目录，按客户端流程申请该路径的授权。无法获得授权时说明限制及手动安装方法，不静默改成项目安装。不要修改系统策略、设置全局环境变量、安装外部运行库或覆盖同名文件。脚本不可用时按 [INSTALL.md](INSTALL.md) 验证并手动解包。
 4. 分别用 DSH 技能工具加载 `contour-to-3d`、`contour-to-3d-lite`，核对返回路径和安装目录。项目同名技能优先，遇到旧副本须说明，保留原文件。报告实际安装范围与验证结果。仅磁盘安装成功时，不声称 DSH 已加载或已在其他项目验证。
 

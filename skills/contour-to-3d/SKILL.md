@@ -1,53 +1,74 @@
 ---
 name: contour-to-3d
-description: Convert contour map scans, georeferenced contour lines or aligned elevation grids to a rotatable offline 3D terrain and textured GLB. 用于等高线图、地形图、原图贴地、可旋转地形、雪山与冰川、河流识别、海岛与湖泊水面、地名旁注和三维地图演示。
+description: 输入地名联网建图，自动取得独立建筑轮廓、道路与高程，做地标单体模型，支持读取用户网页框选的范围并实时批量建模，生成带地名的可旋转离线三维网页。支持虚构手绘原图独立生成和已配准原图在线补图。连接工作台，按用户描述实时组合低多边形模型并放入地图。通过核验同区地图和地理矢量，生成带贴地道路、示意建筑、地名与车船路线的交互地形。 Convert contour map scans, georeferenced contour lines or aligned elevation grids to a rotatable offline 3D terrain and textured GLB. 用于等高线图、地形图、原图贴地、可旋转地形、雪山与冰川、河流识别、海岛与湖泊水面、地名旁注和三维地图演示。
 ---
 
 # Contour to 3D
 
-Work from this skill's directory. Use Python 3.10+ and install requirements.txt in an isolated environment if necessary. Keep private inputs and results in a separate user project. Do not publish data.
+## 生成地图先选输入模式
 
-## Inspect the map
+**用户提到已框选时先处理当前页面。** 直接运行同一技能的 `map-check.exe -Put '当前网页.html' tool scope`，读取已确认的选区。coverage 是目录版本，uv 是归一化边界，lonlat 顺序是西、南、东、北。仅当 coverage 为空或遗漏、canFetch 为真且用户已许可联网补取时，先用 `map-check.exe -Put '当前网页.html' fetch 刚读到的revision整数 node` 补入建筑数据。无需让用户查坐标或准备 GeoJSON。用户要求把选区内地标逐个建模时，紧接着运行 `map-check.exe -Put '当前网页.html' tool refine 刚读到的revision整数`。返回 created 为新增、existing 为已有、skipped 为跳过。无需逐件拼装、刷新或重开。框选未确认时不改图。仅查看范围时不执行 refine。已有自己的地标文件优先 anchor。
+- 用 `tool landmarks` 读取每栋的 uid、地图来源和跳过原因，按 next 数值分页。只认当前地图已确认的范围，改框导致版本过期时重新读取。不收录无可靠轮廓、重名不明或超预算的建筑。按建筑定位点是否落在框内选择，边缘建筑完整保留。地标是基于地图数据的轻量示意，门窗和配色没有经过实测。
+- 若是双击打开的网页，菜单「工具 → 框选地标」导出 JSON。用户同时给了对应网页和 JSON 时用 `map-check.exe -Refine '原地图.html' -Region '地标范围.json' -Out '地标版.html'` 生成新副本。无目录且获准联网时再在末尾加 `-Online node`。离线网页不会自动和 Agent 通信，实时互动需要用户授权的 -Live 会话，Agent 操作完成要用网页另存保存。虚构图不匹配真实地标。
 
-1. Check map extent, north, scale, elevation units and datum, edge crop, legend, contours, water and readable names. Use a north-up rectangular crop. All sources must cover the same extent. Rectify photo perspective and reproject externally when required.
-2. Prefer an aligned single-band DEM paired with the original map as texture. Otherwise use attributed GeoJSON lines. For a clean line image, trace each calibrated curve. Never interpret brightness or printed text as height. Without scale or calibrated levels, ask for the missing evidence or offer the picker. Never invent elevations, island names, coastlines or water levels.
-3. Read the principal place names from the original. For each verified place, preserve the source spelling in local, display an accurate name in name, and anchor xy on the **feature or symbol**, not the text. Order by importance. Use labels in project JSON or export labels.json from the picker. Check for both major islands, lake islands and smaller inhabited places. Zoom in or mark illegible names for review outside the map.
-4. Classify distinct sea and lake levels with separate masks. Inspect seams and land holes. Use shoreline pixels as controls in contour mode. Keep low dry land, gaps and bathymetry separate.
+已打开的地图优先原页操作。下列三种入口仅用于新图。两版共用本技能目录内的 Windows x64 `map-check.exe`，在项目可写目录执行。使用实际发现的技能路径。无需另装 Python、Blender 或 GIS。
 
-5. For snow, glaciers and rivers, first read [host review](references/host-review.md) and [surface layers](references/surface.md). Inspect the source map yourself, mark likely targets and look-alike negatives using scripts/review.py, then verify the output. If working without vision, label the method honestly. Prefer aligned land cover or verified masks. Use the built-in classifier only for labelled candidates. Keep river heights variable. For detailed DEM displays, use native_grid=true when feasible.
+1. **地点直出**。用户给现实地点，目标明确，允许联网或明确要求公开地点在线取数。只需要地点，别要求上传图片。第一次工具调用直接运行下面这一条程序，按地名替换参数。它会自动定位、在线取高程与地理矢量、核验、构建可旋转的离线网页。不要另写抓取脚本或自己下载底图。精确地点名用词条标题，国家、城市等上下文只用来消歧。例如位于法国的埃菲尔铁塔使用英文词条。项目装在 .dsh/skills 时，PowerShell 示例为
 
-6. For multi-terrain segmentation, ice checks, rivers, lakes, coasts or salt flats, read [context and satellite options](references/context.md). Use the host to identify the physical feature and check the legend before interpreting a binary mask. For a new aligned map use engine=auto if ONNX Runtime is installed. Retain forest as a cross-check or fallback when ONNX Runtime is unavailable. Cite optical and radar bands if used. Never treat a classification raster as prediction input. Flag low-relief snow, salt flats and map-edge-only water for review. Keep the mask provisional until checked. Do not claim 90% general accuracy.
+```powershell
+& .\.dsh\skills\contour-to-3d\map-check.exe -Place '埃菲尔铁塔' -Page 'en:Eiffel Tower' -Detail main -Client node -Need 'labels,roads,buildings,water' -OutputDirectory 'result'
+```
 
-7. For new snow or water requests read [ice and water modes](references/ice.md). Prefer engine=auto when ONNX Runtime is installed. Record both the requested and the selected engine, missing inputs, and uncertain borders. Use the map and elevation branch for missing observations. Never interpret salt pans or broad high plateaus as evidence of snow by elevation alone. Always distinguish the six frozen blind scenes from a retrospective rerun.
+- **用户要地标单独建模、精细做地标或回原位，务必在这条命令加 `-Detail main`，仅传地标名，不带“周边”。** 让技能自动核对同名建筑、在线取轮廓和分部、用轻量工作台拼装，用户打开网页时自动落位。不要另写脚本、手画轮廓或重复放置。全部主要建筑都要单独做才选 `-Detail all`。一般地图或用户已有模型要稍后导入，省略该参数，默认只准备目录。地标模型对应 landmarks.primary 和 sources.json，造型细节为示意。targets 是匹配计划，未实际打开网页不得称已看见渲染结果。targets 为 0 要明确告知还未建出单体以及 reason。
+- DSH 执行联网命令时保留 `-Client node`，用现有 Node 处理 HTTPS，避免受限账户拿不到 Windows 的 TLS 凭据。没有 Node 时自动使用 Windows HTTPS。禁止关闭证书校验。纯离线命令不加这个参数。
+- `-Place` 给出用户要的地标简称。尽量用 `-Page 'en:准确英文词条名'`，也可用 zh:中文词条。按需求把 -Need 设成一个带引号的逗号列表，仅包含明确所需的 labels、roads、buildings、water、terrain，terrain 始终必取。即使不列出，也会加载范围内可用的其它图层。不指定尺寸时用默认 1200 × 800 米。用户有范围要求再加 -Width 米 -Height 米。选择未用过的输出目录。
+- READY 已核对输出文件、主要地名、图层和范围。仅要求生成时，读这条回执并检查 topic 和范围符合用户所指，直接回复 index.html 可点击链接和简短说明。不要为读取同样信息再次打开生成的大文件、编写脚本或安装浏览器。只有实际在浏览器操作过才能称为浏览器实测。需要继续编辑时用 -Live 连接该文件。联网只取数，给用户的 HTML 内含显示数据。楼高与建筑分块为示意。display_cuts 表示在道路冲突处对显示体块做了让位，未修改原始多边形。不将楼块数量当普查栋数。超过 1600 块时远景有抽样。不要承诺可过桥、真实行车导航或现场测量精度。失败时看 multi-map.md，按原因补准确信息。不要在原目录覆盖旧图。
+2. **原图独立**。用户要求只按图、离线、虚拟世界，或上传了图且未要求联网，始终保留原图，禁用联网取图和地名查询。真实资料先看 [操作手册](workflow.md) 的原图核验与 -Project 用法。明确虚构图且设计尺度和地势有依据时读 multi-map.md 的 -Drawing 入口，连同用户指定的地名与水域单独生成。缺少比例、高程或用途只问缺项，不擅自推断现实定位。
+3. **原图加联网**。只有当用户允许在线补充，且真实底图的坐标、独立控制点、方向可信时才使用 multi-map.md 的 -Overlay。原图仅留在本机。不得上传图片或文字，联网请求会暴露地图所在区域。有冲突先停并说明。
+## 原页实时操作
 
-8. For seasonal snow recognition, read [regional and cross-area evaluation](references/season.md). With aligned annual and seasonal data choose auto for new areas. Regional mode uses training targets from the prior year on the same landscapes. Report the mode, historical supervision and data availability, and never present that score as a blind new-area result. Input observations must be real, co-registered, and free of classification masks. Keep permanent water on its original branch.
+已框选时依次调用 `-Put 页.html tool scope` 和 `-Put 页.html tool refine 版本号`，版本号读自 scope.revision。直接处理当前选区即可。已建模型不重复添加，整批可以一次撤销。查看来源用 `-Put 页.html tool landmarks`。未开启本机接口的网页可导出范围，详见本技能开头。
 
-## Run
+网页已连接就沿用当前路径，不关闭、不刷新、不重建。位置和要求清楚时直接调用本技能目录下的 map-check.exe。优先执行用户要的那一步。已给定地名和网页时不要先搜索、列目录、读网页源码、查状态或搭新项目。用户只让准备时不操作。
 
-    python scripts/terrain.py pick "path/map.png"
-    python scripts/terrain.py water "path/map.png" --seed 5 9 --tolerance 5 -o "path/sea.png"
-    python scripts/terrain.py build "path/project.json" -o "path/result"
+### 连接中的网页有专用操作流程
 
-Pick writes an offline .pick.html beside the image. Click to calibrate contour heights or labels. Save any exported JSON beside the input. Water is optional. It creates a **candidate** mask from a known water seed. Check it before declaring a level. Use a dedicated output folder. See [project format](references/format.md) for all modes and quality checks.
+**已有独立地标文件优先用 anchor。** 文件与地点明确就直接用一条，不重新建模。保留原尺寸。下例的页面、文件名和地标名必须替换。若已给实测或公开建筑外轮廓和来源，一开始就加上可选尾部参数 `auto '来源HTTPS直链' 'geojson:边界.geojson'`，别另读顶点。若无边界文件就省略这三项，使用地图内唯一同名点和建筑轮廓。超界、歧义、无证据时停下告知，切勿移去附近或擅自缩放。
 
-Run this exact smoke test from the skill directory for a small synthetic contour image.
+```powershell
+# 只执行与输入对应的一条。已给边界、来源时，先按第一行依次替换参数。
+& .\.dsh\skills\contour-to-3d\map-check.exe -Put 'result\index.html' anchor '.\building.glb' '地标名' 'auto' 'https://example.org/source' 'geojson:building.geojson'
+# 没有边界文件时
+& .\.dsh\skills\contour-to-3d\map-check.exe -Put 'result\index.html' anchor '.\building.glb' '地标名'
+```
 
-    python scripts/terrain.py build examples/cone/raster.json -o output
+收到 Applied 和位置回执后，已在当前网页完成。直接回复使用的依据、尺寸和是否缩放。除非明确请求保存，否则不调用 save 或搜索下载目录，不触发其它命令。回复时可提醒“需保留请另存副本”。
 
-## 离线网页操作与验收 · Offline controls
+网页内已有资产用 `tool align id5 '地标名'`，已放置用 `tool align uid1 '地标名'`，只查位置用 `tool locate '地标名'`。按编号替换 id5 或 uid1。搭建真实地标的 kit 和 make 用 `'地标:名称'` 对齐独立轮廓，普通集合点仍用 @地名。细节见 [地标归位](workflow.md#地标归位)。
 
-默认采用白色界面、深色标题、蓝色控件和带引线的地名卡片。沿用内置模板和输入项目的地图配色，除非用户另有要求。从当前 Skill 目录调用随包的建模工具，输出到新目录。交付时用用户的语言简述旋转、平移、缩放、地名聚焦和复位，并给出可打开的 `index.html` 路径。地名和交互在 HTML 中，单独打开 GLB 只能看到模型。
+**快速搭建优先用 kit。** 有主体加门窗、屋顶或标志的需求，直接发一条 kit，不画坐标、不另读手册。它会自动生成比例、窗格、对齐和接地。地名、名字、最长边米数、构件串依次写入，用真实网页路径替换示例。此例只演示参数格式。
 
-- **旋转方向**　立体视图中，按住左键左右拖动可水平转满 360°。近侧地面随手向左或向右移动。向下拖会提高俯视角，向上拖会降低俯视角，范围为 7° 到 90°。触屏可单指拖动。
-- **自由平移**　按住 Shift 再用左键拖，或按住右键拖，整张图随手移动，朝向保持不变。按 M 切换平铺与立体，平铺时直接拖动即可平移。
-- **缩放**　滚轮向上放大、向下缩小，也可点「＋」「－」。旋转时比例尺保持不变，自动环绕、俯仰、隐藏地名和平铺切换都保留手动缩放。高程滑杆只改变起伏的显示倍率。
-- **地名与视角**　有标注时，点击地名将目标移到中心，保持当前缩放，再点同一地名退出。可隐藏和恢复地名。点「环绕」自动旋转，再点暂停。按 R 或点「复位」回到初始视角。
+```powershell
+& .\.dsh\skills\contour-to-3d\map-check.exe -Put 'result\index.html' kit '@地名' '服务点' 6 '木 横体 底座 窗 玻璃门 绿坡顶'
+```
 
-能操作浏览器时，离线打开新网页。选近侧地标的小圆点，短距离向右拖再向左拖，确认点随手移动。远侧点可能反向，侧边文字也可能换边。观察左下角比例尺，确认旋转一周长度不变。再检查平移、缩放和复位，逐一核对主要地名与定位点。若方向反了，排查旧版模板或旧 HTML，用本版技能重新生成并复测。不能操作浏览器时，注明交互未实测。
+构件串写「主色 主体 附件 屋顶」，只用空格分隔。一个主体从 窄体、方体、横体、塔身、立柱、廊柱 中选，窄体适合窄高的小建筑。附件可选 底座、窗、门、玻璃门、窗格（含窗框和格栅）、顶牌、雨棚、柜台、横带、四面钟、旗杆、栏杆。屋顶可选 平顶、弧顶、圆顶、尖顶、坡顶、塔尖。可在部件前连写颜色如 蓝雨棚、白顶牌。钟面用塔身，勿与顶牌和窗格叠放。廊柱用栏杆或柜台。立柱不装门窗。展开后至多 32 件。kit 默认 land，水上或空中可在构件串之前加 water 或 air50。Applied 即网页确认，之后直接答复。只需同款时复用已有模型。
 
-## Verify and hand off
+其它形态用 make。按物体外形依次写主体、正面特征、顶部和底座，优先 4–8 个零件，一次调用完成建模和放置。用已知网页路径和用户的地名替换示例。PowerShell 的几何串必须整体用英文单引号，零件之间用半角分号。
 
-- Inspect report.json and the source ranges. Compare against independent known heights when available. Report interpolation and extrapolation. Never claim a survey accuracy from a control residual.
-- Check the original overlay, orientation, water levels, islands and land below sea level. Reset before capturing the opening view. Append ?lite=1 to the page URL to test software rendering.
-- Deliver the standalone HTML, textured terrain.glb (metres), height.npy and report.json. State layer sources, changed inputs, model display exaggeration and limitations. Package only authorized files. Presentation is offline, including images and controls. Source links require internet.
+```powershell
+& .\.dsh\skills\contour-to-3d\map-check.exe -Put 'result\index.html' make '@地名' '物件名' 5 land 'B灰 0 0 5 68 68 10;C白 0 0 43 18 15 68;E蓝 0 0 83 23 23 17'
+```
 
+- 5 是最长边米数。按 100 单位构图，底部自动对齐，保持各部件相接。x 向右，y 正向朝前，z 向上。模式 land / water / air50，air50 表示离地 50 米。位置不合适就停，未获允许不能换到附近。
+- 每个零件以大写字母紧跟颜色开头，后面只写空格分隔的整数。颜色只能用 白 黑 灰 银 蓝 青 绿 黄 橙 红 棕 木 紫 粉 金 深蓝。
+- 箱体 B色 x y z 宽 深 高 [旋转角]。圆台 C色 x y z 下半径 上半径 高。球 E色 x y z 半径，或 E色 x y z 横半径 纵半径 竖半径。杆 R色 x1 y1 z1 x2 y2 z2 半径。各中心点是几何中心。
+- 快速正面细节示例，主体 `B棕 0 0 40 50 40 80`，正面色块 `B蓝 0 21 36 34 2 40`。M 前缀左右镜像，Q 前缀旋转复制为四面。最多 32 个展开零件，其余语法见 [操作手册](workflow.md)。
+- 只操作已选模型用 `-Put '网页路径' edit selected size=5`，不重新 make。收到 Applied 才能说完成，未确认先查界面。只在用户要求保存时另存。网页由双击打开时为离线手动模式，要接 Agent 先按 [连接步骤](workflow.md) 在本机连接可信副本。
+- 按需查看 [操作手册](workflow.md)。含放置默认载具、导入、移位、调速、严格沿路、画笔、路线、时间轴、多线、原页换楼与保存。要求走原图流程时先读其中的收图与核验章节，再按 [地图准入](map-admission.md) 和 [配准说明](multi-map.md) 处理。不够准确必须停下说明缺项。
+
+## 交付与复核
+
+HTML 内含地名、工具和交互。GLB 仅为带贴图的地形，不含网页功能。左键可旋转 360°，近侧随拖动方向，向下拖俯视角增大。Shift 加左键或右键拖动平移，滚轮按指针位置缩放，旋转保持比例。点地名聚焦，M 平铺，R 复位。工具栏可隐藏。已有文件保留原件，另存新副本。数据来源与估算限制随结果说明。
+
+直线测距用「工具 → 测量距离」。右击起点、移动预览、右击终点，再右击重测，Esc 退出并恢复右键平移。已连接网页可用 `tool measure 0.3,0.25 0.55,0.75` 或用两个 @地名，`tool measure off` 退出。按地图比例返回水平直线米数，未校准的图只作示意。
