@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/media/icon.png" width="76" alt=""></p>
 <h1 align="center">Contour to 3D 2.0</h1>
 <p align="center">给 Agent 一个地名或一张地图，生成能离线打开的 3D 网页。框选地标建模，测量距离，规划多条路线。</p>
-<p align="center"><a href="#安装与下载">安装与下载</a>　·　<a href="https://cap22223.github.io/contour-to-3d-skill/"><b>旋转圣托里尼</b></a>　·　<a href="https://cap22223.github.io/contour-to-3d-skill/florence.html"><b>探索佛罗伦萨</b></a>　·　<a href="README.en.md">English</a></p>
+<p align="center"><a href="#安装与下载">安装与下载</a>　·　<a href="https://cap22223.github.io/contour-to-3d-skill/westminster.html"><b>旋转伦敦街区</b></a>　·　<a href="https://cap22223.github.io/contour-to-3d-skill/florence.html"><b>探索佛罗伦萨</b></a>　·　<a href="README.en.md">English</a></p>
 
-<p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/"><img src="docs/media/showcase.webp" width="640" alt="旋转圣托里尼三维地形，查看跟随视角移动的地名"></a></p>
+<p align="center"><a href="https://cap22223.github.io/contour-to-3d-skill/westminster.html"><img src="docs/media/westminster.webp" width="800" alt="环绕伦敦大本钟，查看威斯敏斯特街区的 9 处细化地标"></a></p>
 
 ### 安装与下载
 
@@ -25,15 +25,15 @@ https://github.com/CAP22223/contour-to-3d-skill
 
 <table>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/city-layers.webp"><img src="docs/media/city-layers.webp" width="100%" alt="科尔马的地表、道路和建筑轮廓组合成三维街区"></a><br><b>地形、道路与建筑分层示意</b></td>
-    <td width="50%" align="center"><a href="docs/media/landmarks.webp"><img src="docs/media/landmarks.webp" width="100%" alt="在佛罗伦萨框选街区，生成圣母百花大教堂等 11 处地标"></a><br><b>框选生成 11 处地标</b></td>
+    <td width="50%" align="center"><a href="docs/media/footprints.webp"><img src="docs/media/footprints.webp" width="100%" alt="伦敦街区的道路中心线与建筑轮廓，俯视到三维近景"></a><br><b>自动识别道路与建筑轮廓</b></td>
+    <td width="50%" align="center"><a href="docs/media/landmark-detail.webp"><img src="docs/media/landmark-detail.webp" width="100%" alt="框选佛罗伦萨街区，轻量工作台细化圣母百花大教堂等地标"></a><br><b>框选区域，快速精细建模</b></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><a href="docs/media/distance.webp"><img src="docs/media/distance.webp" width="100%" alt="移动鼠标时，地图连线上的距离随终点实时更新"></a><br><b>两点实时测距</b></td>
-    <td width="50%" align="center"><a href="docs/media/mobility.webp"><img src="docs/media/mobility.webp" width="100%" alt="圣托里尼的车辆、船只和飞机沿各自的路线行进"></a><br><b>车、船和飞机同步行进</b></td>
+    <td width="50%" align="center"><a href="docs/media/map-tools.webp"><img src="docs/media/map-tools.webp" width="100%" alt="在伦敦街区插旗、圈画重点，沿威斯敏斯特桥拖动终点查看直线距离"></a><br><b>地图测绘 · 标点、圈画、实时测距</b></td>
+    <td width="50%" align="center"><a href="docs/media/model-library.webp"><img src="docs/media/model-library.webp" width="100%" alt="切换五款车船飞机模型，导入伦敦双层巴士 GLB 文件并旋转预览"></a><br><b>多模型自由切换与导入</b></td>
   </tr>
 </table>
 
-<sub>动图经过剪辑，分层动画用于说明建图过程。</sub>
+<sub>动图经过剪辑。道路、建筑轮廓与地标细节取决于当地地图数据。 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></sub>
 
 [使用指南](docs/GUIDE.md) · [更新记录](CHANGELOG.md) · [来源](docs/SOURCES.md) · [Apache 2.0](LICENSE) · [品牌与权重](RIGHTS.md)
