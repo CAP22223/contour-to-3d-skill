@@ -80,7 +80,7 @@ function placeLabels(w,h){
   const pool=(left?list.slice(0,cut):list.slice(cut)).sort((a,b)=>a.y-b.y);
   const gap=small?39:compact?60:Math.max(67,Math.min(89,Math.ceil(27+.029*w)));
   const pad=small?22:compact?29:38;
-  const lanes=nameBounds||[132,137,h-164,h-91];
+  const lanes=document.body.classList.contains("inClass")?[small?72:105,small?68:85,h-(small?70:103),h-(small?70:103)]:nameBounds||[132,137,h-164,h-91];
   const top=Math.max(lanes[left?0:1]+pad,h*.16),bottom=lanes[left?2:3]-pad;
   if(bottom<top-1)continue;
   const capacity=Math.max(1,1+Math.floor((bottom-top)/gap));

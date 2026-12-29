@@ -108,6 +108,9 @@ partial class Admission {
  // Row spans exclude every inner ring. Ignore only single-pixel antialias at a shared shoreline.
  bool BodyDry(BlockPart b,List<Bitmap> layers){
     if(layers.Count==0)return noWater;
+    return FootprintDry(b,layers);
+ }
+ static bool FootprintDry(BlockPart b,List<Bitmap> layers){
     var q=b.Rings[0];int lo=65535,hi=0;
     for(int i=1;i<q.Length;i+=2){lo=Math.Min(lo,q[i]);hi=Math.Max(hi,q[i]);}
     var cuts=new List<double>();

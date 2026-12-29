@@ -46,6 +46,17 @@ function agentTool(op,args){
   return s
  }
  function dirty(){a.dirty();a.redraw();refresh()}
+ if(op==='shift'){
+   need(args.length===2&&!relocating&&!pick,'请提供独立物件编号与目标位置');
+   const q=items.find(it=>it.uid===num(x.replace(/^uid/,''),1,1e9));
+   need(q&&!q.hidden,'找不到该物件，或物件已隐藏');
+   const result=reposition(q,grid(uv(y)),true);
+   need(!result.why,result.why);a.stop();dirty();return {uid:q.uid,u:q.u,v:q.v}
+ }
+ if(op==='extras'){
+   need(args.length===1&&D.sandbox,'配景用于创意沙盘');
+   const visible=switcher(x);return {visible,changed:toggleExtras(visible)}
+ }
  if(['status', 'labels', 'objects', 'models'].includes(op))return describeMap();
  if(['locate', 'align'].includes(op))return alignModel();
  if(['measure', 'point', 'view', 'surface', 'flat'].includes(op))return mapView();

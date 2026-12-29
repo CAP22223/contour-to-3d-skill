@@ -9,6 +9,7 @@
 // @include tools/ink
 // @include tools/panel
 // @include models/import
+// @include models/finish
 // @include models/workbench
 // @include tools/ruler
 // @include tools/region
@@ -20,5 +21,6 @@
 // @include city/textures
 // @include city/layers
 // @include models/props
+// @include tools/classroom
 // @include core/annotations
 // @include core/start

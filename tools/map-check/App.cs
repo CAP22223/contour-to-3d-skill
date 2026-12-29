@@ -206,16 +206,103 @@ partial class Admission {
    Require(missing.Count==0,"ASK_FOR_MAPS - "+String.Join(", ",missing)+". Ask for matching evidence or explicit approval of a revised goal.");
    report["terrain"]="PASS";report["next_step"]="Ready only for the reviewed scope";
  }
+ // Optional reading aid for one uncalibrated drawing. No crop, correction or
+ // resampling of the original supplied to Board. Never enters the viewer.
+ // No recursive discovery. Ambiguous projects still require an explicit source.
+ static string GuideSource(string[] args){
+  Require(args.Length==2||args.Length==3,"-Board -Guide [image.jpg]");
+  if(args.Length==3)return Path.GetFullPath(args[2]);
+  var images=Directory.EnumerateFiles(Directory.GetCurrentDirectory())
+   .Where(x=>In(Path.GetExtension(x).ToLowerInvariant(),".jpg",".jpeg",".png",".webp",".bmp",".gif",".tif",".tiff",".heic",".pdf",".svg",".dem",".asc",".geotiff"))
+   .Take(2).ToArray();
+  Require(images.Length==1,"请指定唯一原图 -Board -Guide 原图.jpg。多图或测绘数据按配准与准入流程处理。");
+  return images[0];
+ }
+ static string GuideArgument(string path){
+  string root=Directory.GetCurrentDirectory().TrimEnd('\\')+"\\";
+  if(path.StartsWith(root,StringComparison.OrdinalIgnoreCase))path=".\\"+path.Substring(root.Length);
+  return "'"+Regex.Replace(path,@"['\u2018\u2019\u201a\u201b]","'$0")+"'";
+ }
+ static int BoardGuide(string[] args){
+  string file=GuideSource(args);
+  Require(File.Exists(file)&&In(Path.GetExtension(file).ToLowerInvariant(),".jpg",".jpeg",".png"),"Use one source JPEG or PNG.");
+  using(var src=Image.FromFile(file)){
+   Require(src.Width>=2&&src.Height>=2,"Image too small");
+   const int margin=34;
+   double ratio=Math.Min(2,1536.0/Math.Max(src.Width,src.Height));
+   int w=Math.Max(1,(int)Math.Round(src.Width*ratio)),h=Math.Max(1,(int)Math.Round(src.Height*ratio));
+   using(var b=new Bitmap(w+2*margin,h+2*margin))
+   using(var g=Graphics.FromImage(b))
+   using(var pen=new Pen(Color.FromArgb(98,27,85,154),1))
+   using(var font=new Font(FontFamily.GenericSansSerif,14,FontStyle.Bold,GraphicsUnit.Pixel))
+   using(var align=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center}){
+    g.Clear(Color.White);
+    g.InterpolationMode=System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+    g.DrawImage(src,new Rectangle(margin,margin,w,h),0,0,src.Width,src.Height,GraphicsUnit.Pixel);
+    pen.DashPattern=new float[]{4,6};
+    for(int i=0;i<=100;i+=5){
+     int x=margin+(int)Math.Round(i*(w-1)/100.0),y=margin+(int)Math.Round(i*(h-1)/100.0);
+     if(i%10==0){
+      if(w>=320||i%50==0){
+       g.DrawLine(pen,x,margin,x,margin+h-1);
+       foreach(int v in new[]{margin/2,h+margin+margin/2})g.DrawString(i.ToString(),font,Brushes.MidnightBlue,x,v,align);
+      }
+      if(h>=240||i%50==0){
+       g.DrawLine(pen,margin,y,margin+w-1,y);
+       foreach(int u in new[]{margin/2,w+margin+margin/2})g.DrawString(i.ToString(),font,Brushes.MidnightBlue,u,y,align);
+      }
+     }else{
+      if(w>=320)foreach(int v in new[]{margin-5,h+margin})g.DrawLine(Pens.SlateGray,x,v,x,v+4);
+      if(h>=240)foreach(int u in new[]{margin-5,w+margin})g.DrawLine(Pens.SlateGray,u,y,u+4,y);
+     }
+    }
+    var folder=Directory.CreateDirectory(".ct3-guides");
+    string guide=Path.Combine(folder.FullName,Guid.NewGuid().ToString("N")+".jpg");
+    using(var stream=new FileStream(guide,FileMode.CreateNew,FileAccess.Write))b.Save(stream,System.Drawing.Imaging.ImageFormat.Jpeg);
+    Console.WriteLine("Read once: "+guide);
+    Console.WriteLine("读图一次。左上 0 0，右下 100 100。下一次直接运行下行，只替换引号中的场景，用分号分隔。");
+    Console.WriteLine("& "+GuideArgument(Assembly.GetExecutingAssembly().Location)+" -Board '标题;草图 自动;按图填写' "+GuideArgument(file));
+    Console.WriteLine("水框 名 左 上 右 下｜桥 名 岸X Y 对岸X Y 宽｜主体 类型 名 X Y 宽｜一组 类型 名 宽 X Y X Y …（宽只写一次，之后全是坐标对）｜径线 - X Y X Y …｜沿路 名 X Y X Y …。直路只写两端，弯路加转折，桥写岸端。");
+   }
+  }
+  return 0;
+ }
  static int Main(string[] args){
   Console.OutputEncoding=utf8;System.Threading.Thread.CurrentThread.CurrentCulture=CultureInfo.InvariantCulture;
   try{
+            // Leave reviewed project admission and all legacy entry points intact.
+            if(args.Length>0&&String.Equals(args[0],"-Board",StringComparison.OrdinalIgnoreCase)){
+                if(args.Length>=2&&String.Equals(args[1],"-Guide",StringComparison.OrdinalIgnoreCase))return BoardGuide(args);
+                if(args.Length==2&&In(args[1].ToLowerInvariant(),"--help","-help","-h","/?","help")){
+                    Console.WriteLine("手绘图可先用 -Board -Guide [原图.jpg] 返回一张读图参考，实际建模仍使用原图。仅当前文件夹恰好一张图时可省略路径。");
+                    Console.WriteLine("主体 类型 名 X Y 宽；一组 类型 名 宽 X Y X Y …（同类 2–12 处）。教堂、城堡、灯塔、帆船可直接使用，帆船需水面。桥给两岸端点。");
+                    Console.WriteLine("map-check.exe -Board '标题;识图 自动;点 起点 12 80;点 终点 65 30;路经 - 12 80 12 30 65 30;行 访客 12 80 65 30 1 1 18 人 1.8' 原图.jpg [新目录]");
+                    Console.WriteLine("图上左上 0 0，右下 100 100。根据原图换坐标。一次命令内可组合以下内容，各段用分号分隔。");
+                    Console.WriteLine("识图 自动/平面/混合/地形。默认可编辑，课堂 开 才进入展示模式。标定工程用 -Board -Project，沿用原核验。");
+                    Console.WriteLine("点 名 X Y 只标地名。路经 名 X1 Y1 X2 Y2 ... 画路。行 名 起X 起Y 终X 终Y 路数 每路人数 秒数 人 尺寸 创建可播放行人。");
+                    Console.WriteLine("楼框/绿框/水框/场框/装饰 名 左 上 右 下。立面 门 名 左柱X Y 右柱X Y 金。桥 名 岸X Y 岸X Y 宽。名称省略用 -。");
+                    Console.WriteLine("普通单图读一次后直接生成，无需测试文件。核对退出码 0、READY、PASS、Delivery link 并带上局限。");
+                    return 0;
+                }
+                if(args.Length>1&&String.Equals(args[1],"-Project",StringComparison.OrdinalIgnoreCase))
+                    args=args.Skip(1).ToArray();
+                else return QuickPlan.Board(args);
+            }
+            if(args.Length>0&&String.Equals(args[0],"-Sheet",StringComparison.OrdinalIgnoreCase))return QuickPlan.Sheet(args);
+   if(args.Length>0&&String.Equals(args[0],"-Sketch",StringComparison.OrdinalIgnoreCase))return QuickPlan.Sketch(args);
+   if(args.Length>0&&String.Equals(args[0],"-Quick",StringComparison.OrdinalIgnoreCase))return QuickPlan.Run(args);
+   if(args.Length>0&&String.Equals(args[0],"-Sandbox",StringComparison.OrdinalIgnoreCase))return new Diagram().Run(args);
+   if(args.Length>0&&String.Equals(args[0],"-Concept",StringComparison.OrdinalIgnoreCase))return Concept(args);
    if(args.Length>0&&args[0]=="-RoofCandidates")return RoofCandidates(args);
    if(args.Length>0&&In(args[0],"-Place","-Drawing","-Overlay"))return new Atlas().Run(args);
    if(args.Length==3&&args[0]=="-Receipt")return Receipts.Read(Path.GetFullPath(args[1]),args[2]);
    if(args.Length>0&&(args[0]=="-Live"||args[0]=="-Put"||args[0]=="-Refine"))return Studio(args);
    var opt=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
    foreach(string a in args)if(a=="--help"||a=="/?"||a=="-Help"){
-     Console.WriteLine("map-check.exe -Place title [-Page en:Article] [-Need labels,roads,buildings,water] -OutputDirectory new-folder\nmap-check.exe -Drawing design.json | -Overlay registered.json -OutputDirectory new-folder\nmap-check.exe -Project project.json [-Review review.json] [-Build -OutputDirectory new-folder] [-KeepTextures]");return 0;}
+     Console.WriteLine("map-check.exe -Board 'Title;识图 自动|平面|地形|混合' image [new-folder] | -Board -Project project.json -Review review.json -Build -OutputDirectory new-folder");
+     Console.WriteLine("map-check.exe -Sheet 'title;optional labels' [image] [new-folder]   (one coloured floor plan; do not trace buildings by hand)");
+     Console.WriteLine("map-check.exe -Sketch 'plan' [image] [new-folder] | quick.ps1 'plan' [image] [new-folder] | map-check.exe -Quick request.json\nmap-check.exe -Sandbox scene.json [-Image plan.png] -OutputDirectory new-folder   (native editable conceptual viewer)");
+     Console.WriteLine("map-check.exe -Concept plan.png [-Preset plain|festival|expo] [-Layout layout.json] [-Title name] -OutputDirectory new-folder\nmap-check.exe -Place title [-Page en:Article] [-Need labels,roads,buildings,water] -OutputDirectory new-folder\nmap-check.exe -Drawing design.json | -Overlay registered.json -OutputDirectory new-folder\nmap-check.exe -Project project.json [-Review review.json] [-Build -OutputDirectory new-folder] [-KeepTextures]");return 0;}
    for(int i=0;i<args.Length;i++){
      string k=args[i].TrimStart('-').ToLowerInvariant();
      Require(In(k,"project","review","outputdirectory","build","keeptextures")&&!opt.ContainsKey(k),"Invalid option "+args[i]);

@@ -219,6 +219,7 @@ assets=setupAssets(api,persisted.custom);
  $('drawInk').onclick=()=>{let to=!ink.active();closePanels();if(to)ink.show(true);refresh()};
  $('mvProp').onclick=()=>{closePanels();stop();props.show(true)};
  $('mvSave').onclick=()=>{closePanels();$('mkSave').click()};
+ setupClassroom(api);
  $('mvObjects').onclick=()=>{closePanels();stop();travel.stop();manager.open()};
  function createObjects(){
  const panel=$('objectBox'),list=$('obList'),query=$('obQuery'),kind=$('obKind'),input=$('obName'),member=$('obMember'),work=$('obWork'),review=$('obReview');

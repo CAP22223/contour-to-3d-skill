@@ -1,3 +1,12 @@
+// Only procedural concept materials use this palette. Imported and surveyed assets retain their data.
+const modelTones=(()=>{
+ const style=D.sandbox?.paint;
+ if(!style||style==='原图')return null;
+ const tones={深蓝:'253c51',蓝:'40669a',青:'468f87',银:'cbd3ce',灰:'8496a1',白:'fff3d9',棕:'85593e',木:'c9986c',绿:'427b61',红:'d04e36',金:'d59e47',黄:'ffce68',橙:'d78442',紫:'795b96'};
+ if(style==='沙岩')Object.assign(tones,{白:'fff1cd',棕:'8e5034',灰:'ac8f78',银:'e2ceb0',深蓝:'484d58',绿:'768459',青:'428481'});
+ if(style==='暮色')Object.assign(tones,{白:'dfe0e5',银:'a3b4ca',灰:'6d7e99',绿:'2c6262',金:'ffbd69',深蓝:'1b2743',棕:'734752'});
+ return tones
+})();
 function buildForm(p,verts,tri,body){
  const pi=Math.PI,N=12;
  function stem(a,b,r,t,c){
@@ -6,7 +15,7 @@ function buildForm(p,verts,tri,body){
   body([a,b].map((o,j)=>Array.from({length:N},(_,i)=>o.map((d,k)=>d+(j?t:r)*(Math.cos(2*pi*i/N)*u[k]+Math.sin(2*pi*i/N)*v[k])))),c)
  }
  for(const spec of p.parts.split(';')){
-  const [op,...ss]=spec.split(' '),c=pigment[op.slice(1)],k=op[0],n=ss.map(Number),[x,y,z,w,d,h,g,l]=n;
+  const [op,...ss]=spec.split(' '),c=modelTones?.[op.slice(1)]||pigment[op.slice(1)],k=op[0],n=ss.map(Number),[x,y,z,w,d,h,g,l]=n;
   if(k==='B'){
    const a=(g||0)*pi/180,u=Math.cos(a),v=Math.sin(a),r=.08*Math.min(w,d,h);
    const ring=(sz,Z)=>{
@@ -79,6 +88,7 @@ function quickMesh(recipe){
   const u=a||b?[b/l,-a/l,0]:[1,0,0],t=[-h*u[1]/d,h*u[0]/d,(a*u[1]-b*u[0])/d];
   body([p,q].map(o=>Array.from({length:N},(_,i)=>o.map((x,j)=>x+r*(Math.cos(i*2*Math.PI/N)*u[j]+Math.sin(i*2*Math.PI/N)*t[j])))),c)
  }
+ const blooms=recipe.kit&&['树','林','花台'].includes(recipe.kit[0])?[]:null;
  function fruit(x,y,z,r,c,elong=1,N=6){
   // Compact bipyramid with a broad midsection. Its facets also read at thumbnail scale.
   const a=v.push([x,y,z-elong*r])-1,b=v.push([x,y,z+elong*r])-1;
@@ -88,6 +98,7 @@ function quickMesh(recipe){
   });
   const u=N<5?arc(0):arc(-.675,.74),t=N<5?u:arc(.675,.74),mid=N<5?u:arc(0);
   for(let i=0;i<N;i++){
+   if(i===0&&blooms&&N>=5)blooms.push([tris.length,a,mid[0],N]);
    const j=(i+1)%N;tri(a,u[j],u[i],c);tri(b,t[i],t[j],c);
    if(u!==t){tri(u[i],u[j],mid[j],c);tri(u[i],mid[j],mid[i],c);tri(mid[i],mid[j],t[j],c);tri(mid[i],t[j],t[i],c)}
   }
@@ -100,7 +111,9 @@ function quickMesh(recipe){
  }
  const grape=[['534082','69539f','493672','815cad','3f376c'],['a4bb45','bfd96a','8fb245','cedf76','80a748'],['a83f61','cb6378','923655','da7889','932740']][color];
  const pole='925d41',dark='294960',leafy='54874c';
- if(kind==='form')buildForm(sketch(recipe),v,tri,body);
+ if(kind==='form'){
+   if(!recipe.kit||!finishKit(recipe.kit,v,tri,body,box,rod,fruit))buildForm(sketch(recipe),v,tri,body)
+ }
  else if(kind==='dock'){
   const wood=[['d5a175','e5b789','bf8659'],['af7152','ca8663','995438'],['b8c6cf','d7dfe1','8397a7']][color];
   const n=amount*4+4,len=n*.62,start=-len/2;
@@ -172,7 +185,13 @@ function quickMesh(recipe){
  const span=Math.max(...hi.map((x,i)=>x-lo[i]));
  if(!Number.isFinite(span)||span<.0001)throw Error('模型尺寸无效。');
  for(const p of v)for(let k=0;k<3;k++)p[k]=(p[k]-(k===2?lo[k]:(hi[k]+lo[k])*.5))/span;
- return {v,tris,front:kind==='form',h:(hi[2]-lo[2])/span,foot:Math.max(hi[0]-lo[0],hi[1]-lo[1])/span,extent:size,notice:'参数模型 · '+tris.length+' 个三角面。'}
+ let paving;
+ if(typeof D!=='undefined'&&D.sandbox?.studio&&recipe.kit?.[0]==='屋'&&Array.isArray(recipe.kit?.[2]?.[0])){
+  const pts=recipe.kit[2][0];
+  if(pts.length>=3&&pts.length<=16&&pts.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n)&&Math.abs(n)<=.51)))
+    paving=pts.map(([x,y])=>[(x-(hi[0]+lo[0])*.5)/span,(y-(hi[1]+lo[1])*.5)/span])
+ }
+ return {v,tris,blooms,paving,frame:paving?[span,(hi[0]+lo[0])*.5,(hi[1]+lo[1])*.5]:null,kit:recipe.kit?.[0],front:kind==='form',h:(hi[2]-lo[2])/span,foot:Math.max(hi[0]-lo[0],hi[1]-lo[1])/span,extent:size,notice:'参数模型 · '+tris.length+' 个三角面。'}
 }
 function shapeView(cv){
  // Single static vertex buffer. Depth testing keeps individual boards and grapes distinct.

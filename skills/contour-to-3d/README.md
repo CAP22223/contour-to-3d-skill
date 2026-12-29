@@ -1,6 +1,8 @@
 # Windows x64 便携版
 
-双击 **地形工坊.exe**，也可在终端运行 .\terrain.exe --help。直接使用无需安装依赖，参见 [使用说明](workflow.md)。下方的 Python 安装命令仅供源码开发参考。推理使用随包的 CPU 运行库，训练需另行准备数据与框架。
+单张彩色手绘平面图做课堂沙盘时，Agent 直接按 SKILL.md 运行 map-check.exe -Sheet。以下为地形工坊说明。
+
+请先用外层 install.ps1 安装完整版。首次安装的四份原件可提前备好，见 [运行库来源](runtime-reference.md)。安装后可双击 **地形工坊.exe** 或运行 .\terrain.exe --help。下方 Python 安装命令仅供源码开发参考。
 
 # Contour to 3D · 等高线转交互地形
 

@@ -26,6 +26,7 @@ function mapCredit(k){
 }
 
 async function referenceTextures(){
+ if(D.sandbox?.material)choices.push({title:'沙盘设色',n:4,info:{note:'按设计地势与平面图着色，原图平铺可查看底图。'}});
  const refs=mapEvidence?.references||[],base=mapEvidence?.base_pixels;
  if(mapEvidence?.scene){
    const c=document.createElement('canvas'),f=Math.min(1,1250/Math.max(...D.size.map((v,i)=>base?.[i]||1024)));

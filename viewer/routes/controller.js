@@ -596,7 +596,7 @@ addEventListener('keydown',e=>{if(editNodes&&e.key==='Escape'){nodesOff();hint()
 
 // The water remains intact for boats. Test verified bridge outlines only on wet ground samples.
 const deckAt=(()=>{
- const rows=a.scene.deckData;if(!rows?.length)return ()=>false;
+ const rows=a.scene.deckData||D.sandbox?.decks;if(!rows?.length)return ()=>false;
  const epsilon=1.25;
  const sx=D.size[0]/65535,sy=D.size[1]/65535;
  const cells=new Map(),key=(x,y)=>Math.floor(x/2048)+32*Math.floor(y/2048);

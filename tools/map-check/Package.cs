@@ -167,7 +167,7 @@ partial class Admission {
     if(pregridded){
       string grid=Path.Combine(here,"terrain-grid.exe");
       if(File.Exists(grid)){
-        Require(Hash(grid)=="4A053461BCF49D2ADCEB15CD6CE16FF2A0C90B62ED59A9D79001AB8F45EC00CB","The supplied grid renderer has changed. Verify the release package.");
+        Require(Hash(grid)=="BD04B292F80B9E6DAF9E2F11F0172B71EB71D84602189BFD25647E35DA63CCB6","The supplied grid renderer has changed. Verify the release package.");
         exe=grid;
       }
       gridEngine=Path.GetFileName(exe);

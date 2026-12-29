@@ -94,10 +94,12 @@ const depthPass=(()=>{
     }else for(let i=j*W+p,last=j*W+x1;i<last;i++,h+=zx)put(i,h,C,id);
    }
  }
+// @include render/studio-roofs
  function house(h,coat,col,detail){
    if(landmarks.skips(h))return;
    const sh=h.shell,top=(sh.top-center)*k+h.z*relief;
    const id=hits.push(['roof',0,0,0,h.host||h,h.geo])-1;
+   if(D.sandbox?.studio&&sh&&!h.host){studioHouse(h,id,top);return}
    const r=palette(col),edge=mix(r,-1,.55),trim=detail&&F>1.14;
    const facade=detail&&h.z*G*ce>13;
    const levels=facade?Math.min(18,Math.floor(h.z/3.05),Math.max(1,Math.floor(h.z*G*ce/4))):0;
@@ -195,16 +197,19 @@ const depthPass=(()=>{
    }
    const f={points,edges};grounds.set(m,f);return f
  }
+// @include render/kit-lod
  function unit(a,m,obj,loc,hit,focus){
    if(!on)return false;
    const p=loc.p,dim=obj.m,angle=obj.angle*rad,co=Math.cos(angle),si=Math.sin(angle);
    const grounded=obj.env==='fixed'||obj.id>=5&&obj.env==='land'&&obj.speed===0;
    const pitch=grounded?0:loc.tilt,ct=Math.cos(pitch),st=Math.sin(pitch);
-   let px=OX+(p[0]*cs-p[1]*sn)*F,py=OY+((p[0]*sn+p[1]*cs)*se-(p[2]-center)*k)*G,box=Math.max(10,dim*F*1.6);
+   let px=OX+(p[0]*cs-p[1]*sn)*F,py=OY+((p[0]*sn+p[1]*cs)*se-(p[2]-center)*k*ce)*G,box=Math.max(10,dim*F*1.6);
    if(px< -box||py< -box||px>W+box||py>H+box)return true;
    if(!a.scene.visibleAt(p,dim))return true;
    if(!m)m=stock(obj.id);
    let anchor=(p[2]-center)*k;
+   const fixedKit=grounded&&D.sandbox?.studio&&!fleetMode&&m.front&&m.kit&&m.kit!=='轨'&&!m.tex;
+   if(fixedKit&&slow&&!focus&&dim*F<235&&quickUnit(m,obj,p,hit,co,si,dim))return true;
    const local=m.v.map(([x,y,z])=>{
      if(m.front)y=-y;
      const s=ct*x-st*z,rx=(s*co+y*si)*dim,ry=(s*si-y*co)*dim;
@@ -213,7 +218,8 @@ const depthPass=(()=>{
    function sample(x,y){
      return (a.point(clamp((x/D.size[0]+.5)*(a.nx-1),0,a.nx-1),clamp((y/D.size[1]+.5)*(a.ny-1),0,a.ny-1))[2]-center)*k
    }
-   const contact=grounded?feet(m):null;
+   const track=m.kit==='轨'&&grounded;
+   const contact=grounded&&!track?feet(m):null;
    if(contact){
      if(contact.points.length)anchor=-Infinity;
      for(const i of contact.points)anchor=Math.max(anchor,sample(local[i][0],local[i][1]));
@@ -222,8 +228,10 @@ const depthPass=(()=>{
        for(let s=1;s<n;s++)anchor=Math.max(anchor,sample(u[0]+(v[0]-u[0])*s/n,u[1]+(v[1]-u[1])*s/n))
      }
    }
+   const base=fixedKit?{m,x:p[0],y:p[1],z:p[2],dim,angle:obj.angle,c:center,k,h:anchor,skirt:[],drop:0}:null;
+   if(base)groundBases.set(obj,base);
    const project=(x,y,z)=>[OX+(x*cs-y*sn)*F,OY+((x*sn+y*cs)*se-z*ce)*G,z];
-   const vertices=local.map(([x,y,z])=>project(x,y,anchor+z));
+   const vertices=local.map(([x,y,z])=>project(x,y,(track?sample(x,y):anchor)+z));
    const id=(fleetMode?riders:hits).push(hit)-1,paint=obj.tint&&pigment[obj.tint]?palette(pigment[obj.tint]):null;
    if(contact&&contact.edges.length){
     // Vertical plinths follow the foot perimeter only. No solid slab across an open portico.
@@ -234,6 +242,14 @@ const depthPass=(()=>{
       for(let t=1;t<=n;t++){
        const x=u[0]+(v[0]-u[0])*t/n,y=u[1]+(v[1]-u[1])*t/n;
        const vt=project(x,y,anchor),bt=project(x,y,sample(x,y)-.035);
+       if(base){
+         const drop=anchor-Math.min(bp[2],bt[2]);
+         if(drop>.035001){
+           base.drop=Math.max(base.drop,drop);
+           const f=(t-1)/n;
+           base.skirt.push(u[0]+(v[0]-u[0])*f,u[1]+(v[1]-u[1])*f,bp[2],x,y,bt[2])
+         }
+       }
        tri(vp,bp,bt,under,id);tri(vp,bt,vt,under,id);vp=vt;bp=bt
       }
     }

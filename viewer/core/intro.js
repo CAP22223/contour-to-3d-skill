@@ -18,11 +18,11 @@ function surfaces(make,drop){
  }
 }
 document.title=D.title+' | 3D';
-txt('name',D.title);txt('sub',D.english);txt('tag',D.mode==='dem'?'CONTOUR TO 3D   /   DEM':'CONTOUR TO 3D   /   LINES');
+txt('name',D.title);txt('sub',D.english);txt('tag',D.sandbox?'CONTOUR TO 3D   /   SANDBOX':D.mode==='dem'?'CONTOUR TO 3D   /   DEM':'CONTOUR TO 3D   /   LINES');
 txt('elev',Math.round(min).toLocaleString()+' – '+Math.round(max).toLocaleString()+' m');
 const bodyNames={sea:'海面',lake:'湖面',river:'水面'};
 txt('water',D.water.map(w=>bodyNames[w.kind]+' '+w.level_m+' m').join('　'));
-txt('byline',D.mode==='dem'?'高程网格　/　拖动旋转，滚轮缩放':'等高线插值估算　/　拖动旋转，滚轮缩放');
+txt('byline',D.sandbox?'概念尺度　/　拖动旋转，滚轮缩放':D.mode==='dem'?'高程网格　/　拖动旋转，滚轮缩放':'等高线插值估算　/　拖动旋转，滚轮缩放');
 $('ex').value=height;
 let caption='';
 if(D.surface){
@@ -44,9 +44,10 @@ const pins=D.labels.map((o,j)=>{
  return b
 });
 if(introProfile.customTexture&&D.original&&D.textureName)document.querySelector('[data-kind="0"]').textContent=D.textureName;
+if(D.sandbox?.paper){btns[0].dataset.kind='4';btns[0].textContent='沙盘设色'}
 const elem=(type,body)=>{let e=document.createElement(type);e.textContent=body;return e};
 const panel=$('detail');
-panel.appendChild(elem('p',D.mode==='dem'?'高程来自输入的数字高程网格。':introProfile.interpolation));
+panel.appendChild(elem('p',D.sandbox?'概念沙盘。比例、地势、水陆、标注和行程均按设计参数模拟，仅用于演示。':D.mode==='dem'?'高程来自输入的数字高程网格。':introProfile.interpolation));
 panel.appendChild(elem('p','地面范围 '+D.size.map(n=>(n/1000).toFixed(2)).join(' × ')+' km。模型网格 '+introProfile.grid.slice().reverse().join(' × ')+'。等高线间距 '+D.step+' m。高程倍率仅影响显示，侧面厚度仅为示意。'));
 if(D.labels.length)panel.appendChild(elem('p','地名按原图位置标注。屏幕较小时优先展示靠前的地点。'+D.labels.map(p=>p.name+(p.local?' / '+p.local:'')).join('　·　')));
 if(D.water.length)panel.appendChild(elem('p','水面高度由掩膜单独指定，水色只用于区分岸线，不能用来读取水深。'));

@@ -19,6 +19,27 @@ function assemble(edition) {
   }
   return expand('app');
 }
+// Keep generated viewer assets byte-identical to the two 2.2 preview packages.
+// Fail visibly on an unexpected compiler output. These anchors are versioned.
+function finishPage(page,edition) {
+  function once(a,b) {
+    const pos=page.indexOf(a);
+    if(pos<0 || page.indexOf(a,pos+1)!==-1) throw Error('Unexpected 2.2 viewer anchor: '+a);
+    page=page.slice(0,pos)+b+page.slice(pos+a.length);
+  }
+  // Flush the recoverable draft before triggering a browser download.
+  once("t.click();setTimeout(()=>URL.revokeObjectURL(n),3e4);C=false;B();z(\"已请求下载。","B();t.click();setTimeout(()=>URL.revokeObjectURL(n),3e4);z(\"已请求下载。");
+  once("function gt(){S=P=_();C=false;dt()}addEventListener(\"pagehide\"","addEventListener(\"pagehide\"");
+  once("setTimeout(mt,0);O=nt;B=gt;e.progress=","setTimeout(mt,0);O=nt;B=ht;e.progress=");
+  if(edition==='full') {
+    const detail=read('kitDetail.js').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('//')).join('\n');
+    const marker="function finishKit(t,e,n,i,o,s,r){";
+    once(marker,detail+'\n'+marker);
+    once("if(a===\"树\"||a===\"林\"){","if((a===\"树\"||a===\"林\")&&(c===\"cypress\"||c===\"broad\"))return planCypress45(a===\"林\",c,x,r);if(a===\"树\"||a===\"林\"){");
+    once("if(c[3]===\"dome\"||c[3]===\"wave\")return finishPavilion22(xt,wt,c[3],M,i,s);","if(c[3]===\"dome\"||c[3]===\"wave\")return finishPavilion22(xt,wt,c[3],M,i,s);if([\"plan-stone\",\"plan-residence\",\"plan-hall\",\"plan-academic\"].includes(c[3])&&planFacade45(xt,wt,c[3],l,M,i))return true;");
+  }
+  return page;
+}
 async function compile(edition) {
   let code=assemble(edition);
   const opt={compress:false,mangle:{toplevel:false},format:{comments:false,inline_script:true}};
@@ -30,7 +51,7 @@ async function compile(edition) {
   const icon=edition==='lite' ? path.join(root,'skills/contour-to-3d-lite/assets/icon.png') : path.join(__dirname,'icon.png');
   const page=read('shell.html').replace(/\<style>([\s\S]*?)<\/style>/g,(_,s)=>'<style>'+s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/\s+/g,' ').replace(/\s*([{};,])\s*/g,'$1')+'</style>')
     .replace('{{ICON}}',()=>fs.readFileSync(icon).toString('base64')).replace('{{JS}}',()=>js);
-  return page;
+  return finishPage(page,edition);
 }
 async function main(){
   for(const edition of ['full','lite']){

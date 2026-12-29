@@ -61,7 +61,14 @@ function setupScene(a,stored){
   ['#879caf','#9cacba','#a4b2bd','#94a9ba','#b0b7be','#8297a9'],
   ['#768692','#788a9c','#697d8c'],['#94a8ae','#8fa2b7','#889ea7'],['#a77d69','#9d806d','#8093a1']
  ];
- const stone=['#9aa7b2','#b7c2c8','#d1d5d6','#e7e7df','#fff9ea'];
+ const skin=D.sandbox?.paint;
+ if(D.sandbox?.material){
+   const tone=skin==='暮色'?['#465974','#58798a','#62788d','#ad795c','#34495d','#4e6381']:
+     skin==='沙岩'?['#d59e7b','#b97a59','#ae6950','#87614d','#cb8860','#e6c79c']:
+     ['#637b86','#617688','#78918a','#9a715d','#b77d5c','#597181'];
+   for(let k=0;k<4;k++)swatches[k]=[tone[k],tone[(k+1)%6],tone[(k+2)%6],tone[k],tone[(k+3)%6]]
+ }
+ const stone=skin==='暮色'?['#465578','#6c7690','#8e9bb1','#bfc4d1','#e0dfda']:['#9aa7b2','#b7c2c8','#d1d5d6','#e7e7df','#fff9ea'];
  const sand=['#988a72','#b9a892','#d8c8ac','#ede1c8','#fff3d9'];
  function drawBody(g,h,cs,sn,se,lift,xref,yref,base,detail,preview=false,terrainLift=lift){
    g.lineJoin='round';g.setLineDash([]);
@@ -127,6 +134,21 @@ function setupScene(a,stored){
    for(const f of bd.footprints)footprints.push(strip(f,0));
    if(surfaceCount!==0&&surfaceCount!==footprints.length)throw Error('楼体数量与来源不符');
    for(let i=0;i<surfaceCount;i++)makeShell(i,bd.masses[i]);
+   // Only a labelled, unambiguous single loop may take a landmark roof.
+   // Retain the footprint object for layer visibility, selection and source checks.
+   if(D.sandbox?.studio&&Array.isArray(D.sandbox.caps))for(const [index,role]of D.sandbox.caps.slice(0,5)){
+     const h=houses[index],q=h?.shell;
+     if(!q||q.loops.length!==1||q.loops[0].length>16||!['wave','dome'].includes(role))continue;
+     const dim=Math.max(h.w,h.d),H0=h.z/dim;
+     if(dim<1||H0<.04||H0>.6)continue;
+     const ring=q.loops[0].map(([x,y])=>[(x-q.cx)/dim,(y-q.cy)/dim]);
+     try{
+       const mesh=quickMesh({kind:'form',name:'展馆',size:dim,site:'land',parts:'B木 0 0 1 8 7 2',kit:['屋','蓝',[ring,H0,false,role]]});
+       if(!mesh.frame)continue;
+       const [span,x,y]=mesh.frame;
+       h.facility={mesh,settings:{m:dim*span,env:'fixed',id:5,angle:0},loc:{p:[q.cx+x*dim,q.cy+y*dim,q.top]}}
+     }catch(_){/* Keep the validated base polygon when a custom roof cannot fit. */}
+   }
    for(const q of bd.sites){
      const [fid,x,z,theta,w,d]=q;
      if(!footprints[fid]||!validPoint(x)||!validPoint(z)||!Number.isFinite(theta)||!validPoint(w)||!validPoint(d)||w<5||d<5)throw Error('房屋位置无效');
@@ -152,7 +174,7 @@ function setupScene(a,stored){
  const airports=sites.filter(t=>t.id==='airport'),stations=sites.filter(t=>t.id==='station');
  const names=[num?'道路':'',houses.length?'建筑':'',airports.length?'机场':'',stations.length?'车站':''].filter(Boolean);
  {
-   const mapped=!!(names.length||src.references?.length);
+   const mapped=!!(names.length||src.references?.length||D.sandbox?.material);
    $('openScene').hidden=!mapped;quick.dataset.mapped=mapped?'1':'0';
    txt('layerList','图层');$('openScene').title=(names.join(' · ')||'地图')+' · 图层和来源';quick.hidden=false;
    $('qVisit').hidden=!houseAnchor;
@@ -260,7 +282,7 @@ function setupScene(a,stored){
  }
  function fillMaps(){
    if(options.length||!choices.length)return;
-   textureBtn('原底图',D.original?0:initial,'使用主图。可切换同范围的辅助地图核对位置。');
+   if(!D.sandbox?.paper)textureBtn('原底图',D.original?0:initial,'使用主图。可切换同范围的辅助地图核对位置。');
    for(const q of choices)textureBtn(q.title.split(' · ')[0],q.n,q.info.note);
    $('mapSwitchBox').hidden=false
  }
@@ -277,11 +299,12 @@ function setupScene(a,stored){
    for(const q of options){q.b.classList.toggle('chosen',q.n===kind);if(q.n===kind)txt('switchStatus',q.detail)}
    if(!options.some(x=>x.n===kind))txt('switchStatus','选一张底图进行比对。')
  }
- txt('scNote',initIssue||[num?'黑线沿来源中心线，宽度为示意。':'',surfaceCount?'按建筑轮廓保留内院。缺失高度按层数或建筑类型估算，门窗和屋顶为示意。':houses.length?'远看抽样显示，近看按轮廓放置。外形与高度为示意。':'',!stations.length?'无已核实车站，未添加。':'',!airports.length?'无已核实机场。':''].join(''));
+ txt('scNote',initIssue||(D.sandbox?'概念沙盘的地势、建筑位置及高度均为示意。':[num?'黑线沿来源中心线，宽度为示意。':'',surfaceCount?'按建筑轮廓保留内院。缺失高度按层数或建筑类型估算，门窗和屋顶为示意。':houses.length?'远看抽样显示，近看按轮廓放置。外形与高度为示意。':'',!stations.length?'无已核实车站，未添加。':'',!airports.length?'无已核实机场。':''].join('')));
  $('scSources').onclick=()=>{$('about').click();document.getElementById('sceneProof')?.scrollIntoView({block:'start'})};$('scClose').onclick=()=>show(false);
  function show(on){side.hidden=!on;if(on){a.stop();sync()}}
  function info(){
-  const box=elem('section','');box.className='scData';box.id='sceneProof';box.append(elem('b','地图核对记录'));
+  const box=elem('section','');box.className='scData';box.id='sceneProof';box.append(elem('b',D.sandbox?'沙盘图层':'地图核对记录'));
+  if(D.sandbox){box.append(elem('p','概念轮廓 '+surfaceCount+' 处。图上尺寸为设计参数。'));panel.prepend(box);return}
   box.append(elem('p','道路 '+num.toLocaleString()+' 段，'+(surfaceCount?'来源建筑 '+featureCount.toLocaleString()+' 处，楼体 '+houses.length.toLocaleString()+' 块，保留 '+bd.masses.reduce((n,m)=>n+m[4].length,0)+' 个内院。':'建筑轮廓 '+footprints.length.toLocaleString()+' 处，其中 '+houses.length.toLocaleString()+' 处符合模型放置条件。')+'机场 '+airports.length+' 处，跑道 '+(fac.runways?.length||0)+' 条，车站 '+stations.length+' 处，轨道 '+(fac.rail?.length||0)+' 段。'));
   box.append(elem('p','空缺表示没有可用的已核验图层。远景图标做了放大，建筑造型和高度未经实测，黑线宽度不表示道路实际宽度。'));
   if(src.registration!=null)box.append(elem('p','图层配准核对上限 '+(+src.registration).toFixed(2)+' 主图像素。该值不等于实地定位精度。'));
@@ -561,6 +584,43 @@ function setupScene(a,stored){
   }
   return hit&&['roof',x,y,0,hit,hit.geo]
  }
+ // Cast only on the illustration. Never shadow an orthophoto or a hidden layer.
+ const shadeMap=new WeakMap(),sceneAPI=a;
+ function lots(g,todo,xx,yy,f,fast){
+   if(!D.sandbox?.studio||relief<.3||todo.length>650||!todo.length)return;
+   const base=new Path2D(),shade=new Path2D();let n=0;
+   function ring(path,list){
+     for(let i=0;i<list.length;i++){
+       let p=list[i],x=xx(p),y=yy(p);
+       i?path.lineTo(x,y):path.moveTo(x,y)
+     }
+     path.closePath()
+   }
+   for(const entry of todo){
+     const h=entry[2],s=h.shell;if(!s||h.radius*f<5||landmarks.skips(h))continue;
+     if((n+=s.loops[0].length)>7800)break;
+     let cast=shadeMap.get(h);
+     if(!cast){
+        cast=s.loops.map(loop=>loop.map(p=>{
+          const u=clamp(.5+(p[0]+h.z*.53)/W,0,1),v=clamp(.5+(p[1]+h.z*.63)/H,0,1);
+          return toGeo(u*ratio,v*ratio)
+        }));
+        shadeMap.set(h,cast)
+     }
+     for(const line of cast)ring(shade,line);
+     if(!fast)for(const line of s.loops)ring(base,line)
+   }
+   g.save();g.lineJoin='round';
+   if(!fast){
+     let w=clamp(f*Math.min(W,H)*.006,1.6,24);
+     g.lineWidth=w*2;g.strokeStyle='rgba(70,69,35,.12)';g.stroke(base);
+     g.lineWidth=w*1.38;g.strokeStyle='rgba(238,210,168,.81)';g.stroke(base);
+     g.lineWidth=w*.75;g.strokeStyle='rgba(77,66,45,.28)';g.stroke(base)
+   }
+   g.fillStyle='rgba(20,43,47,.27)';g.fill(shade);
+   if(!fast){g.lineWidth=1.25;g.strokeStyle='rgba(40,56,36,.12)';g.stroke(shade)}
+   g.restore()
+ }
  function draw(g,cam,paint){
   roofs=null;
   cancel();metric.version=ticket;metric.jobs=metric.painted=0;
@@ -608,13 +668,17 @@ function setupScene(a,stored){
    let visibleCount=0;
    for(const item of todo)if(visibleAt(item[2].geo,.3*item[2].z))todo[visibleCount++]=item;
    todo.length=visibleCount;
+   lots(g,todo,xx,yy,f,lite);
    todo.sort((l,r)=>l[0]-r[0]);
    for(const [y,x,h]of todo){
      if(h.shell){
        if(depthPass.active()){
           if(landmarks.skips(h))continue;
           const sh=h.shell,col=swatches[sh.k]||swatches[0];
-          depthPass.house(h,sh.k===1?sand:stone,col[h.fid%col.length],detail)
+          if(h.facility&&f*h.radius>6){
+            const t=h.facility;
+            depthPass.unit(sceneAPI,t.mesh,t.settings,t.loc,['roof',x,y,0,h,h.geo])
+          }else depthPass.house(h,sh.k===1?sand:stone,col[h.fid%col.length],detail)
        }else drawBody(g,h,cs,sn,se,ce*f*relief,xref,yref,center,detail,false,ex);
        totals.houses++;continue
      }

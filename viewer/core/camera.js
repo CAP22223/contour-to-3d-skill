@@ -4,6 +4,28 @@ const pinAt=D.labels.map(o=>(Math.round(o.y*(D.shape[0]-1))*D.shape[1]+Math.roun
 const sampled=new Set(pinAt);
 for(const p of [...coords,...trace])for(const [i,wt] of p.indices)sampled.add(i*5);
 const keyPoints=Array.from(sampled);
+const attached=D.labels.map((q,i)=>q.item?[i,q.item,q.x,q.y]:null).filter(Boolean);
+function syncSketchLabels(items){
+ let change=false;
+ for(const [i,uid,x,y] of attached){
+   const q=items.find(p=>p.uid===uid),l=D.labels[i],o=l.pinOffset;
+   let u=q?q.u:x,v=q?q.v:y;
+   if(q&&o){
+     const a=(q.angle-o[2])*rad,c=Math.cos(a),s=Math.sin(a),k=q.m/o[3];
+     u=clamp(u+(o[0]*c-o[1]*s)*k/D.size[0],0,1);
+     v=clamp(v+(o[0]*s+o[1]*c)*k/D.size[1],0,1)
+   }
+   if(l.x===u&&l.y===v)continue;
+   l.x=u;l.y=v;coords[i].indices=triangleAt(l);
+   pinAt[i]=5*(Math.round(v*(D.shape[0]-1))*D.shape[1]+Math.round(u*(D.shape[1]-1)));
+   change=true
+ }
+ if(change){
+   sampled.clear();for(const i of pinAt)sampled.add(i);
+   for(const p of [...coords,...trace])for(const [j] of p.indices)sampled.add(j*5);
+   keyPoints.length=0;for(const j of sampled)keyPoints.push(j)
+ }
+}
 // A viewport change may reframe the scene. Pose, labels and relief never set the zoom.
 let viewUnits=1,urbanView=false;
 let hurry=0,redrawTimer=0;
@@ -62,10 +84,12 @@ function fitViewport(){
  const diagonal=Math.hypot(D.size[0],D.size[1]);
  const thickness=(max-min)*D.exag+.055*span;
  const vertical=Math.hypot(diagonal,thickness);
- viewUnits=Math.min((narrow?.86:(D.labels.length?(urbanView?.795:.66):.88))*w/diagonal,(narrow?.61:urbanView?1.12:.90)*h/vertical);
+ viewUnits=Math.min((narrow?.86:(D.labels.length?(urbanView?.795:D.sandbox?.fine?.768:.66):.88))*w/diagonal,(narrow?.61:urbanView?1.12:D.sandbox?.fine?1.045:.90)*h/vertical);
 }
 let savedPan=[0,0];
 function display(){
+ if(attached.length)syncSketchLabels(annotations.assets.boundItems());
+ if(D.sandbox?.paper&&kind===0&&!flat)kind=initial;
  tuneOrbit();
  const A=Y*rad,F=E*rad,c=Math.cos(A),s=Math.sin(A),ce=Math.cos(F),se=Math.sin(F);
  const norm=span*2+(max-min)*height;
@@ -109,7 +133,7 @@ function frame(t){
  if(transition){
   const tr=transition,j=clamp((t-tr.start)/780,0,1),k=j*j*(3-2*j);
   [Y,E,relief,ox,oy]=tr.from.map((a,i)=>a+(tr.to[i]-a)*k);
-  if(j>=1)transition=null;
+  if(j>=1){if(tr.showPaper&&flat)kind=0;transition=null}
  }else if(spin)Y=(Y+Math.min(90,t-prior)*.013)%360;
  if(unitView)centerUnit(t);prior=t;display();if(spin||transition)refresh()
 }
@@ -136,8 +160,9 @@ let before;
 $('morph').onclick=()=>{
  if(transition)return;
  stop();focus=-1;Y=((Y%360+540)%360)-180;
- if(!flat){before=[Y,E,1,ox,oy,kind];kind=D.original?0:2}else kind=before[5];
+ if(!flat){before=[Y,E,1,ox,oy,kind];if(!D.sandbox?.paper)kind=D.original?0:2}else kind=before[5];
  transition={start:performance.now(),from:[Y,E,relief,ox,oy],to:flat?before.slice(0,5):[0,90,0,0,0]};
+ if(!flat&&D.sandbox?.paper)transition.showPaper=true;
  flat=!flat;markFlat();refresh()
 };
 $('ex').oninput=e=>{wake();height=+e.target.value;refresh()};

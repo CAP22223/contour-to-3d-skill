@@ -67,7 +67,13 @@ function paint(g,c,s,x,y,t,r,tilt,low=false){
      g.beginPath();g.ellipse(u,v,Math.min(14,r*.25),Math.min(5,r*.1),0,0,Math.PI*2);g.fillStyle='#14294039';g.fill()
     }
    }else if(!air){
-    g.beginPath();g.ellipse(x,y+1,foot*.54,foot*.22,0,0,Math.PI*2);g.fillStyle='#14294036';g.fill()
+    if(D.sandbox?.material&&foot>6&&!(animate||moving())){
+     const radius=foot*.7,h=radius*clamp(c.se,.26,1);
+     g.save();g.translate(x+foot*.085,y+1);g.scale(radius,h);
+     const fog=g.createRadialGradient(0,0,.16,0,0,1);
+     fog.addColorStop(0,'#1724336a');fog.addColorStop(.65,'#15273939');fog.addColorStop(1,'#17243300');
+     g.fillStyle=fog;g.fillRect(-1,-1,2,2);g.restore()
+    }else{g.beginPath();g.ellipse(x,y+1,foot*.54,foot*.22,0,0,Math.PI*2);g.fillStyle='#14294036';g.fill()}
    }
    if(highlight){
     g.beginPath();g.ellipse(x,y,Math.max(19,foot*.68),Math.max(7,foot*.31),0,0,Math.PI*2);g.strokeStyle='#1467efe0';g.lineWidth=1.9;g.stroke()
@@ -184,6 +190,7 @@ function paint(g,c,s,x,y,t,r,tilt,low=false){
       const m=meshes.get(q.id),v=!!m&&moving()&&!m.front&&m.low&&q.env!=='fixed'?m.low:m;
       const anchor=[j,...a.proj(f.p),Math.min(112,Math.max(6,q.m*c.f*.52)),q,f.p];
       if(m||q.id<5){
+        if(v?.kit)groundShadow(g,c,v,q,a.proj(f.p));
         depthPass.unit(a,v,q,f,anchor,j===selected&&!ui.hidden);
         hits.push(anchor);continue
       }
@@ -488,11 +495,9 @@ function stockShape(raw,madeMesh){
    q.x=pt[0];q.z=pt[1];h[5]=a.point(...pt)
   }else{
    if(items[j]!==q||a.travel.usesItem(q.uid))return endLook();
-   const why=typeof checkBuild==='function'&&checkBuild(q.id,pt);
-   if(why)return fail(why);
-   const test=a.travel.locate(q,...pt,true);
+   const test=reposition(q,pt);
    if(test.why)return fail(test.why);
-   q.u=pt[0]/(a.nx-1);q.v=pt[1]/(a.ny-1);h[5]=test.p
+   h[5]=test.p
   }
   a.dirty();movingHere(false);a.stop();look(h);txt('umTip','已移位 · 可另存网页保留修改。');a.redraw();refresh()
  }
@@ -514,7 +519,33 @@ function stockShape(raw,madeMesh){
  let down,lastTap,timer;
  function cancel(){down=lastTap=null;clearTimeout(timer)}
  function allow(){
-  return !pick&&!transition&&!a.stage.classList.contains('picking')&&!document.body.matches('.inking,.propPick,.penLock,.editingNodes')&&!$('info').open
+  return !pick&&!transition&&!document.body.classList.contains("inClass")&&!a.stage.classList.contains('picking')&&!document.body.matches('.inking,.propPick,.penLock,.editingNodes')&&!$('info').open
+ }
+ function toggleExtras(show){
+   const targets=items.filter(q=>q.decoration&&!q.locked&&!a.travel.usesItem(q.uid)&&!!q.hidden===show);
+   targets.forEach(q=>q.hidden=!show);
+   if(targets.length){a.dirty();a.redraw();refresh()}
+   return targets.length
+ }
+ function reposition(q,pt,simple=false){
+   if(!pt||!items.includes(q)||q.locked||a.travel.usesItem(q.uid))return {why:'该物件已锁定或在使用中。'};
+   if(simple&&D.sandbox){
+     if(meshes.get(q.id)?.kit==='轨')return {why:'轨道是固定的。'};
+     if(q.env==='fixed'){
+       const land=a.travel.locate({...initial(0),grade:90},...pt,true);
+       if(land.why)return {why:land.why.replace("车辆","地面物件")};
+       const u=pt[0]/(a.nx-1),v=pt[1]/(a.ny-1),w=D.size[0],h=D.size[1];
+       if(Math.min(u*w,(1-u)*w,v*h,(1-v)*h)<.22*q.m)return {why:'位置过于靠近边缘。'};
+       const taken=items.some(k=>k!==q&&!k.hidden&&k.env==="fixed"&&meshes.get(k.id)?.kit!=="轨"&&
+          Math.hypot((u-k.u)*w,(v-k.v)*h)<.24*(k.m+q.m));
+       if(taken)return {why:'这里已有其他物件。'}
+     }
+   }
+   const why=typeof checkBuild==='function'&&checkBuild(q.id,pt);
+   if(why)return {why};
+   const test=a.travel.locate(q,...pt,true);
+   if(!test.why){q.u=pt[0]/(a.nx-1);q.v=pt[1]/(a.ny-1)}
+   return test
  }
  function modelAt(e){
   const near=depthPass.at(e.clientX,e.clientY);
@@ -576,7 +607,7 @@ function stockShape(raw,madeMesh){
    if(empty){for(const [id,s]of pack.stock)lib.get(id).settings=s;select(pack.active)}
    else sync()
  }
- return {areaBox:()=>a.region?.read(),seedSurvey,actorMesh:(id,lite)=>{const m=meshes.get(id);return lite&&m?.low?m.low:m},rollback:assetRollback,selectedId:()=>current()?.uid,look,endLook,cameraLabel,show,draw,drawOne,fleet,scenery,spec,idName,snapshot,files,cost,install,edit:j=>{show(true);select(items[j].id,j)},count:()=>items.length,heading:()=>value.angle}
+ return {modelAt,reposition,toggleExtras,boundItems:()=>items,areaBox:()=>a.region?.read(),seedSurvey,actorMesh:(id,lite)=>{const m=meshes.get(id);return lite&&m?.low?m.low:m},rollback:assetRollback,selectedId:()=>current()?.uid,look,endLook,cameraLabel,show,draw,drawOne,fleet,scenery,spec,idName,snapshot,files,cost,install,edit:j=>{show(true);select(items[j].id,j)},count:()=>items.length,heading:()=>value.angle}
 }
 
 // Normalised ground geometry uses the same projection and scale as the terrain.

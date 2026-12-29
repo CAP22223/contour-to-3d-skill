@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dbe8df">
+<title>场地 · 3D 沙盘</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="scene" aria-label="场地三维沙盘，可拖动旋转查看"></canvas>
+  <div id="tags" class="tags" aria-live="off"></div>
+
+  <header class="brand glass">
+    <div class="brand-mark" aria-hidden="true">
+      <span class="bm-sun"></span>
+      <span class="bm-stage"></span>
+    </div>
+    <div class="brand-copy">
+      <div class="eyebrow">CONTOUR TO 3D · CONCEPT</div>
+      <h1>场地沙盘</h1>
+      <p>原图平铺 · 概念示意</p>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="沙盘工具">
+    <button id="btnNight" class="tbtn" type="button" title="切换日间 / 夜间 (N)"><span class="ico">☾</span><span class="lbl">夜间模式</span></button>
+    <button id="btnFlow" class="tbtn active" type="button" title="播放 / 暂停人流箭头 (F)"><span class="ico">➜</span><span class="lbl">人流演示</span></button>
+    <button id="btnLabels" class="tbtn active" type="button" title="显示 / 隐藏标签 (L)"><span class="ico">◈</span><span class="lbl">标签</span></button>
+    <button id="btnSpin" class="tbtn" type="button" title="自动缓慢环绕"><span class="ico">⟳</span><span class="lbl">自动环绕</span></button>
+    <button id="btnPlan" class="tbtn" type="button" title="对照原始平面图"><span class="ico">▦</span><span class="lbl">原图对照</span></button>
+    <button id="btnInfo" class="tbtn" type="button" title="查看布局参数与另存方案"><span class="ico">ⓘ</span><span class="lbl">布局</span></button>
+  </nav>
+
+  <button id="panelToggle" class="panel-toggle glass" type="button" aria-controls="panel" aria-expanded="false"><span>☰</span> 导览与流线</button>
+
+  <aside id="panel" class="panel glass" aria-label="导览与流线面板">
+    <div class="panel-head">
+      <span>快速定位</span>
+      <button id="panelClose" class="panel-close" type="button" aria-label="收起面板">×</button>
+    </div>
+    <div class="loc-list" id="locList">
+      <button class="loc" type="button" data-focus="overview"><i class="dot" style="--c:#173a30"></i><span><b>全景总览</b><small>FULL DIORAMA · 全部场地</small></span><span class="arrow">↗</span></button>
+      <button class="loc" type="button" data-focus="stage"><i class="dot" style="--c:#ff6b4a"></i><span><b>主舞台</b><small>MAIN STAGE · 现场演出</small></span><span class="arrow">↗</span></button>
+      <button class="loc" type="button" data-focus="crowd"><i class="dot" style="--c:#f25f8c"></i><span><b>观众区</b><small>AUDIENCE FIELD · 舞台前区</small></span><span class="arrow">↗</span></button>
+      <button class="loc" type="button" data-focus="food"><i class="dot" style="--c:#e9a22b"></i><span><b>餐饮区</b><small>FOOD COURT · MARKET</small></span><span class="arrow">↗</span></button>
+      <button class="loc" type="button" data-focus="medical"><i class="dot" style="--c:#e5484d"></i><span><b>医疗点</b><small>MEDICAL · FIRST AID</small></span><span class="arrow">↗</span></button>
+    </div>
+    <div class="panel-head sub"><span>观众流线</span><span class="hintmini">点击高亮并定位</span></div>
+    <div id="routeList" class="route-list"></div>
+    <div class="legend-row">
+      <span class="legend-key">动线仅供展示</span>
+      <span class="legend-note">概念示意</span>
+    </div>
+  </aside>
+
+  <div class="mapctl" aria-label="视图控制">
+    <div class="compass glass" id="compass" title="指北针：箭头指向原图上方">
+      <div class="compass-rot" id="compassRot">
+        <span class="cN">上</span>
+        <span class="cArrow"></span>
+      </div>
+      <span class="cDot"></span>
+    </div>
+    <div class="zoomgroup glass">
+      <button id="zoomIn" type="button" title="放大" aria-label="放大">＋</button>
+      <button id="zoomOut" type="button" title="缩小" aria-label="缩小">−</button>
+      <button id="btnHome" type="button" title="复位视角 (R)" aria-label="复位视角">⌂</button>
+    </div>
+  </div>
+
+  <div class="hints glass">
+    <span class="desktop-hint"><b>左键拖动</b> 旋转 · <b>滚轮</b> 缩放 · <b>右键 / Shift 拖动</b> 平移 · <b>R</b> 复位</span>
+    <span class="mobile-hint"><b>单指拖动</b> 旋转 · <b>双指</b> 缩放 / 平移</span>
+  </div>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="详情面板">
+    <div class="modal-card glass-solid">
+      <button id="modalClose" class="modal-close" type="button" aria-label="关闭">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-mark" aria-hidden="true"><span></span></div>
+      <div class="loader-title">正在搭建沙盘</div>
+      <div class="loader-sub">CONTOUR TO 3D · CONCEPT</div>
+      <div class="loader-bar"><i></i></div>
+      <div class="loader-msg" id="loaderMsg">日间模式 · 360° 可旋转</div>
+    </div>
+  </div>
+</div>
+<script>/*__THREE__*/</script>
+<script>window.CT3_CONFIG="__CONFIG_B64__";window.__PLAN_REF__ = "data:image/jpeg;base64,__PLAN_B64__";</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
